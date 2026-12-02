@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import AdminProtectedRoute from '@/components/admin/ProtectedRoute';
 import { isInternalPage } from '@/lib/internalPages';
+import ReveillonLanding, { REVEILLON_PATH } from '@/components/reveillon/ReveillonLanding';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -80,7 +81,14 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
+    <>
+    <ReveillonLanding
+      siteName="Toca Experience"
+      utmSource="tocaexperience"
+      theme={{ bar: "#241D16", text: "#F2DEC4", buttonBg: "#F2DEC4", buttonText: "#241D16" }}
+    />
     <Routes>
+      <Route path={REVEILLON_PATH} element={<div />} />
       <Route path="/" element={
         <LayoutWrapper currentPageName={mainPageKey}>
           <React.Suspense fallback={<PageFallback />}>
@@ -150,6 +158,7 @@ const AuthenticatedApp = () => {
       } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+    </>
   );
 };
 

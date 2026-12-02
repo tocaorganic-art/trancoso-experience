@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ECOSYSTEM_LINKS } from "@shared/ui/EcosystemHub";
+import { REVEILLON_PATH, reveillonAtivo } from "@/components/reveillon/ReveillonLanding";
 import {
   Calendar,
   CalendarCheck,
@@ -20,9 +21,12 @@ import {
   Menu,
   Music,
   Newspaper,
+  Sparkles,
 } from "lucide-react";
 
 const NAV_LINKS = [
+  // Categoria Réveillon Trancoso 2027 em primeiro (02/12/2026); some sozinha em 04/01/2027
+  ...(reveillonAtivo() ? [{ label: "RÉVEILLON 2027", page: REVEILLON_PATH.slice(1), Icon: Sparkles }] : []),
   { label: "ETHOS", page: "Ethos", Icon: Compass },
   { label: "EVENTOS", page: "Eventos", Icon: Calendar },
   { label: "CURADORIA", page: "Curadoria", Icon: Newspaper },
