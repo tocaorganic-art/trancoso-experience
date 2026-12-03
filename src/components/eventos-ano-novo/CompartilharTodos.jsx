@@ -17,7 +17,7 @@ export default function CompartilharTodos({ eventos }) {
       return acc;
     }, {});
 
-    let texto = `🎉 *RÉVEILLON 2025/2026 - TOCA EXPERIENCE*\n`;
+    let texto = `🎉 *RÉVEILLON 2026/2027 - TOCA EXPERIENCE*\n`;
     texto += `📍 Trancoso • Caraíva • Arraial d'Ajuda\n`;
     texto += `\n✨ *${eventos.length} EVENTOS EXCLUSIVOS*\n`;
     texto += `━━━━━━━━━━━━━━━━━━━━\n\n`;
@@ -72,7 +72,7 @@ export default function CompartilharTodos({ eventos }) {
       // Header
       doc.setFontSize(20);
       doc.setFont(undefined, 'bold');
-      doc.text('RÉVEILLON 2025/2026', 105, 20, { align: 'center' });
+      doc.text('RÉVEILLON 2026/2027', 105, 20, { align: 'center' });
       
       doc.setFontSize(14);
       doc.setFont(undefined, 'normal');
@@ -152,7 +152,7 @@ export default function CompartilharTodos({ eventos }) {
       doc.text(`Gerado em ${format(new Date(), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}`, 105, 285, { align: 'center' });
       doc.text('www.tocaexperience.com.br', 105, 290, { align: 'center' });
       
-      doc.save('reveillon-2025-2026-toca-experience.pdf');
+      doc.save('reveillon-2026-2027-toca-experience.pdf');
       toast.success("PDF baixado com sucesso!");
     } catch (error) {
       toast.error("Erro ao gerar PDF");

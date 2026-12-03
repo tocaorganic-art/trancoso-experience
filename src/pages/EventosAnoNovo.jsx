@@ -115,21 +115,21 @@ export default function EventosAnoNovo() {
     const totalEventos = eventosFiltrados.length;
 
     // Title otimizado para palavra-chave alvo
-    document.title = `DJ para Réveillon Trancoso Luxo 2025/2026 | ${totalEventos} Eventos Exclusivos`;
+    document.title = `DJ para Réveillon Trancoso Luxo 2026/2027 | ${totalEventos} Eventos Exclusivos`;
 
     const firstEventImage = eventosPaginados[0]?.imagem || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/959573c6d_IMG_1921.png";
 
     // Meta tags otimizadas
     const metaTags = [
-      { property: "og:title", content: `DJ Réveillon Trancoso Luxo 2025/2026 | ${totalEventos} Eventos Premium` },
+      { property: "og:title", content: `DJ Réveillon Trancoso Luxo 2026/2027 | ${totalEventos} Eventos Premium` },
       { property: "og:description", content: `${totalEventos} eventos de Réveillon de alto padrão em Trancoso, Caraíva e Arraial d'Ajuda. DJs internacionais, open bar premium, festas exclusivas.` },
       { property: "og:image", content: firstEventImage },
       { property: "og:url", content: window.location.href },
       { property: "og:type", content: "website" },
-      { name: "description", content: `Confira a programação completa e exclusiva do Réveillon 2025! Festas e eventos de Ano Novo em Trancoso, Caraíva e Arraial d'Ajuda. Garanta seus ingressos e viva uma experiência inesquecível.` },
+      { name: "description", content: `Confira a programação completa e exclusiva do Réveillon 2026/2027! Festas e eventos de Ano Novo em Trancoso, Caraíva e Arraial d'Ajuda. Garanta seus ingressos e viva uma experiência inesquecível.` },
       { name: "keywords", content: "dj reveillon trancoso luxo, festa ano novo trancoso, reveillon caraiva 2026, eventos fim de ano trancoso, festa premium arraial ajuda" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: `DJ Réveillon Trancoso Luxo 2025/2026` },
+      { name: "twitter:title", content: `DJ Réveillon Trancoso Luxo 2026/2027` },
       { name: "twitter:description", content: `${totalEventos} eventos premium de Ano Novo` },
       { name: "twitter:image", content: firstEventImage }
     ];
@@ -289,7 +289,7 @@ export default function EventosAnoNovo() {
           >
             <div className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm mb-4 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 text-yellow-400" />
-              Réveillon 2025/2026
+              Réveillon 2026/2027
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
               Eventos de <span className="bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 bg-clip-text text-transparent animate-gradient">Ano Novo</span>
