@@ -24,6 +24,9 @@ const ConciergeProposta = React.lazy(() => import('./pages/ConciergeProposta'));
 const ConciergePropostas = React.lazy(() => import('./pages/ConciergePropostas'));
 const ConciergeTemplates = React.lazy(() => import('./pages/ConciergeTemplates'));
 const PropostaEditor = React.lazy(() => import('./pages/PropostaEditor'));
+// Páginas institucionais (públicas).
+const Sobre = React.lazy(() => import('./pages/Sobre'));
+const Contato = React.lazy(() => import('./pages/Contato'));
 // Programa Oficial Balneário Camboriú 2026 (rota privada, tela cheia, sem Layout).
 const ProgramaOficialBC2026 = React.lazy(() => import('./pages/ProgramaOficialBC2026'));
 
@@ -155,6 +158,20 @@ const AuthenticatedApp = () => {
         <React.Suspense fallback={<PageFallback />}>
           <ProgramaOficialBC2026 />
         </React.Suspense>
+      } />
+      <Route path="/Sobre" element={
+        <LayoutWrapper currentPageName="Sobre">
+          <React.Suspense fallback={<PageFallback />}>
+            <Sobre />
+          </React.Suspense>
+        </LayoutWrapper>
+      } />
+      <Route path="/Contato" element={
+        <LayoutWrapper currentPageName="Contato">
+          <React.Suspense fallback={<PageFallback />}>
+            <Contato />
+          </React.Suspense>
+        </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>

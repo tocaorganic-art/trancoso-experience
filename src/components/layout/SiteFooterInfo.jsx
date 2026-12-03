@@ -28,6 +28,20 @@ export default function SiteFooterInfo() {
           ))}
         </ul>
       </nav>
+      <nav aria-label="Institucional">
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <li>
+            <RouterLink to={createPageUrl("Sobre")} className="underline" style={linkStyle}>
+              Sobre
+            </RouterLink>
+          </li>
+          <li>
+            <RouterLink to={createPageUrl("Contato")} className="underline" style={linkStyle}>
+              Contato
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
       <nav aria-label="Páginas legais">
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <li>
