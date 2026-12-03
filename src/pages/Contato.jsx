@@ -24,7 +24,7 @@ const CONTATOS = [
   {
     id: "instagram",
     titulo: "Instagram",
-    valor: "@tonyismusic e @enzofurtado",
+    valor: "@tonyismusic",
     href: "https://www.instagram.com/tonyismusic",
     Icon: Instagram,
     externo: true,

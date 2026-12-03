@@ -38,7 +38,7 @@ export default function Discografia() {
   const [selectedRelease, setSelectedRelease] = useState(null);
 
   useEffect(() => {
-    document.title = "Discografia | Toca Experience - Tony Monteiro & Enzo Furtado";
+    document.title = "Discografia | Toca Experience - Tony Monteiro";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -46,7 +46,7 @@ export default function Discografia() {
       metaDesc.name = "description";
       document.head.appendChild(metaDesc);
     }
-    metaDesc.content = "Discografia completa de Tony Monteiro e Enzo Furtado. Singles, EPs, remixes e álbuns de Afro House e Organic House. Ouça agora no Spotify, SoundCloud e Apple Music.";
+    metaDesc.content = "Discografia completa de Tony Monteiro. Singles, EPs, remixes e álbuns de Afro House e Organic House. Ouça agora no Spotify, SoundCloud e Apple Music.";
 
     // Schema.org MusicGroup discography
     let schemaScript = document.querySelector('script[data-schema="discography"]');
@@ -62,8 +62,7 @@ export default function Discografia() {
       "name": "Toca Experience",
       "genre": ["Afro House", "Organic House", "House Music"],
       "member": [
-        { "@type": "Person", "name": "Tony Monteiro" },
-        { "@type": "Person", "name": "Enzo Furtado" }
+        { "@type": "Person", "name": "Tony Monteiro" }
       ]
     });
 

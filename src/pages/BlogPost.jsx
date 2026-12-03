@@ -62,7 +62,7 @@ export default function BlogPostPage() {
       { property: "og:image", content: post.cover_image || "" },
       { property: "og:type", content: "article" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "article:author", content: "Tony Monteiro, Enzo Furtado" },
+      { property: "article:author", content: "Tony Monteiro" },
       { property: "article:published_time", content: post.created_date }
     ];
 
@@ -97,11 +97,6 @@ export default function BlogPostPage() {
           "@type": "Person",
           "name": "Tony Monteiro",
           "url": "https://www.instagram.com/tonyismusic"
-        },
-        {
-          "@type": "Person",
-          "name": "Enzo Furtado",
-          "url": "https://www.instagram.com/enzofurtado/"
         }
       ],
       "publisher": {
@@ -204,7 +199,7 @@ export default function BlogPostPage() {
           <div className="flex flex-wrap items-center gap-3 text-gray-500 text-sm mb-6 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-2">
               <User className="w-4 h-4" />
-              <span>Tony Monteiro & Enzo Furtado</span>
+              <span>Tony Monteiro</span>
             </div>
             {post.created_date && (
               <div className="flex items-center gap-2">

@@ -79,7 +79,6 @@ export default function RelatorioSEO() {
                       <li>• Afro House Brasil</li>
                       <li>• Organic House</li>
                       <li>• Tony Monteiro DJ</li>
-                      <li>• Enzo Furtado DJ</li>
                       <li>• Som Pioneer Trancoso</li>
                     </ul>
                   </div>

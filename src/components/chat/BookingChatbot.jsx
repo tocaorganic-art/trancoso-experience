@@ -40,11 +40,10 @@ export default function BookingChatbot() {
 
     try {
       const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `Você é o assistente virtual da Toca Experience, um duo de DJs formado por Tony Monteiro e Enzo Furtado, especialistas em Afro House, Organic House e House Music.
+        prompt: `Você é o assistente virtual da Toca Experience, um projeto de DJ formado por Tony Monteiro, especialistas em Afro House, Organic House e House Music.
 
 INFORMAÇÕES SOBRE O DUO:
 - Tony Monteiro: Refinamento global, residências em clubes de elite, turnês internacionais (Polinésia Francesa, Europa, América do Sul), projeto MPB Rock Club
-- Enzo Furtado: 5 anos em Trancoso (Zé Barbudo, Estrela D'Água), atualmente em São Paulo, especialista em Afro House e texturas orgânicas
 
 INFORMAÇÕES FREQUENTES:
 - Repertório: ${FAQ_DATA.repertorio}

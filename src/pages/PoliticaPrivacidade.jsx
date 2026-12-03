@@ -40,7 +40,7 @@ export default function PoliticaPrivacidade() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Introdução</h2>
             <p className="text-gray-700 leading-relaxed">
-              A Toca Experience, atuando como DJ Tony Monteiro e Enzo Furtado, está comprometida com a proteção 
+              A Toca Experience, atuando como DJ Tony Monteiro, está comprometida com a proteção 
               dos dados pessoais de seus clientes e visitantes. Esta Política de Privacidade descreve como 
               coletamos, usamos, armazenamos e protegemos suas informações pessoais, em conformidade com a 
               Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018).

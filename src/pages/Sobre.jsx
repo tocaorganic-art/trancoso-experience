@@ -18,7 +18,7 @@ const SECOES = [
   {
     titulo: "Quem constrói",
     texto:
-      "A Toca Experience é liderada pelos DJs e produtores Tony Monteiro e Enzo Furtado, que assinam a curadoria musical e a direção artística dos eventos. Tony Monteiro acumula lançamentos em Afro House e Organic House e apresentações em festivais e clubs no Brasil e no exterior. Enzo Furtado assina sets de Organic House com influência tropical e é presença constante na cena de Trancoso. A operação é da TOCA EXPERIENCE INOVA SIMPLES (I.S.), CNPJ 68.662.845/0001-86, com base em Trancoso, Porto Seguro/BA.",
+      "A Toca Experience é liderada pelo DJ e produtor Tony Monteiro, que assina a curadoria musical e a direção artística dos eventos. Ele acumula lançamentos em Afro House e Organic House e apresentações em festivais e clubs no Brasil e no exterior, com base em Trancoso. A operação é da TOCA EXPERIENCE INOVA SIMPLES (I.S.), CNPJ 68.662.845/0001-86, com base em Trancoso, Porto Seguro/BA.",
   },
   {
     titulo: "Como trabalhamos",

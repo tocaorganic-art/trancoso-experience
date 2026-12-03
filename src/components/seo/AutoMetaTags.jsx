@@ -110,7 +110,7 @@ export const useAutoSEO = (pageName, pageContent) => {
     const seoConfig = {
       "Home": {
         title: "DJ para Casamento e Eventos de Luxo em Trancoso",
-        description: "Experiências musicais exclusivas em Trancoso com Tony Monteiro & Enzo Furtado. Afro House, Organic House para casamentos, festas e eventos corporativos.",
+        description: "Experiências musicais exclusivas em Trancoso com Tony Monteiro. Afro House, Organic House para casamentos, festas e eventos corporativos.",
         keywords: ["dj trancoso", "dj para casamento", "afro house", "organic house", "eventos trancoso", "casamento trancoso"],
         canonical: "https://tocaexperience.com.br"
       },
@@ -139,7 +139,7 @@ export const useAutoSEO = (pageName, pageContent) => {
         canonical: "https://tocaexperience.com.br/LocacaoSom"
       },
       "EventosAnoNovo": {
-        title: "Guia Completo: Ano Novo em Trancoso, Caraíva e Arraial 2025/2026",
+        title: "Guia Completo: Ano Novo em Trancoso, Caraíva e Arraial 2026/2027",
         description: "Descubra os melhores eventos de Ano Novo em Trancoso, Caraíva e Arraial d'Ajuda. Festas exclusivas, DJs internacionais e experiências inesquecíveis no litoral baiano.",
         keywords: ["ano novo trancoso", "reveillon trancoso", "festas caraiva", "ano novo bahia", "eventos arraial"],
         canonical: "https://tocaexperience.com.br/EventosAnoNovo"
@@ -151,9 +151,9 @@ export const useAutoSEO = (pageName, pageContent) => {
         canonical: "https://tocaexperience.com.br/Curadoria"
       },
       "Discografia": {
-        title: "Discografia Oficial | Tony Monteiro & Enzo Furtado | 500k+ Streams",
-        description: "Ouça as produções oficiais de Tony Monteiro e Enzo Furtado. lançamentos em selos internacionais. Afro House, Organic House e MPB Rock Club.",
-        keywords: ["tony monteiro", "enzo furtado", "discografia afro house", "producoes musicais", "spotify"],
+        title: "Discografia Oficial | Tony Monteiro | 500k+ Streams",
+        description: "Ouça as produções oficiais de Tony Monteiro. lançamentos em selos internacionais. Afro House, Organic House e MPB Rock Club.",
+        keywords: ["tony monteiro", "discografia afro house", "producoes musicais", "spotify"],
         canonical: "https://tocaexperience.com.br/Discografia"
       }
     };
