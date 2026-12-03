@@ -18,7 +18,7 @@ export default function StructuredDataEvents({ eventos = [] }) {
         "@context": "https://schema.org",
         "@type": "Event",
         "name": evento.nome,
-        "description": evento.detalhes || `${evento.nome} - Evento de Réveillon 2025/2026 em ${evento.localidade}. ${evento.tags?.join(', ') || 'Música ao vivo, DJ sets, festa premium'}`,
+        "description": evento.detalhes || `${evento.nome} - Evento de Réveillon 2026/2027 em ${evento.localidade}. ${evento.tags?.join(', ') || 'Música ao vivo, DJ sets, festa premium'}`,
         "startDate": `${evento.data}T20:00:00-03:00`,
         "endDate": endDate,
         "eventStatus": evento.status === "Confirmado" ? "https://schema.org/EventScheduled" : "https://schema.org/EventPostponed",

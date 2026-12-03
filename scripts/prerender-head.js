@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+/**
+ * prerender-head.js — injeta <title>, description, canonical, og e robots
+ * por rota no dist, para o crawler receber o head correto sem executar JS.
+ * Rodar depois do `vite build`.
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DIST = path.join(__dirname, '..', 'dist');
+const BASE = 'https://tocaexperience.com.br';
+const ROUTES = [
+  { path: "/Eventos", title: "Eventos em Trancoso 2026/2027 | Agenda e Produção | Toca Experience", description: "Agenda de eventos em Trancoso 2026/2027: festas, shows, casamentos e eventos corporativos. Produção, som e iluminação pela Toca Experience, desde 2015." },
+  { path: "/EventosAnoNovo", title: "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience", description: "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up, valores e experiências com casa, equipe e transfer. Produção Toca Experience e Friend's Party." },
+  { path: "/CampanhaReveillon", title: "Campanha Réveillon Trancoso 2026/2027 | Toca Experience", description: "Campanha do Réveillon Trancoso 2026/2027: ingressos avulsos ou experiência completa com hospedagem, equipe e transfer. Orçamento sob consulta." },
+  { path: "/LocacaoSom", title: "Locação de Som e Iluminação em Trancoso | Toca Experience", description: "Locação de som, iluminação e estrutura para eventos em Trancoso, Porto Seguro e Caraíva. Equipe técnica própria, projeto e operação no local." },
+  { path: "/AluguelEquipamentos", title: "Aluguel de Equipamentos para Eventos em Trancoso | Toca Experience", description: "Aluguel de equipamentos de som, luz, palco e energia para eventos em Trancoso. Entrega, montagem e operação com equipe local." },
+  { path: "/CasamentosTrancoso", title: "Casamento em Trancoso | Produção Completa | Toca Experience", description: "Casamento em Trancoso do início ao fim: projeto, som, iluminação, equipe e coordenação no Quadrado, nas praias e em villas. Fale com a Toca Experience." },
+  { path: "/DestinationWedding", title: "Destination Wedding in Trancoso, Brazil | Toca Experience", description: "Destination wedding in Trancoso, Bahia: full production, sound, lighting and on-site team for ceremonies on the beach, in villas and at the Quadrado." },
+  { path: "/EventosCorporativos", title: "Eventos Corporativos em Trancoso | Toca Experience", description: "Eventos corporativos em Trancoso: convenções, lançamentos e confraternizações com produção, som, iluminação e equipe técnica própria." },
+  { path: "/Discografia", title: "Discografia | Toca Experience", description: "Discografia da Toca Experience: lançamentos, artistas e projetos musicais gravados e produzidos em Trancoso, Bahia." },
+  { path: "/Curadoria", title: "Curadoria de Experiências em Trancoso | Toca Experience", description: "Curadoria de experiências em Trancoso: festas, música, praias, restaurantes e roteiros selecionados pela equipe da Toca Experience." },
+  { path: "/Ethos", title: "Ethos | Toca Experience", description: "O jeito Toca Experience de produzir: respeito ao território de Trancoso, equipe local, música ao vivo e hospitalidade de alto padrão." },
+  { path: "/Cotacao", title: "Cotação de Evento em Trancoso | Toca Experience", description: "Peça cotação de evento em Trancoso: informe data, número de convidados e formato e receba proposta da Toca Experience." },
+  { path: "/Concierge", title: "Concierge em Trancoso | Toca Concierge", description: "Concierge de alto padrão em Trancoso: villas com equipe, chef particular, transfers e experiências exclusivas pelo Toca Concierge." },
+  { path: "/About", title: "Sobre a Toca Experience | Desde 2015 em Trancoso", description: "A Toca Experience nasceu em 2015 em Trancoso, na música e sonorização, e hoje reúne Toca Experience, Toca Concierge, Trancoso Resolve e Trancoso Move." },
+  { path: "/Contact", title: "Contato | Toca Experience Trancoso", description: "Fale com a Toca Experience em Trancoso: eventos, casamentos, locação de som e experiências. Atendimento em português, espanhol e inglês." },
+  { path: "/experiencias/balneario-camboriu-2026", title: "Balneário Camboriú 2026 | Experiência Toca", description: "Experiência Toca em Balneário Camboriú 2026: programação, estrutura e como participar do evento com a equipe Toca Experience." },
+  { path: "/PoliticaPrivacidade", title: "Política de Privacidade | Toca Experience", description: "Como a Toca Experience trata dados pessoais, cookies e consentimento, conforme a LGPD." },
+  { path: "/TermosServico", title: "Termos de Serviço | Toca Experience", description: "Termos de uso dos sites e serviços da Toca Experience em Trancoso, Bahia." }
+];
+const NOINDEX = ["/BlogPost", "/EventCardShowcase", "/ResultadosBusca", "/Obrigado", "/ConciergeProposta"];
+
+const src = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+
+function build(route) {
+  const url = BASE + (route.path === '/' ? '/' : route.path);
+  let out = src
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${route.title}</title>`)
+    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${route.description}" />`)
+    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`)
+    .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${route.title}" />`)
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${route.description}" />`)
+    .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${route.title}" />`)
+    .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${route.description}" />`);
+  if (route.noindex) {
+    out = out.replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>');
+  }
+  return out;
+}
+
+const all = ROUTES.concat(NOINDEX.map(p => ({ path: p, title: '', description: '', noindex: true })))
+  .filter(r => r.title);
+let n = 0;
+for (const r of ROUTES) {
+  const dir = path.join(DIST, r.path.replace(/^\//, ''));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), build(r));
+  n++;
+}
+console.log(`prerender-head: ${n} rotas geradas`);

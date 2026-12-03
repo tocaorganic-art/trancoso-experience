@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+Disallow: /AdminDashboard
+Disallow: /AdminLogin
+Disallow: /AdminBlog
+Disallow: /SEODashboard
+Disallow: /SEOStatus
+Disallow: /TestingDashboard
+Disallow: /ProductionChecklist
+Disallow: /ProductionSetup
+Disallow: /Relatorio
+Disallow: /RelatorioFinal
+Disallow: /TesteRastreamento
+Disallow: /ConfiguracaoGoogleAds
+Disallow: /ProximasTarefas
+Disallow: /PromptManus
+Disallow: /Documentacao
+Disallow: /DocumentacaoWhatsApp
+Disallow: /GettingStarted
+Disallow: /PreLaunchChecklist
+Disallow: /concierge/
+Disallow: /Obrigado
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://tocaexperience.com.br/sitemap.xml
