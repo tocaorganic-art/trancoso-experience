@@ -31,12 +31,12 @@ export default function SiteFooterInfo() {
       <nav aria-label="Institucional">
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <li>
-            <RouterLink to={createPageUrl("Sobre")} className="underline" style={linkStyle}>
+            <RouterLink to={createPageUrl("About")} className="underline" style={linkStyle}>
               Sobre
             </RouterLink>
           </li>
           <li>
-            <RouterLink to={createPageUrl("Contato")} className="underline" style={linkStyle}>
+            <RouterLink to={createPageUrl("Contact")} className="underline" style={linkStyle}>
               Contato
             </RouterLink>
           </li>

@@ -37,8 +37,8 @@ export default function Layout({ children, currentPageName }) {
       "ConciergeProposta": `${baseUrl}/ConciergeProposta`,
       "ConciergeTemplates": `${baseUrl}/concierge/templates`,
       "ConciergePropostaEditor": `${baseUrl}/concierge/editor-proposta`,
-      "Sobre": `${baseUrl}/Sobre`,
-      "Contato": `${baseUrl}/Contato`
+      "About": `${baseUrl}/About`,
+      "Contact": `${baseUrl}/Contact`
     };
     canonicalLink.href = pageUrls[currentPageName] || baseUrl;
 
@@ -121,8 +121,8 @@ export default function Layout({ children, currentPageName }) {
       "Concierge": "Concierge Privativo: Experiências Exclusivas | Toca Experience",
       "ConciergeProposta": "Friend’s Party Experience · Experiência Tony | Proposta Toca Experience",
       "ConciergeTemplates": "Templates de Proposta: Estruturas Pré-definidas | Toca Experience",
-      "Sobre": "Sobre a Toca Experience | DJs, produção e experiências em Trancoso",
-      "Contato": "Contato | Toca Experience em Trancoso"
+      "About": "Sobre a Toca Experience | DJs, produção e experiências em Trancoso",
+      "Contact": "Contato | Toca Experience em Trancoso"
     };
 
     document.title = pageTitles[currentPageName] || "Toca Experience | DJs Tony Monteiro & Enzo Furtado - Afro House & Organic House";
@@ -151,8 +151,8 @@ export default function Layout({ children, currentPageName }) {
       "Concierge": "Concierge privativo em Trancoso: propostas completas com concierge, chef privativo, barman, DJ e logística em destinos premium.",
       "ConciergeProposta": "Proposta exclusiva Friend's Party Experience · Experiência Tony: concierge, chef privativo, governança, barman e DJ, logística privativa e noites VIP no Surreal Park e no Green Valley.",
       "ConciergeTemplates": "Templates de proposta com estruturas pré-definidas de serviços e roteiros para experiências privativas.",
-      "Sobre": "Conheça a Toca Experience: DJs Tony Monteiro e Enzo Furtado, produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
-      "Contato": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia."
+      "About": "Conheça a Toca Experience: DJs Tony Monteiro e Enzo Furtado, produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
+      "Contact": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia."
     };
 
     metaDescription.content = pageDescriptions[currentPageName] || "Toca Experience apresenta Tony Monteiro & Enzo Furtado - duo de DJs especialistas em Afro House, Organic House e House. Contrate para casamentos, festivais, eventos corporativos e festas privadas.";
@@ -176,8 +176,8 @@ export default function Layout({ children, currentPageName }) {
       "Concierge": "concierge privativo Trancoso, concierge Toca Experience, experiencia privativa balneario camboriu, friend's party experience, concierge premium, proposta concierge toca experience",
       "ConciergeProposta": "friend's party experience, experiencia tony balneario camboriu, proposta concierge privativa, surreal park, green valley",
       "ConciergeTemplates": "template proposta, modelo proposta experiencia, estrutura servicos roteiro, proposta privativa",
-      "Sobre": "sobre toca experience, quem somos, DJs Trancoso, Tony Monteiro, Enzo Furtado, produtora de eventos Trancoso",
-      "Contato": "contato toca experience, whatsapp DJ Trancoso, orcamento DJ Trancoso, email eventos Trancoso"
+      "About": "sobre toca experience, quem somos, DJs Trancoso, Tony Monteiro, Enzo Furtado, produtora de eventos Trancoso",
+      "Contact": "contato toca experience, whatsapp DJ Trancoso, orcamento DJ Trancoso, email eventos Trancoso"
     };
     metaKeywords.content = pageKeywords[currentPageName] || "DJ, Afro House, Organic House, House Music, Tony Monteiro, Enzo Furtado, Toca Experience, DJ para casamento, DJ para evento, DJ Trancoso, festival, sunset, pool party";
 

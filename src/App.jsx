@@ -159,15 +159,15 @@ const AuthenticatedApp = () => {
           <ProgramaOficialBC2026 />
         </React.Suspense>
       } />
-      <Route path="/Sobre" element={
-        <LayoutWrapper currentPageName="Sobre">
+      <Route path="/About" element={
+        <LayoutWrapper currentPageName="About">
           <React.Suspense fallback={<PageFallback />}>
             <Sobre />
           </React.Suspense>
         </LayoutWrapper>
       } />
-      <Route path="/Contato" element={
-        <LayoutWrapper currentPageName="Contato">
+      <Route path="/Contact" element={
+        <LayoutWrapper currentPageName="Contact">
           <React.Suspense fallback={<PageFallback />}>
             <Contato />
           </React.Suspense>
