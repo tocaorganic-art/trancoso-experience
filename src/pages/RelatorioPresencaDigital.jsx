@@ -278,7 +278,7 @@ export default function RelatorioPresencaDigital() {
                         </div>
                         <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mt-2">
                           <p className="text-sm"><strong>Variação B (Mais Amplo):</strong></p>
-                          <code className="text-xs text-blue-800">Toca Experience: DJs Tony Monteiro & Enzo Furtado | Afro House & Organic House Trancoso</code>
+                          <code className="text-xs text-blue-800">Toca Experience: DJ Tony Monteiro | Afro House & Organic House Trancoso</code>
                         </div>
                       </div>
 
@@ -286,7 +286,7 @@ export default function RelatorioPresencaDigital() {
                         <h4 className="font-semibold text-gray-800 mb-2">📝 Meta Description</h4>
                         <div className="bg-green-50 p-3 rounded-lg mb-2 border border-green-200">
                           <p className="text-sm"><strong>Atual (✅ BOM):</strong></p>
-                          <code className="text-xs text-green-800">Experiências musicais exclusivas em Trancoso. DJs Tony Monteiro & Enzo Furtado. Aluguel de som profissional (CDJ, Controladoras, Caixas de Som) para festas e casamentos.</code>
+                          <code className="text-xs text-green-800">Experiências musicais exclusivas em Trancoso. DJ Tony Monteiro. Aluguel de som profissional (CDJ, Controladoras, Caixas de Som) para festas e casamentos.</code>
                         </div>
                         <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
                           <p className="text-sm"><strong>Variação A (CTA mais forte):</strong></p>

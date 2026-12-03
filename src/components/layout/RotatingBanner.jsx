@@ -12,7 +12,7 @@ const BANNER_ITEMS = [
   {
     id: "ano-novo",
     title: "Festas de Ano Novo",
-    subtitle: "2025/2026",
+    subtitle: "2026/2027",
     description: "Trancoso • Caraíva • Arraial d'Ajuda",
     backgroundImage: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80",
     link: "EventosAnoNovo",

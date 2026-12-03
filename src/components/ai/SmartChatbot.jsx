@@ -15,7 +15,7 @@ const KNOWLEDGE = {
     { q: "equipamento", a: "Trabalhamos com Pioneer CDJ-3000 e DJM-V10. Oferecemos locação completa de som e luz." },
     { q: "duração", a: "Sets de 3-4h para eventos privados, até 8h para casamentos e festivais." }
   ],
-  context: `Você é um assistente da Toca Experience - duo de DJs Tony Monteiro & Enzo Furtado especializado em Afro House e Organic House em Trancoso, Bahia. Seja amigável, profissional e direto.`
+  context: `Você é um assistente da Toca Experience - DJ Tony Monteiro especializado em Afro House e Organic House em Trancoso, Bahia. Seja amigável, profissional e direto.`
 };
 
 export default function SmartChatbot() {

@@ -1,5 +1,5 @@
 // Base de dados completa de eventos para busca inteligente
-// Atualizado em: 15/12/2025 - LISTA COMPLETA RÉVEILLON 2025/2026
+// Atualizado em: 15/12/2025 - LISTA COMPLETA RÉVEILLON 2026/2027
 
 export const events2026 = [
   // DEZEMBRO 2025

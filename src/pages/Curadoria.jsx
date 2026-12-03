@@ -25,7 +25,7 @@ export default function Curadoria() {
       metaDesc.name = "description";
       document.head.appendChild(metaDesc);
     }
-    metaDesc.content = "Curadoria Toca: sets exclusivos, playlists curadas e artigos sobre Afro House e Organic House. Blog oficial de Tony Monteiro e Enzo Furtado.";
+    metaDesc.content = "Curadoria Toca: sets exclusivos, playlists curadas e artigos sobre Afro House e Organic House. Blog oficial de Tony Monteiro.";
 
     // Schema.org Blog JSON-LD
     let schemaScript = document.querySelector('script[data-schema="blog"]');
@@ -41,8 +41,7 @@ export default function Curadoria() {
       "name": "Curadoria Toca",
       "description": "Sets exclusivos, playlists curadas e o melhor do Afro House e Organic House.",
       "author": [
-        { "@type": "Person", "name": "Tony Monteiro" },
-        { "@type": "Person", "name": "Enzo Furtado" }
+        { "@type": "Person", "name": "Tony Monteiro" }
       ],
       "publisher": {
         "@type": "Organization",

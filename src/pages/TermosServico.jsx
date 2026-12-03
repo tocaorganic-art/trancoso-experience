@@ -40,7 +40,7 @@ export default function TermosServico() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Aceitação dos Termos</h2>
             <p className="text-gray-700 leading-relaxed">
-              Ao acessar e usar o site da Toca Experience e solicitar serviços de DJs Tony Monteiro e Enzo Furtado, 
+              Ao acessar e usar o site da Toca Experience e solicitar serviços de DJ Tony Monteiro, 
               você concorda com estes Termos de Serviço. Se você não concordar, não utilize nossos serviços.
             </p>
           </section>

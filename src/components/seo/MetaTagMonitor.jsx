@@ -9,8 +9,8 @@ const PAGES_META = [
   {
     page: "Home",
     current: {
-      title: "Toca Experience | DJs Tony Monteiro & Enzo Furtado - Afro House & Organic House",
-      description: "Toca Experience apresenta Tony Monteiro & Enzo Furtado - duo de DJs especialistas em Afro House, Organic House e House.",
+      title: "Toca Experience | DJ Tony Monteiro - Afro House & Organic House",
+      description: "Toca Experience apresenta Tony Monteiro - duo de DJs especialistas em Afro House, Organic House e House.",
       lastUpdated: new Date("2024-12-01")
     },
     history: [

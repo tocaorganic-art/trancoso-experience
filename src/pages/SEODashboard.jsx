@@ -64,7 +64,7 @@ Gere uma análise SEO completa incluindo:
 7. **Score Estimado** (0-100, baseado nas melhores práticas)
 
 Contexto do negócio:
-- DJs Tony Monteiro e Enzo Furtado
+- DJ Tony Monteiro
 - Especialistas em Afro House, Organic House
 - Atuação em Trancoso, Caraíva, Arraial d'Ajuda
 - Serviços: DJ para casamentos, eventos corporativos, festivais, locação de som
@@ -110,7 +110,7 @@ Contexto do negócio:
 Gere 8 ideias de blog posts para o site Toca Experience, considerando:
 
 **Sobre a marca:**
-- DJs Tony Monteiro e Enzo Furtado
+- DJ Tony Monteiro
 - Especialistas em Afro House e Organic House
 - Atuação principal em Trancoso, Caraíva, Arraial d'Ajuda (Bahia)
 - Serviços: DJ para casamentos, eventos corporativos, festivais, sunset parties, locação de equipamentos de som
@@ -167,7 +167,7 @@ Para cada ideia, forneça:
 Escreva um blog post completo sobre: "${topic}"
 
 **Contexto da marca Toca Experience:**
-- DJs Tony Monteiro e Enzo Furtado
+- DJ Tony Monteiro
 - Especializados em Afro House e Organic House
 - Atuação em Trancoso, Caraíva, Arraial d'Ajuda
 - Tom de voz: sofisticado, acolhedor, apaixonado por música

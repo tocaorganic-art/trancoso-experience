@@ -230,7 +230,7 @@ export default function Home() {
             { id: "som", title: "Locação de som", description: "Aluguel de som profissional para festas e eventos em Trancoso.", href: createPageUrl("LocacaoSom"), Icon: Speaker },
             { id: "reveillon", title: "Réveillon", description: "Festas de Ano Novo em Trancoso, Caraíva e Arraial d'Ajuda.", href: createPageUrl("EventosAnoNovo"), Icon: PartyPopper },
             { id: "curadoria", title: "Curadoria", description: "Sets exclusivos, playlists curadas e o melhor do Afro House e Organic House.", href: createPageUrl("Curadoria"), Icon: NewsIcon },
-            { id: "discografia", title: "Discografia", description: "Singles, EPs e remixes de Tony Monteiro e Enzo Furtado.", href: createPageUrl("Discografia"), Icon: DiscIcon },
+            { id: "discografia", title: "Discografia", description: "Singles, EPs e remixes de Tony Monteiro.", href: createPageUrl("Discografia"), Icon: DiscIcon },
           ]}
         />
 

@@ -33,7 +33,7 @@ export default function EventSchemaMarkup({ evento }) {
       },
       "performer": {
         "@type": "MusicGroup",
-        "name": "Tony Monteiro & Enzo Furtado"
+        "name": "Tony Monteiro"
       },
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"

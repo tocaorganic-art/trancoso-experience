@@ -36,7 +36,7 @@ export default function FloatingChatWidget() {
       const faqResponses = {
         'quanto custa': 'Nossos valores variam de acordo com o tipo de evento, localização e duração. Para eventos em Trancoso, valores a partir de R$ 15.000. Para uma cotação personalizada, [clique aqui](/cotacao) ou me conte mais sobre seu evento!',
         'onde': 'Atuamos principalmente em Trancoso, Caraíva, Arraial d\'Ajuda e Porto Seguro. Também fazemos eventos em São Paulo, Rio de Janeiro e outras cidades. Onde será seu evento?',
-        'música': 'Especializados em Afro House, Organic House e House Music. Tony Monteiro traz influências globais e Enzo Furtado a vibe orgânica de Trancoso. Qual estilo você prefere?',
+        'música': 'Especializados em Afro House, Organic House e House Music. Tony Monteiro traz influências globais e a vibe orgânica de Trancoso. Qual estilo você prefere?',
         'agendar': 'Para agendar uma consulta, você pode preencher nosso [formulário de cotação](/cotacao) ou me enviar os detalhes aqui mesmo: data, local, tipo de evento e orçamento estimado.'
       };
 
@@ -53,7 +53,7 @@ export default function FloatingChatWidget() {
       if (!response) {
         // Usar IA para resposta mais complexa
         const aiResponse = await base44.integrations.Core.InvokeLLM({
-          prompt: `Você é o assistente virtual da Toca Experience, duo de DJs Tony Monteiro e Enzo Furtado especialistas em Afro House, Organic House e House Music em Trancoso.
+          prompt: `Você é o assistente virtual da Toca Experience, DJ Tony Monteiro especialistas em Afro House, Organic House e House Music em Trancoso.
           
 Informações importantes:
 - Atuamos em Trancoso, Caraíva, Arraial d'Ajuda
