@@ -25,7 +25,7 @@ export const events2026 = [
     date: "2025-12-26",
     dateLabel: "26 de Dezembro",
     tags: ["festival", "eletrônica"],
-    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/Awe_Caraiva.jpg",
+    image: "", // [PREENCHER] imagem oficial (Awe_Caraiva.jpg) não baixou do bucket base44-prod (HTTP 400)
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: null
   },
@@ -38,7 +38,7 @@ export const events2026 = [
     date: "2025-12-26",
     dateLabel: "26 de Dezembro",
     tags: ["parte de um pacote"],
-    image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/Sal_de_Caraiva.jpg",
+    image: "", // [PREENCHER] imagem oficial (Sal_de_Caraiva.jpg) não baixou do bucket base44-prod (HTTP 400)
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: null
   },
