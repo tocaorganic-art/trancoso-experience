@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -64,9 +64,9 @@ export default function BlogEditor({ post, onClose }) {
   const saveMutation = useMutation({
     mutationFn: (data) => {
       if (post) {
-        return base44.entities.BlogPost.update(post.id, data);
+        return dataClient.entities.BlogPost.update(post.id, data);
       }
-      return base44.entities.BlogPost.create(data);
+      return dataClient.entities.BlogPost.create(data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['allBlogPosts'] });
@@ -108,7 +108,7 @@ export default function BlogEditor({ post, onClose }) {
 
     setIsUploadingImage(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await dataClient.integrations.Core.UploadFile({ file });
       setFormData(prev => ({ ...prev, cover_image: file_url }));
       toast.success('Imagem enviada!');
     } catch (error) {
@@ -126,7 +126,7 @@ export default function BlogEditor({ post, onClose }) {
 
     setIsGeneratingSEO(true);
     try {
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Com base neste post de blog sobre DJs e eventos de luxo em Trancoso:
 
 Título: ${formData.title}

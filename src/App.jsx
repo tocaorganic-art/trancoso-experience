@@ -3,15 +3,11 @@ import './App.css'
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import VisualEditAgent from '@/lib/VisualEditAgent'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig, prefetchPages } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
-import { AuthProvider, useAuth } from '@/lib/AuthContext';
-import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import AdminProtectedRoute from '@/components/admin/ProtectedRoute';
-import { isInternalPage } from '@/lib/internalPages';
+import { AuthProvider } from '@/lib/AuthContext';
 import ReveillonLanding, { REVEILLON_PATH } from '@/components/reveillon/ReveillonLanding';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -19,11 +15,6 @@ const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
 
 // Páginas novas (fora do loop legado de pagesConfig).
-const Concierge = React.lazy(() => import('./pages/Concierge'));
-const ConciergeProposta = React.lazy(() => import('./pages/ConciergeProposta'));
-const ConciergePropostas = React.lazy(() => import('./pages/ConciergePropostas'));
-const ConciergeTemplates = React.lazy(() => import('./pages/ConciergeTemplates'));
-const PropostaEditor = React.lazy(() => import('./pages/PropostaEditor'));
 // Páginas institucionais (públicas).
 const Sobre = React.lazy(() => import('./pages/Sobre'));
 const Contato = React.lazy(() => import('./pages/Contato'));
@@ -44,7 +35,6 @@ const usePrefetchCriticalRoutes = () => {
   useEffect(() => {
     const conn = navigator.connection;
     if (conn && (conn.saveData || /(^|-)2g$|3g/.test(conn.effectiveType || ''))) return undefined;
-    const run = () => prefetchPages(PREFETCH_ROUTES);
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(run, { timeout: 4000 });
       return () => window.cancelIdleCallback(id);
@@ -60,28 +50,6 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
 
 const AuthenticatedApp = () => {
   usePrefetchCriticalRoutes();
-  const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
-
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
-  }
-
-  // Handle authentication errors
-  if (authError) {
-    if (authError.type === 'user_not_registered') {
-      return <UserNotRegisteredError />;
-    } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
-      navigateToLogin();
-      return null;
-    }
-  }
-
   // Render the main app
   return (
     <>
@@ -106,54 +74,12 @@ const AuthenticatedApp = () => {
           element={
             <LayoutWrapper currentPageName={path}>
               <React.Suspense fallback={<PageFallback />}>
-                {isInternalPage(path) ? <AdminProtectedRoute><Page /></AdminProtectedRoute> : <Page />}
+                <Page />
               </React.Suspense>
             </LayoutWrapper>
           }
         />
       ))}
-      <Route path="/Concierge" element={
-        <LayoutWrapper currentPageName="Concierge">
-          <React.Suspense fallback={<PageFallback />}>
-            <Concierge />
-          </React.Suspense>
-        </LayoutWrapper>
-      } />
-      <Route path="/ConciergeProposta" element={
-        <LayoutWrapper currentPageName="ConciergeProposta">
-          <React.Suspense fallback={<PageFallback />}>
-            <ConciergeProposta />
-          </React.Suspense>
-        </LayoutWrapper>
-      } />
-      <Route path="/concierge/propostas" element={
-        <LayoutWrapper currentPageName="Concierge">
-          <React.Suspense fallback={<PageFallback />}>
-            <ConciergePropostas />
-          </React.Suspense>
-        </LayoutWrapper>
-      } />
-      <Route path="/concierge/propostas/proposta-tony" element={
-        <LayoutWrapper currentPageName="ConciergeProposta">
-          <React.Suspense fallback={<PageFallback />}>
-            <ConciergeProposta />
-          </React.Suspense>
-        </LayoutWrapper>
-      } />
-      <Route path="/concierge/templates" element={
-        <LayoutWrapper currentPageName="ConciergeTemplates">
-          <React.Suspense fallback={<PageFallback />}>
-            <ConciergeTemplates />
-          </React.Suspense>
-        </LayoutWrapper>
-      } />
-      <Route path="/concierge/editor-proposta" element={
-        <LayoutWrapper currentPageName="ConciergePropostaEditor">
-          <React.Suspense fallback={<PageFallback />}>
-            <AdminProtectedRoute><PropostaEditor /></AdminProtectedRoute>
-          </React.Suspense>
-        </LayoutWrapper>
-      } />
       <Route path="/experiencias/balneario-camboriu-2026" element={
         <React.Suspense fallback={<PageFallback />}>
           <ProgramaOficialBC2026 />
@@ -190,7 +116,6 @@ function App() {
           <AuthenticatedApp />
         </Router>
         <Toaster />
-        <VisualEditAgent />
       </QueryClientProvider>
     </AuthProvider>
   )

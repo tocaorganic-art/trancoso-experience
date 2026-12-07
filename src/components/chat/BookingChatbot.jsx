@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageCircle, X, Send, Loader2, Bot } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 
 const FAQ_DATA = {
   repertorio: "Nosso repertório transita entre Afro House, Organic House e House Music. Criamos sets personalizados para cada evento, do sunset mais intimista ao dancefloor mais intenso.",
@@ -39,7 +39,7 @@ export default function BookingChatbot() {
     setIsLoading(true);
 
     try {
-      const response = await base44.integrations.Core.InvokeLLM({
+      const response = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Você é o assistente virtual da Toca Experience, um projeto de DJ formado por Tony Monteiro, especialistas em Afro House, Organic House e House Music.
 
 INFORMAÇÕES SOBRE O DUO:

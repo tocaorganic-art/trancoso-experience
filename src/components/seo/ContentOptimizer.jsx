@@ -8,7 +8,7 @@ import {
   Sparkles, Loader2, Copy, RefreshCw, CheckCircle, AlertTriangle, 
   Type, Target, Zap, BookOpen, ArrowRight
 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 const SAMPLE_CONTENTS = [
@@ -32,7 +32,7 @@ export default function ContentOptimizer() {
     setAnalysis(null);
 
     try {
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Você é um especialista em SEO e copywriting para o mercado de eventos e música eletrônica no Brasil.
 
 Analise este conteúdo do site Toca Experience (DJs em Trancoso, Afro House, eventos):

@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { TrendingUp, TrendingDown, Minus, Plus, Trash2, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 const MOCK_KEYWORD_DATA = [
@@ -37,7 +37,7 @@ export default function KeywordTracker() {
     
     setAnalyzing(true);
     try {
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Analise a keyword "${newKeyword}" para um site de DJs em Trancoso (Afro House, casamentos, eventos). Estime: posição provável no Google (1-100), volume de busca mensal, dificuldade SEO (0-100).`,
         response_json_schema: {
           type: "object",

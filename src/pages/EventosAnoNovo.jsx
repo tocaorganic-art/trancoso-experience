@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { motion } from "framer-motion";
 import { Calendar, Sparkles, Loader2, ArrowLeft, Users, Music, MessageCircle, CheckCircle, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ export default function EventosAnoNovo() {
 
   const { data: eventos = [], isLoading } = useQuery({
     queryKey: ['eventosAnoNovo'],
-    queryFn: () => base44.entities.EventoAnoNovo.list('data'),
+    queryFn: () => dataClient.entities.EventoAnoNovo.list('data'),
   });
 
   // Aplicar filtros
@@ -117,7 +117,7 @@ export default function EventosAnoNovo() {
     // Title otimizado para palavra-chave alvo
     document.title = `DJ para Réveillon Trancoso Luxo 2026/2027 | ${totalEventos} Eventos Exclusivos`;
 
-    const firstEventImage = eventosPaginados[0]?.imagem || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/959573c6d_IMG_1921.png";
+    const firstEventImage = eventosPaginados[0]?.imagem || "/media/959573c6d_IMG_1921.png";
 
     // Meta tags otimizadas
     const metaTags = [

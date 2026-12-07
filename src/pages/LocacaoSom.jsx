@@ -13,7 +13,7 @@ import {
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import EquipmentGallery from "@/components/equipamentos/EquipmentGallery";
 
 // Equipamentos data
@@ -22,7 +22,7 @@ const EQUIPAMENTOS = [
     id: "cdj",
     titulo: "CDJ Pioneer (Players Profissionais)",
     descricao: "Players profissionais Pioneer DJ ideais para DJs convidados e apresentações ao vivo. Compatíveis com pendrive, Rekordbox e conexões digitais. Entrega com cabos e integração ao mixer ou controladora.",
-    imagem: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/6a7bbf2de_djm-450-set-xdj-700.jpg",
+    imagem: "/media/6a7bbf2de_djm-450-set-xdj-700.jpg",
     alt: "Locação de CDJ Pioneer profissional para festas em casa",
     icon: Disc3
   },
@@ -30,7 +30,7 @@ const EQUIPAMENTOS = [
     id: "controladora",
     titulo: "Controladora Pioneer DJ",
     descricao: "Controladora Pioneer DJ ideal para eventos em casa com DJs que utilizam notebook e software (Rekordbox/Serato). Perfeita para festas em salas, varandas e rooftops, com controle do som em um único equipamento.",
-    imagem: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/14369715c_XDJ-RX3_prm_angle_210830_pc.png",
+    imagem: "/media/14369715c_XDJ-RX3_prm_angle_210830_pc.png",
     alt: "Aluguel de controladora Pioneer DJ para festas residenciais",
     icon: Music
   },
@@ -38,7 +38,7 @@ const EQUIPAMENTOS = [
     id: "subwoofer",
     titulo: "Subwoofers Profissionais",
     descricao: "Graves fortes, limpos e sem distorção. Ideais para música eletrônica, funk, pop e shows ao vivo em residências. Podem ser combinados com caixas full range para um sistema completo.",
-    imagem: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/b704a07b0_image.png",
+    imagem: "/media/b704a07b0_image.png",
     alt: "Locação de subwoofer profissional para eventos em casa",
     icon: Volume2
   },
@@ -46,7 +46,7 @@ const EQUIPAMENTOS = [
     id: "caixas",
     titulo: "Caixas de Som (Full Range / PA)",
     descricao: "Caixas de som de alta performance para cobertura uniforme dos ambientes. Ideais para festas em casa, jantares com DJ, eventos corporativos e encontros familiares.",
-    imagem: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/69f41bf0a_image.png",
+    imagem: "/media/69f41bf0a_image.png",
     alt: "Aluguel de caixas de som profissionais para residências",
     icon: Speaker
   },
@@ -62,7 +62,7 @@ const EQUIPAMENTOS = [
     id: "moving",
     titulo: "Moving Heads (Cabeças Móveis)",
     descricao: "Efeitos de luz dinâmicos com movimentos, gobos e cores. Trazem a sensação de balada/clube para dentro da sua residência, sincronizados com o som.",
-    imagem: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/0b2ab528b_image.png",
+    imagem: "/media/0b2ab528b_image.png",
     alt: "Aluguel de moving heads para festas residenciais",
     icon: Zap
   },
@@ -233,7 +233,7 @@ export default function LocacaoSom() {
     };
 
     try {
-      await base44.entities.EventData.create({
+      await dataClient.entities.EventData.create({
         client_name: formData.nome,
         client_email: formData.email,
         client_phone: formData.whatsapp,

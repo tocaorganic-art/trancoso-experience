@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, RefreshCw, Loader2 } from "lucide-react";
@@ -14,7 +14,7 @@ export default function ABTestManager() {
 
   const { data: testResults = [], isLoading, refetch } = useQuery({
     queryKey: ['abTests'],
-    queryFn: () => base44.entities.ABTest.list('-created_date', 1000),
+    queryFn: () => dataClient.entities.ABTest.list('-created_date', 1000),
   });
 
   const calculateMetrics = (testName) => {

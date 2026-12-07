@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { motion } from "framer-motion";
 import { ArrowLeft, Search, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ export default function ResultadosBusca() {
 
   const { data: eventos = [], isLoading } = useQuery({
     queryKey: ['eventos-busca'],
-    queryFn: () => base44.entities.EventoAnoNovo.list('data'),
+    queryFn: () => dataClient.entities.EventoAnoNovo.list('data'),
   });
 
   // Filtrar eventos baseado na busca

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 
 export default function FloatingChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,7 +52,7 @@ export default function FloatingChatWidget() {
 
       if (!response) {
         // Usar IA para resposta mais complexa
-        const aiResponse = await base44.integrations.Core.InvokeLLM({
+        const aiResponse = await dataClient.integrations.Core.InvokeLLM({
           prompt: `Você é o assistente virtual da Toca Experience, DJ Tony Monteiro especialistas em Afro House, Organic House e House Music em Trancoso.
           
 Informações importantes:

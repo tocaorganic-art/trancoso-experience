@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Check, Calendar, Music, MapPin, User } from "lucide-react";
 import { toast } from "sonner";
 import { useTracking } from "@/components/tracking/TrackingProvider";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 
 const STEPS = [
   { id: 1, title: "Sobre Você", icon: User },
@@ -96,7 +96,7 @@ export default function MultiStepQuotationForm({ onClose }) {
         source: 'website'
       };
 
-      await base44.entities.EventData.create(leadData);
+      await dataClient.entities.EventData.create(leadData);
 
 
       trackFormSubmission(formData);

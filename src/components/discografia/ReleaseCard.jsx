@@ -29,7 +29,7 @@ const ARTIST_LABELS = {
 };
 
 export default function ReleaseCard({ release, index, onPlay }) {
-  const fallbackImage = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/959573c6d_IMG_1921.png";
+  const fallbackImage = "/media/959573c6d_IMG_1921.png";
   
   return (
     <motion.div

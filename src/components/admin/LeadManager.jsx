@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +15,7 @@ export default function LeadManager() {
 
   const { data: leads = [], isLoading } = useQuery({
     queryKey: ['pendingLeads'],
-    queryFn: () => base44.entities.EventData.filter(
+    queryFn: () => dataClient.entities.EventData.filter(
       { conversion_status: { $in: ["pending", "contacted"] } },
       '-created_date',
       50
@@ -23,7 +23,7 @@ export default function LeadManager() {
   });
 
   const updateLeadMutation = useMutation({
-    mutationFn: ({ id, status }) => base44.entities.EventData.update(id, { conversion_status: status }),
+    mutationFn: ({ id, status }) => dataClient.entities.EventData.update(id, { conversion_status: status }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pendingLeads'] });
       toast.success("Status do lead atualizado!");
@@ -31,7 +31,7 @@ export default function LeadManager() {
   });
 
   const deleteLeadMutation = useMutation({
-    mutationFn: (id) => base44.entities.EventData.delete(id),
+    mutationFn: (id) => dataClient.entities.EventData.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pendingLeads'] });
       toast.success("Lead deletado!");

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Sparkles, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 // Knowledge Base simplificada inline
@@ -62,7 +62,7 @@ Pergunta do cliente: ${userMessage}
 
 Responda de forma concisa e útil. Se for sobre cotação/preço, sugira preencher o formulário. Máximo 2-3 linhas.`;
 
-      const response = await base44.integrations.Core.InvokeLLM({
+      const response = await dataClient.integrations.Core.InvokeLLM({
         prompt,
         add_context_from_internet: false
       });

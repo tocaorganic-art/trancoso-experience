@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -32,7 +32,7 @@ export default function ThemeSuggestions({ onClose, onCreate }) {
         music: "análises musicais, novos lançamentos, artistas emergentes de Afro House e Organic House"
       };
 
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Você é um especialista em marketing de conteúdo para DJs e eventos de luxo.
 
 Contexto: Toca Experience é uma empresa de DJs profissionais especializada em Afro House, Organic House, casamentos de luxo e eventos exclusivos em Trancoso, Bahia.

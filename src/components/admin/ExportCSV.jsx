@@ -1,7 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Download, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 export default function ExportCSV() {
@@ -10,7 +10,7 @@ export default function ExportCSV() {
   const exportToCSV = async () => {
     setIsExporting(true);
     try {
-      const leads = await base44.entities.EventData.list('-created_date', 10000);
+      const leads = await dataClient.entities.EventData.list('-created_date', 10000);
       
       // Headers do CSV
       const headers = [

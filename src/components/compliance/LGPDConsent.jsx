@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { motion, AnimatePresence } from "framer-motion";
 import { Shield, X } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 export default function LGPDConsent({ userEmail, onConsent }) {
@@ -17,7 +17,7 @@ export default function LGPDConsent({ userEmail, onConsent }) {
 
   const handleSubmit = async () => {
     try {
-      await base44.entities.UserConsent.create({
+      await dataClient.entities.UserConsent.create({
         user_email: userEmail,
         email_marketing_consent: consents.email,
         whatsapp_consent: consents.whatsapp,

@@ -55,7 +55,7 @@ export default function PreSaveBanner() {
           className="flex items-center justify-center"
         >
           <img 
-            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/45fbf25d5_anima_o_ultra_realista_e_ultra_hd_estilo.jpg?width=500&quality=75"
+            src="/media/45fbf25d5_anima_o_ultra_realista_e_ultra_hd_estilo.jpg"
             alt="True To Myself - Tony Monteiro"
             className="w-full max-w-sm md:max-w-md rounded-xl md:rounded-2xl shadow-2xl border-2 md:border-4 border-white/20"
             loading="lazy"
