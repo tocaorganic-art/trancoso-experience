@@ -35,6 +35,7 @@ const usePrefetchCriticalRoutes = () => {
   useEffect(() => {
     const conn = navigator.connection;
     if (conn && (conn.saveData || /(^|-)2g$|3g/.test(conn.effectiveType || ''))) return undefined;
+    const run = () => prefetchPages(PREFETCH_ROUTES);
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(run, { timeout: 4000 });
       return () => window.cancelIdleCallback(id);

@@ -104,7 +104,7 @@ export default function BlogPostPage() {
         "name": "Toca Experience",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://trancoso-experience-439c5a8b.base44.app/icon-512.png"
+          "url": "https://tocaexperience.com.br/icon-512.png"
         }
       },
       "mainEntityOfPage": {

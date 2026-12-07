@@ -10,7 +10,6 @@ import TocaLogo from "@/components/brand/TocaLogo";
 import MainNav from "@/components/layout/MainNav";
 
 const GlobalSearchBar = React.lazy(() => import("@/components/search/GlobalSearchBar"));
-const FloatingChatWidget = React.lazy(() => import("@/components/chatbot/FloatingChatWidget"));
 
 export default function Layout({ children, currentPageName }) {
   useEffect(() => {
@@ -67,7 +66,6 @@ export default function Layout({ children, currentPageName }) {
 
     // Resource Hints - DNS prefetch + Preconnect para CDNs críticos
     const prefetchDomains = [
-      'https://base44.app',
       'https://qtrypzzcjebvfcihiynt.supabase.co',
       'https://fonts.gstatic.com',
       'https://www.googletagmanager.com',
@@ -557,11 +555,6 @@ export default function Layout({ children, currentPageName }) {
             <SiteFooterInfo />
           </div>
         </footer>
-
-        {/* Floating Chat Widget */}
-        <React.Suspense fallback={null}>
-          <FloatingChatWidget />
-        </React.Suspense>
         </div>
     </TrackingProvider>
   );
