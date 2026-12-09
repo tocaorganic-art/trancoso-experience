@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent } from "@/components/ui/card";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { CreditCard, QrCode, Loader2, CheckCircle2, Mail, Phone, User } from "lucide-react";
 import { toast } from "sonner";
 
@@ -40,7 +40,7 @@ export default function CheckoutModal({ isOpen, onClose, evento, selection }) {
       // Criar reservas para cada tipo de ingresso
       const reservations = await Promise.all(
         selection.tickets.map(async (item) => {
-          return await base44.entities.Reservation.create({
+          return await dataClient.entities.Reservation.create({
             evento_id: evento.id,
             ticket_id: item.ticket.id,
             user_email: formData.email,
@@ -60,7 +60,7 @@ export default function CheckoutModal({ isOpen, onClose, evento, selection }) {
       await Promise.all(
         selection.tickets.map(async (item) => {
           const novaQtdVendida = (item.ticket.quantidade_vendida || 0) + item.quantidade;
-          return await base44.entities.Ticket.update(item.ticket.id, {
+          return await dataClient.entities.Ticket.update(item.ticket.id, {
             quantidade_vendida: novaQtdVendida
           });
         })

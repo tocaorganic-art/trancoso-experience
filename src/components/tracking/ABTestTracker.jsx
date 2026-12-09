@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 
 /**
  * Componente para rastrear testes A/B
@@ -32,7 +32,7 @@ export default function ABTestTracker({ testName, element, children, onVariantSe
 
   const trackView = async (v) => {
     try {
-      await base44.entities.ABTest.create({
+      await dataClient.entities.ABTest.create({
         test_name: testName,
         variant: v,
         element_tested: element,
@@ -48,7 +48,7 @@ export default function ABTestTracker({ testName, element, children, onVariantSe
 
   const trackClick = async () => {
     try {
-      await base44.entities.ABTest.create({
+      await dataClient.entities.ABTest.create({
         test_name: testName,
         variant: variant,
         element_tested: element,
@@ -64,7 +64,7 @@ export default function ABTestTracker({ testName, element, children, onVariantSe
 
   const trackConversion = async (revenue = 0) => {
     try {
-      await base44.entities.ABTest.create({
+      await dataClient.entities.ABTest.create({
         test_name: testName,
         variant: variant,
         element_tested: element,

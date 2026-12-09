@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { ArrowLeft, Plane, Heart, Globe, Star, CheckCircle, Music, Sparkles, MessageCircle, Calendar, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
@@ -62,7 +62,7 @@ export default function DestinationWedding() {
     setIsSubmitting(true);
 
     try {
-      await base44.entities.EventData.create({
+      await dataClient.entities.EventData.create({
         client_name: formData.nome,
         client_email: formData.email,
         client_phone: formData.telefone,

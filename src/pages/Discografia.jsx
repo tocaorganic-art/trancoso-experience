@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { motion } from "framer-motion";
 import { Disc3, Music, Loader2, ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -74,7 +74,7 @@ export default function Discografia() {
 
   const { data: releases = [], isLoading } = useQuery({
     queryKey: ['releases'],
-    queryFn: () => base44.entities.Release.list('-release_date'),
+    queryFn: () => dataClient.entities.Release.list('-release_date'),
   });
 
   // Aplicar filtros

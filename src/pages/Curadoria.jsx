@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { motion } from "framer-motion";
 import { Music, Headphones, Calendar, Loader2, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -57,7 +57,7 @@ export default function Curadoria() {
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPosts'],
-    queryFn: () => base44.entities.BlogPost.filter({ published: true }, '-created_date'),
+    queryFn: () => dataClient.entities.BlogPost.filter({ published: true }, '-created_date'),
   });
 
   const filteredPosts = activeCategory === "all" 

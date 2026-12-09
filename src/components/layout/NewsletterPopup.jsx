@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import { subscribeMailchimp } from "@/functions/subscribeMailchimp";
+import { dataClient } from "@/api/dataClient";
+
+// Cadastro de newsletter: grava no Firestore (coleção experience_newsletter).
+const subscribeMailchimp = async ({ email, name }) => {
+  await dataClient.entities.Newsletter.create({ email, nome: name });
+  return { data: { success: true, message: "Cadastro realizado. Obrigado!" } };
+};
 
 export default function NewsletterPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +46,7 @@ export default function NewsletterPopup() {
 
     try {
       const response = await subscribeMailchimp({ email, name });
-      console.log('Mailchimp response:', response);
+      
 
       if (response.data?.success) {
         setIsSuccess(true);

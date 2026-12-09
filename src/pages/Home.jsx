@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Globe, Music, Sparkles, Instagram, Facebook, Music2, Link, Headphones } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 import { DsButton, EcosystemHub, HeroCinematic, MarqueeStrip, ServiceGrid, ShareButton, StickyCTA } from "@shared";
 import { Building2, ConciergeBell, Disc3 as DiscIcon, Heart, Newspaper as NewsIcon, PartyPopper, Speaker } from "@shared/icons";
@@ -81,7 +81,7 @@ export default function Home() {
 
 
       // Grava o lead na entidade EventData (mesmo caminho dos demais formulários do site).
-      await base44.entities.EventData.create({
+      await dataClient.entities.EventData.create({
         client_name: formData.nome,
         client_email: formData.email,
         client_phone: formData.telefone,
@@ -278,7 +278,7 @@ export default function Home() {
             >
               <div className="flex items-center gap-4 mb-6">
                 <img
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/f6262c8a5_IMG_8909.JPEG?width=128&quality=80"
+                  src="/media/f6262c8a5_IMG_8909.JPEG"
                   alt="Tony Monteiro - DJ Afro House"
                   loading="lazy"
                   className="w-16 h-16 rounded-full object-cover"

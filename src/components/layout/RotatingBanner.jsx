@@ -23,7 +23,7 @@ const BANNER_ITEMS = [
     title: "Locação de Som",
     subtitle: "Pioneer DJ",
     description: "Equipamentos profissionais para sua festa",
-    backgroundImage: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/6a7bbf2de_djm-450-set-xdj-700.jpg",
+    backgroundImage: "/media/6a7bbf2de_djm-450-set-xdj-700.jpg",
     link: "LocacaoSom",
     gradient: "from-purple-600/90 to-indigo-700/90"
   },
@@ -32,7 +32,7 @@ const BANNER_ITEMS = [
     title: "Discografia",
     subtitle: "Tony Monteiro",
     description: "Singles, EPs & Remixes",
-    backgroundImage: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/f6262c8a5_IMG_8909.JPEG",
+    backgroundImage: "/media/f6262c8a5_IMG_8909.JPEG",
     link: "Discografia",
     gradient: "from-gray-700/90 to-gray-900/90"
   }

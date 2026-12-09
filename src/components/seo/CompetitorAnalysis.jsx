@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Legend } from "recharts";
 import { Search, Loader2, Globe, TrendingUp } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 const MOCK_COMPETITORS = [
@@ -41,7 +41,7 @@ export default function CompetitorAnalysis() {
     
     setAnalyzing(true);
     try {
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Analise o site concorrente "${newCompetitor}" no mercado de DJs e eventos. Estime métricas SEO: autoridade de domínio (0-100), quantidade de keywords ranqueadas, backlinks, qualidade de conteúdo (0-100), SEO técnico (0-100), presença social (0-100).`,
         response_json_schema: {
           type: "object",
@@ -87,7 +87,7 @@ export default function CompetitorAnalysis() {
         ...c.metrics
       }));
 
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Analise estes dados de concorrentes SEO e gere insights estratégicos para a Toca Experience (empresa de DJs em Trancoso):
 
 Dados: ${JSON.stringify(competitorData)}

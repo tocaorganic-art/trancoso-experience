@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,7 @@ export default function TicketSelector({ eventoId, onSelect }) {
   const { data: tickets = [], isLoading } = useQuery({
     queryKey: ['tickets', eventoId],
     queryFn: async () => {
-      const allTickets = await base44.entities.Ticket.filter({ evento_id: eventoId, ativo: true });
+      const allTickets = await dataClient.entities.Ticket.filter({ evento_id: eventoId, ativo: true });
       return allTickets.map(ticket => ({
         ...ticket,
         quantidade_disponivel: ticket.quantidade_total - (ticket.quantidade_vendida || 0)

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, User, Loader2, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -34,7 +34,7 @@ export default function BlogPostPage() {
 
   const { data: post, isLoading } = useQuery({
     queryKey: ['blogPost', postId],
-    queryFn: () => base44.entities.BlogPost.filter({ id: postId }),
+    queryFn: () => dataClient.entities.BlogPost.filter({ id: postId }),
     enabled: !!postId,
     select: (data) => data[0]
   });
@@ -104,7 +104,7 @@ export default function BlogPostPage() {
         "name": "Toca Experience",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://trancoso-experience-439c5a8b.base44.app/icon-512.png"
+          "url": "https://tocaexperience.com.br/icon-512.png"
         }
       },
       "mainEntityOfPage": {

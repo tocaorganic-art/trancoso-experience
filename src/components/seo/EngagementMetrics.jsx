@@ -6,7 +6,7 @@ import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   AreaChart, Area, PieChart, Pie, Cell, Legend, BarChart, Bar
 } from "recharts";
 import { Eye, Clock, MousePointer, Users, Loader2, Sparkles } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { toast } from "sonner";
 
 const TRAFFIC_DATA = [
@@ -48,7 +48,7 @@ export default function EngagementMetrics() {
   const generateInsights = async () => {
     setLoading(true);
     try {
-      const result = await base44.integrations.Core.InvokeLLM({
+      const result = await dataClient.integrations.Core.InvokeLLM({
         prompt: `Analise estas métricas de engajamento de um site de DJs (Toca Experience):
 
 Tráfego: ${JSON.stringify(TRAFFIC_DATA)}

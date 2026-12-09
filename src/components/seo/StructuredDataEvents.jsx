@@ -36,7 +36,7 @@ export default function StructuredDataEvents({ eventos = [] }) {
           }
         },
         "image": [
-          evento.imagem || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/959573c6d_IMG_1921.png?width=1200&quality=85&format=webp"
+          evento.imagem || "/media/959573c6d_IMG_1921.png"
         ],
         "organizer": {
           "@type": "Organization",

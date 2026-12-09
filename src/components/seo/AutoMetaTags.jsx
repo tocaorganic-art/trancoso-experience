@@ -55,7 +55,7 @@ export default function AutoMetaTags({
     const ogTags = [
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:image", content: ogImage || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68f2dbf0b11165a8439c5a8b/959573c6d_IMG_1921.png" },
+      { property: "og:image", content: ogImage || "/media/959573c6d_IMG_1921.png" },
       { property: "og:url", content: canonical || window.location.href },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

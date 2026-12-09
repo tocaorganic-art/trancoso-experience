@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { useTracking } from "@/components/tracking/TrackingProvider";
 import MultiStepQuotationForm from "@/components/ai/MultiStepQuotationForm";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -65,7 +65,7 @@ export default function Cotacao() {
 
 
       // Grava o lead na entidade EventData (mesmo caminho dos demais formulários do site).
-      await base44.entities.EventData.create({
+      await dataClient.entities.EventData.create({
         client_name: formData.nome,
         client_email: formData.email,
         client_phone: formData.telefone,

@@ -32,3 +32,6 @@ base44/.app.jsonc
 
 # Memoria local do Claude Code (autoMemoryDirectory aponta para a vault segundo-cerebro)
 .claude/settings.local.json
+
+# Cache local do Firebase CLI
+.firebase/

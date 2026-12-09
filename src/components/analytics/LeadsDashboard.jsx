@@ -1,6 +1,6 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { dataClient } from "@/api/dataClient";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Users, DollarSign, Calendar, Loader2 } from "lucide-react";
 
@@ -10,7 +10,7 @@ import { TrendingUp, Users, DollarSign, Calendar, Loader2 } from "lucide-react";
 export default function LeadsDashboard() {
   const { data: eventData = [], isLoading } = useQuery({
     queryKey: ['eventData'],
-    queryFn: () => base44.entities.EventData.list('-created_date', 100),
+    queryFn: () => dataClient.entities.EventData.list('-created_date', 100),
   });
 
   if (isLoading) {
