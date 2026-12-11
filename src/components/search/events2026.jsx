@@ -122,7 +122,7 @@ export const events2026 = [
   },
   {
     id: "ayumar-wesley-28",
-    name: "AYUMAR — Wesley Safadão",
+    name: "AYUMAR: Wesley Safadão",
     artist: "Wesley Safadão",
     local: "Fly Club",
     region: "Trancoso",
@@ -174,7 +174,7 @@ export const events2026 = [
   },
   {
     id: "ayumar-jorge-mateus-30",
-    name: "AYUMAR — Jorge & Mateus",
+    name: "AYUMAR: Jorge & Mateus",
     artist: "Jorge & Mateus",
     local: "Fly Club",
     region: "Trancoso",
@@ -187,7 +187,7 @@ export const events2026 = [
   },
   {
     id: "ayumar-bell-marques-31",
-    name: "AYUMAR — Bell Marques",
+    name: "AYUMAR: Bell Marques",
     artist: "Bell Marques",
     local: "Fly Club",
     region: "Trancoso",
@@ -267,7 +267,7 @@ export const events2026 = [
   },
   {
     id: "ayumar-benzadeus-02",
-    name: "AYUMAR — Grupo Benzadeus",
+    name: "AYUMAR: Grupo Benzadeus",
     artist: "Grupo Benzadeus",
     local: "Fly Club",
     region: "Trancoso",
@@ -306,7 +306,7 @@ export const events2026 = [
   },
   {
     id: "santo-verao-02",
-    name: "Santo Verão 2026 — João Gomes + Saulo Fernandes",
+    name: "Santo Verão 2026: João Gomes + Saulo Fernandes",
     artist: "João Gomes, Saulo Fernandes",
     local: "UIKI - Arraial d'Ajuda",
     region: "Arraial d'Ajuda",

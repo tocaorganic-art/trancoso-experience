@@ -254,7 +254,7 @@ export default function Home() {
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-gradient-to-r from-gray-600 to-gray-800 bg-clip-text text-transparent">
-                Ethos — Nossa Essência
+                Ethos: Nossa Essência
               </span>
             </h2>
             <p className="text-gray-500 text-base md:text-lg max-w-3xl mx-auto leading-relaxed px-4">

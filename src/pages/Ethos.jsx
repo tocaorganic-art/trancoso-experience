@@ -84,10 +84,10 @@ export default function Ethos() {
           <Card className="border" style={{ borderColor: "var(--toca-border)" }}>
             <CardContent className="p-8">
               <p className="text-lg leading-relaxed mb-4" style={{ color: "var(--toca-text-muted)" }}>
-                A <strong>Toca</strong> nasceu em Trancoso em 2015, na música — eventos, sonorização e curadoria musical, com equipamentos Pioneer de última geração e foco em excelência técnica.
+                A <strong>Toca</strong> nasceu em Trancoso em 2015, na música: eventos, sonorização e curadoria musical, com equipamentos Pioneer de última geração e foco em excelência técnica.
               </p>
               <p className="text-lg leading-relaxed mb-4" style={{ color: "var(--toca-text-muted)" }}>
-                Essa mesma busca por qualidade e cuidado com os detalhes deu origem a um ecossistema maior: a <strong>Toca Experience</strong> passou a ser a vitrine de um conjunto de serviços pensados para quem vive e visita Trancoso — do <strong>Concierge</strong> privativo à rede de profissionais locais da <strong>Trancoso Resolve</strong> e à mobilidade da <strong>Trancoso Move</strong>.
+                Essa mesma busca por qualidade e cuidado com os detalhes deu origem a um ecossistema maior: a <strong>Toca Experience</strong> passou a ser a vitrine de um conjunto de serviços pensados para quem vive e visita Trancoso, do <strong>Concierge</strong> privativo à rede de profissionais locais da <strong>Trancoso Resolve</strong> e à mobilidade da <strong>Trancoso Move</strong>.
               </p>
               <p className="text-lg leading-relaxed" style={{ color: "var(--toca-text-muted)" }}>
                 Cada produto mantém a própria marca, o próprio site e o próprio atendimento. O que une todos é a mesma assinatura: hospitalidade genuína, atenção aos detalhes e identidade com Trancoso.
@@ -134,7 +134,7 @@ export default function Ethos() {
           <Card className="border" style={{ borderColor: "var(--toca-border)" }}>
             <CardContent className="p-8">
               <p className="text-lg leading-relaxed" style={{ color: "var(--toca-text-muted)" }}>
-                Conectar pessoas aos melhores serviços de Trancoso através de um ecossistema coeso — Toca Experience, Concierge, Trancoso Resolve e Trancoso Move —, oferecendo curadoria, confiança e hospitalidade em cada ponto de contato.
+                Conectar pessoas aos melhores serviços de Trancoso através de um ecossistema coeso (Toca Experience, Concierge, Trancoso Resolve e Trancoso Move), oferecendo curadoria, confiança e hospitalidade em cada ponto de contato.
               </p>
             </CardContent>
           </Card>
@@ -156,7 +156,7 @@ export default function Ethos() {
           <Card className="border" style={{ borderColor: "var(--toca-border)" }}>
             <CardContent className="p-8">
               <p className="text-lg leading-relaxed" style={{ color: "var(--toca-text-muted)" }}>
-                Ser a referência de Trancoso quando o assunto é hospitalidade: o primeiro lugar em que moradores e visitantes pensam para encontrar eventos, concierge, profissionais locais ou um deslocamento — um ecossistema que cresce com a própria cidade.
+                Ser a referência de Trancoso quando o assunto é hospitalidade: o primeiro lugar em que moradores e visitantes pensam para encontrar eventos, concierge, profissionais locais ou um deslocamento. É um ecossistema que cresce com a própria cidade.
               </p>
             </CardContent>
           </Card>
@@ -195,7 +195,7 @@ export default function Ethos() {
                 </div>
                 <h3 className="text-xl font-medium mb-2">Identidade com Trancoso</h3>
                 <p style={{ color: "var(--toca-text-muted)" }}>
-                  Trancoso não é apenas o nosso endereço — é a inspiração por trás de cada serviço que construímos.
+                  Trancoso não é apenas o nosso endereço, é a inspiração por trás de cada serviço que construímos.
                 </p>
               </CardContent>
             </Card>
@@ -233,7 +233,7 @@ export default function Ethos() {
                 <ConciergeBell className="w-8 h-8 mb-4" style={{ color: "var(--toca-laranja)" }} />
                 <h3 className="text-white text-xl font-medium mb-2">Toca Experience &amp; Concierge</h3>
                 <p style={{ color: "#E4D5BE" }}>
-                  Eventos, sonorização, curadoria musical e concierge privativo — chef, barman, governança e logística sob medida.
+                  Eventos, sonorização, curadoria musical e concierge privativo: chef, barman, governança e logística sob medida.
                 </p>
                 <Link to={createPageUrl("Concierge")} className="mt-4 inline-block underline text-sm font-bold" style={{ color: "var(--toca-areia)" }}>
                   Conhecer o Concierge

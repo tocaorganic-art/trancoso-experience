@@ -107,7 +107,7 @@ export default function LGPDConsent({ userEmail, onConsent }) {
 
               <div className="flex items-center justify-between">
                 <p className="text-xs text-gray-500">
-                  Conforme <a href="/politica-privacidade" className="underline">Política de Privacidade</a> (LGPD)
+                  Conforme <a href="/PoliticaPrivacidade" className="underline">Política de Privacidade</a> (LGPD)
                 </p>
                 <div className="flex gap-2">
                   <Button variant="ghost" onClick={() => setShow(false)} size="sm">
