@@ -1,4 +1,5 @@
 import React from "react";
+import { medirLead, medirCliqueWhatsApp } from "@/lib/eventos";
 import GoogleTagManager from "./GoogleTagManager";
 import GoogleAnalytics4 from "./GoogleAnalytics4";
 import MetaPixel from "./MetaPixel";
@@ -10,6 +11,12 @@ import MetaPixel from "./MetaPixel";
 export default function TrackingProvider({ children }) {
   const GTM_ID = "GTM-M6JSFD39";
   const META_PIXEL_ID = "1204913388179659";
+
+  React.useEffect(() => {
+    const ouvir = (e) => medirCliqueWhatsApp(window, e);
+    document.addEventListener("click", ouvir);
+    return () => document.removeEventListener("click", ouvir);
+  }, []);
 
   return (
     <>
@@ -56,14 +63,7 @@ export const useTracking = () => {
       });
     }
 
-    // Google Ads Conversion (será configurado via GTM)
-    if (window.gtag) {
-      window.gtag('event', 'conversion', {
-        'send_to': 'AW-XXXXXXXXX/XXXXX', // Substituir pelo ID real
-        'value': 1.0,
-        'currency': 'BRL'
-      });
-    }
+    medirLead(window, formData);
   }, []);
 
   const trackWhatsAppClick = React.useCallback(() => {
