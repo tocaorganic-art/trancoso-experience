@@ -25,7 +25,7 @@ const ROUTES = [
   { path: "/Ethos", title: "Ethos | Toca Experience", description: "O jeito Toca Experience de produzir: respeito ao território de Trancoso, equipe local, música ao vivo e hospitalidade de alto padrão." },
   { path: "/Cotacao", title: "Cotação de Evento em Trancoso | Toca Experience", description: "Peça cotação de evento em Trancoso: informe data, número de convidados e formato e receba proposta da Toca Experience." },
   { path: "/Concierge", title: "Concierge em Trancoso | Toca Concierge", description: "Concierge de alto padrão em Trancoso: villas com equipe, chef particular, transfers e experiências exclusivas pelo Toca Concierge." },
-  { path: "/About", title: "Sobre a Toca Experience | Desde 2015 em Trancoso", description: "A Toca Experience nasceu em 2015 em Trancoso, na música e sonorização, e hoje reúne Toca Experience, Toca Concierge, Trancoso Resolve e Trancoso Move." },
+  { path: "/About", title: "Sobre a Toca Experience | Desde 2015 em Trancoso", description: "A Toca Experience nasceu em 2015 em Trancoso, na música e sonorização, e hoje reúne Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve." },
   { path: "/Contact", title: "Contato | Toca Experience Trancoso", description: "Fale com a Toca Experience em Trancoso: eventos, casamentos, locação de som e experiências. Atendimento em português, espanhol e inglês." },
   { path: "/experiencias/balneario-camboriu-2026", title: "Balneário Camboriú 2026 | Experiência Toca", description: "Experiência Toca em Balneário Camboriú 2026: programação, estrutura e como participar do evento com a equipe Toca Experience." },
   { path: "/PoliticaPrivacidade", title: "Política de Privacidade | Toca Experience", description: "Como a Toca Experience trata dados pessoais, cookies e consentimento, conforme a LGPD." },
@@ -64,7 +64,7 @@ for (const r of ROUTES) {
 
 // Rotas reais do app sem head proprio: recebem o shell (noindex) para que o
 // Firebase sirva 200 nelas e 404 de verdade em qualquer outra URL.
-const SHELL_ROUTES = ["/Home", "/BlogPost", "/Obrigado", "/ResultadosBusca", "/reveillon-trancoso-2027"];
+const SHELL_ROUTES = ["/Home", "/BlogPost", "/Obrigado", "/ResultadosBusca", "/reveillon-trancoso-2027", "/AnoNovoTrancoso", "/ano-novo"];
 const noindexShell = src.replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>');
 for (const p of SHELL_ROUTES) {
   const dir = path.join(DIST, p.replace(/^\//, ''));
