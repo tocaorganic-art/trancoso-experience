@@ -16,10 +16,12 @@ export default function SpotifyArtistPlayer({ className = "" }) {
         title="Ouça Tony Monteiro no Spotify"
         src={EMBED_SRC}
         width="100%"
-        height="152"
+        height="352"
         frameBorder="0"
         allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
         style={{ borderRadius: "12px", display: "block", maxWidth: "100%", border: 0 }}
       />
       <a
