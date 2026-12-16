@@ -15,7 +15,7 @@ const eventos = [
   
   // 28 DEZ
   {data:"28 DEZ", dia:"domingo, 28 de dezembro", titulo:"Réveillon Sal de Caraíva 2026", local:"Caraíva", venue:"Caraíva", tags:["Caraíva"]},
-  {data:"28 DEZ", dia:"domingo, 28 de dezembro", titulo:"Réveillon Ayumar 2026", local:"Trancoso", venue:"Clube de Voo Trancoso", tags:["Trancoso"]},
+  {data:"28 DEZ", dia:"segunda-feira, 28 de dezembro de 2026", titulo:"Réveillon Ayumar", local:"Trancoso", venue:"Fly Club Trancoso", tags:["Trancoso"]},
   {data:"28 DEZ", dia:"domingo, 28 de dezembro", titulo:"Réveillon Elemental Trancoso 2026", local:"Trancoso", venue:"Almar Trancoso", tags:["Trancoso"]},
   {data:"28 DEZ", dia:"domingo, 28 de dezembro", titulo:"Alta Costura - Nós Amamos", local:"Trancoso", venue:"Trancoso", tags:["Trancoso"]},
   {data:"28 DEZ", dia:"domingo, 28 de dezembro", titulo:"Festival de Sundance 2026", local:"Arraial d'Ajuda", venue:"Arraial d'Ajuda", tags:["Arraial"]},
@@ -29,7 +29,7 @@ const eventos = [
   // 30 DEZ
   {data:"30 DEZ", dia:"terça-feira, 30 de dezembro", titulo:"AWÊ Réveillon Caraíva 2026", local:"Caraíva", venue:"Casa Incrível", tags:["Caraíva"]},
   {data:"30 DEZ", dia:"terça-feira, 30 de dezembro", titulo:"O telhado", local:"Caraíva", venue:"Caraíva", tags:["Caraíva"]},
-  {data:"30 DEZ", dia:"terça-feira, 30 de dezembro", titulo:"Réveillon Ayumar 2026", local:"Trancoso", venue:"Clube de Voo Trancoso", tags:["Trancoso"]},
+  {data:"30 DEZ", dia:"quarta-feira, 30 de dezembro de 2026", titulo:"Réveillon Ayumar", local:"Trancoso", venue:"Fly Club Trancoso", tags:["Trancoso"]},
   {data:"30 DEZ", dia:"terça-feira, 30 de dezembro", titulo:"Réveillon Elemental Trancoso 2026", local:"Trancoso", venue:"Almar Trancoso", tags:["Trancoso"]},
   {data:"30 DEZ", dia:"terça-feira, 30 de dezembro", titulo:"Alto - Oboé", local:"Trancoso", venue:"Trancoso", tags:["Trancoso"]},
   {data:"30 DEZ", dia:"terça-feira, 30 de dezembro", titulo:"Mahal Zé Barbudo", local:"Trancoso", venue:"Trancoso", tags:["Trancoso"]},
@@ -41,7 +41,7 @@ const eventos = [
   {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"Réveillon Elemental Trancoso 2026", local:"Trancoso", venue:"Almar Trancoso", tags:["Trancoso","Réveillon"]},
   {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"Réveillon Sal de Caraíva 2026", local:"Caraíva", venue:"Caraíva", tags:["Caraíva","Réveillon"]},
   {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"VIVA Caraíva 2026", local:"Caraíva", venue:"Frente Mar", tags:["Caraíva","Réveillon"]},
-  {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"Réveillon Ayumar 2026", local:"Trancoso", venue:"Clube de Voo Trancoso", tags:["Trancoso","Réveillon"]},
+  {data:"31 DEZ", dia:"quinta-feira, 31 de dezembro de 2026", titulo:"Réveillon Ayumar", local:"Trancoso", venue:"Fly Club Trancoso", tags:["Trancoso","Réveillon"]},
   {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"Réveillon Aura Trancoso 2026", local:"Trancoso", venue:"Trancoso", tags:["Trancoso","Réveillon"]},
   {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"Réveillon Corujão 2026", local:"Arraial d'Ajuda", venue:"Corujão", tags:["Arraial","Réveillon"]},
   {data:"31 DEZ", dia:"quarta-feira, 31 de dezembro", titulo:"Sundance - Réveillon 2026", local:"Arraial d'Ajuda", venue:"Arraial d'Ajuda", tags:["Arraial","Réveillon"]},
@@ -53,13 +53,14 @@ const eventos = [
   {data:"01 JAN", dia:"quinta-feira, 1 de janeiro", titulo:"Réveillon Elemental Trancoso 2026", local:"Trancoso", venue:"Almar Trancoso", tags:["Trancoso"]},
   
   // 02 JAN
-  {data:"02 JAN", dia:"sexta-feira, 02 de janeiro", titulo:"Réveillon Ayumar 2026", local:"Trancoso", venue:"Clube de Voo Trancoso", tags:["Trancoso"]},
+  
   {data:"02 JAN", dia:"sexta-feira, 02 de janeiro", titulo:"Verão PDX Caraíva", local:"Caraíva", venue:"Caraíva", tags:["Caraíva"]},
   {data:"02 JAN", dia:"sexta-feira, 02 de janeiro", titulo:"Réveillon Elemental Trancoso 2026", local:"Trancoso", venue:"Almar Trancoso", tags:["Trancoso"]},
   {data:"02 JAN", dia:"sexta-feira, 02 de janeiro", titulo:"Festival de Sundance 2026", local:"Arraial d'Ajuda", venue:"Arraial d'Ajuda", tags:["Arraial"]},
   {data:"02 JAN", dia:"sexta-feira, 02 de janeiro", titulo:"Alta - Maracutaia", local:"Trancoso", venue:"Trancoso", tags:["Trancoso"]},
   
   // 03 JAN
+  {data:"03 JAN", dia:"domingo, 03 de janeiro de 2027", titulo:"Réveillon Ayumar", local:"Trancoso", venue:"Fly Club Trancoso", tags:["Trancoso"]},
   {data:"03 JAN", dia:"sábado, 03 de janeiro", titulo:"AWÊ Réveillon Caraíva 2026", local:"Caraíva", venue:"Casa Incrível", tags:["Caraíva"]},
   {data:"03 JAN", dia:"sábado, 03 de janeiro", titulo:"Réveillon Sal de Caraíva 2026", local:"Caraíva", venue:"Caraíva", tags:["Caraíva"]},
   {data:"03 JAN", dia:"sábado, 03 de janeiro", titulo:"Aura Sunset", local:"Trancoso", venue:"Trancoso", tags:["Trancoso"]},

@@ -163,7 +163,7 @@ export default function Home() {
           eyebrow="TRANCOSO · BAHIA"
           title="Experiências que conectam você ao seu"
           titleAccent="próximo destino."
-          subtitle="Um ecossistema. Todas as experiências. A vitrine digital dos nossos projetos e serviços: Toca Experience, Toca Concierge, Trancoso Resolve e Trancoso Move."
+          subtitle="Um ecossistema. Todas as experiências. A vitrine digital dos nossos projetos e serviços: Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve."
           background={
             <React.Suspense fallback={null}>
               <VideoBackground />

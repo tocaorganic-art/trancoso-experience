@@ -139,11 +139,11 @@ export default function Layout({ children, currentPageName }) {
       "CasamentosTrancoso": "Casamentos de luxo em Trancoso. Som profissional Pioneer, trilha personalizada e experiência inesquecível para seu grande dia.",
       "AluguelEquipamentos": "Aluguel de equipamentos profissionais em Trancoso: Pioneer CDJ-3000, Controladoras DDJ, caixas de som e iluminação para festas e eventos.",
       "EventosCorporativos": "Eventos corporativos em Trancoso. Festas empresariais, lançamentos de produtos e confraternizações com música de alta qualidade.",
-      "EventosAnoNovo": "Guia completo de festas e eventos de Réveillon 2026/2027 em Trancoso, Caraíva e Arraial d'Ajuda. Mais de 40 opções de festas premium, open bar, música internacional. Ingressos e reservas disponíveis.",
+      "EventosAnoNovo": "Guia completo de festas e eventos de Réveillon 2026/2027 em Trancoso, Caraíva e Arraial d'Ajuda. Open bar diário, classificação 18 anos ou mais. Ingressos e reservas pelo WhatsApp oficial.",
       "LocacaoSom": "Locação de equipamentos de som profissional em Trancoso: Pioneer CDJ-3000, DJM-V10, Funktion-One, iluminação LED. Instalação e suporte técnico inclusos. Ideal para casamentos, festas e eventos.",
       "Curadoria": "Curadoria musical especializada em Afro House, Organic House e House Music. Playlists exclusivas, sets ao vivo e conteúdo selecionado por Tony Monteiro.",
       "Discografia": "Discografia completa de Tony Monteiro. Ouça lançamentos, remixes e produções originais de Afro House e Organic House. Disponível no Spotify, SoundCloud e Apple Music.",
-      "Ethos": "Conheça o Ethos da Toca: missão, visão e valores de um ecossistema que une Toca Experience, Concierge, Trancoso Resolve e Trancoso Move em Trancoso.",
+      "Ethos": "Conheça o Ethos da Toca: missão, visão e valores de um ecossistema que une Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve em Trancoso.",
       "Cotacao": "Solicite um orçamento personalizado para casamentos, eventos corporativos, festas privadas e Réveillon em Trancoso.",
       "Obrigado": "Sua cotação foi recebida! A equipe Toca Experience entrará em contato em breve para discutir os detalhes do seu evento exclusivo.",
       "Concierge": "Concierge privativo em Trancoso: propostas completas com concierge, chef privativo, barman, DJ e logística em destinos premium.",
@@ -190,7 +190,7 @@ export default function Layout({ children, currentPageName }) {
       },
       "EventosAnoNovo": {
         title: "Réveillon Trancoso 2026/2027 | Guia Completo de Festas de Ano Novo Premium",
-        description: "Mais de 40 eventos exclusivos de Réveillon em Trancoso, Caraíva e Arraial d'Ajuda. DJs internacionais, open bar premium, festas na praia.",
+        description: "Réveillon Ayumar no Fly Club Trancoso, open bar diário, classificação 18 anos ou mais.",
         type: "website"
       },
       "CasamentosTrancoso": {

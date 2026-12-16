@@ -24,7 +24,7 @@ export default function Ethos() {
       metaDescription.name = "description";
       document.head.appendChild(metaDescription);
     }
-    metaDescription.content = "Conheça o Ethos da Toca: missão, visão e valores de um ecossistema que une Toca Experience, Concierge, Trancoso Resolve e Trancoso Move em Trancoso.";
+    metaDescription.content = "Conheça o Ethos da Toca: missão, visão e valores de um ecossistema que une Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve em Trancoso.";
   }, []);
 
   const outrosProdutos = ECOSYSTEM_LINKS.filter((i) => !i.current);
@@ -87,7 +87,7 @@ export default function Ethos() {
                 A <strong>Toca</strong> nasceu em Trancoso em 2015, na música: eventos, sonorização e curadoria musical, com equipamentos Pioneer de última geração e foco em excelência técnica.
               </p>
               <p className="text-lg leading-relaxed mb-4" style={{ color: "var(--toca-text-muted)" }}>
-                Essa mesma busca por qualidade e cuidado com os detalhes deu origem a um ecossistema maior: a <strong>Toca Experience</strong> passou a ser a vitrine de um conjunto de serviços pensados para quem vive e visita Trancoso, do <strong>Concierge</strong> privativo à rede de profissionais locais da <strong>Trancoso Resolve</strong> e à mobilidade da <strong>Trancoso Move</strong>.
+                Essa mesma busca por qualidade e cuidado com os detalhes deu origem a um ecossistema maior: a <strong>Toca Experience</strong> passou a ser a vitrine de um conjunto de serviços pensados para quem vive e visita Trancoso, do <strong>Toca Concierge</strong> privativo à <strong>Trancoso Agenda</strong>, ao <strong>Trancoso Eventos</strong> e à rede de profissionais locais da <strong>Trancoso Resolve</strong>.
               </p>
               <p className="text-lg leading-relaxed" style={{ color: "var(--toca-text-muted)" }}>
                 Cada produto mantém a própria marca, o próprio site e o próprio atendimento. O que une todos é a mesma assinatura: hospitalidade genuína, atenção aos detalhes e identidade com Trancoso.
@@ -134,7 +134,7 @@ export default function Ethos() {
           <Card className="border" style={{ borderColor: "var(--toca-border)" }}>
             <CardContent className="p-8">
               <p className="text-lg leading-relaxed" style={{ color: "var(--toca-text-muted)" }}>
-                Conectar pessoas aos melhores serviços de Trancoso através de um ecossistema coeso (Toca Experience, Concierge, Trancoso Resolve e Trancoso Move), oferecendo curadoria, confiança e hospitalidade em cada ponto de contato.
+                Conectar pessoas aos melhores serviços de Trancoso através de um ecossistema coeso (Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve), oferecendo curadoria, confiança e hospitalidade em cada ponto de contato.
               </p>
             </CardContent>
           </Card>
