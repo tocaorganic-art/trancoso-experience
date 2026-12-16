@@ -122,7 +122,7 @@ export default function EventosAnoNovo() {
     // Meta tags otimizadas
     const metaTags = [
       { property: "og:title", content: `DJ Réveillon Trancoso Luxo 2026/2027 | ${totalEventos} Eventos Premium` },
-      { property: "og:description", content: `${totalEventos} eventos de Réveillon de alto padrão em Trancoso, Caraíva e Arraial d'Ajuda. DJs internacionais, open bar premium, festas exclusivas.` },
+      { property: "og:description", content: `${totalEventos} eventos de Réveillon de alto padrão em Trancoso, Caraíva e Arraial d'Ajuda. Open bar diário, classificação 18 anos ou mais.` },
       { property: "og:image", content: firstEventImage },
       { property: "og:url", content: window.location.href },
       { property: "og:type", content: "website" },
@@ -475,7 +475,7 @@ export default function EventosAnoNovo() {
 
       {/* Footer */}
       <footer className="py-8 text-center text-gray-500 text-sm border-t border-white/5 mt-12">
-        <p>© 2024 Toca Experience - Eventos de Ano Novo</p>
+        <p>© {new Date().getFullYear()} Toca Experience. Eventos de Ano Novo</p>
       </footer>
 
       {/* Image Gallery Modal */}

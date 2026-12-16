@@ -3,15 +3,15 @@ import React from "react";
 /**
  * Marca Toca Experience (kit oficial em /public/brand).
  * Regras:
- * - horizontal preserva SEMPRE ícone + nome juntos, na proporção nativa 2000/767;
+ * - horizontal preserva SEMPRE ícone + nome juntos, na proporção nativa 1600/700;
  * - ícone sozinho existe apenas para favicon / app icon;
  * - fundo claro: positivo; fundo escuro: negativo; foto escura: mono branco;
  * - a largura vem de `width` (px) ou de classes utilitárias; a altura é sempre automática.
  * Não há conversão automática para ícone nem redução de largura mínima.
  */
 const HORIZONTAL = {
-  positivo: "/brand/logo-horizontal-positivo.png",
-  negativo: "/brand/logo-horizontal-negativo.png",
+  positivo: "/brand/logo-horizontal-aprovado-claro.svg",
+  negativo: "/brand/logo-horizontal-aprovado-escuro.svg",
   mono: "/brand/logo-horizontal-mono-branco.png",
 };
 
@@ -21,7 +21,7 @@ const ICONE = {
   mono: "/brand/icone-negativo.png",
 };
 
-const PROPORCAO_HORIZONTAL = "2000 / 767";
+const PROPORCAO_HORIZONTAL = "1600 / 700";
 const PROPORCAO_ICONE = "2000 / 1924";
 
 export default function TocaLogo({
@@ -62,7 +62,7 @@ export default function TocaLogo({
       src={HORIZONTAL[variant]}
       alt="Toca Experience"
       width={larguraAtributo}
-      height={Math.round((larguraAtributo * 767) / 2000)}
+      height={Math.round((larguraAtributo * 700) / 1600)}
       className={"block max-w-full object-contain " + className}
       style={{
         ...(width ? { width } : null),

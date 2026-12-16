@@ -790,7 +790,7 @@ export default function LocacaoSom() {
 
       {/* Footer */}
       <footer className="py-8 border-t border-gray-800 text-center text-gray-500 text-sm">
-        <p>© 2024 Toca Experience - Locação de Equipamentos de Som para Residências</p>
+        <p>© {new Date().getFullYear()} Toca Experience. Locação de Equipamentos de Som para Residências</p>
       </footer>
 
       {/* Equipment Gallery Modal */}

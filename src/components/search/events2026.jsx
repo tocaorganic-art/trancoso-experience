@@ -102,7 +102,7 @@ export const events2026 = [
     region: "Trancoso",
     date: "2025-12-27",
     dateLabel: "27 de Dezembro",
-    tags: ["open bar premium", "pacote 5 festas", "ayumar"],
+    tags: ["open bar diário", "pacote 5 festas", "ayumar"],
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=80",
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: "https://comissario.q2ingressos.com.br/events/comissario-reveillon-ayumar-pacote-fly-club14112025102422"
@@ -128,7 +128,7 @@ export const events2026 = [
     region: "Trancoso",
     date: "2025-12-28",
     dateLabel: "28 de Dezembro",
-    tags: ["open bar premium", "show nacional", "ayumar", "sertanejo"],
+    tags: ["open bar diário", "show nacional", "ayumar", "sertanejo"],
     image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: "https://comissario.q2ingressos.com.br/events/comissario-reveillon-ayumar-28-12-2025-fly-club13112025083501"
@@ -180,7 +180,7 @@ export const events2026 = [
     region: "Trancoso",
     date: "2025-12-30",
     dateLabel: "30 de Dezembro",
-    tags: ["open bar premium", "show nacional", "ayumar", "sertanejo"],
+    tags: ["open bar diário", "show nacional", "ayumar", "sertanejo"],
     image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=80",
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: "https://comissario.q2ingressos.com.br/events/comissario-reveillon-ayumar-29-12-2025-fly-club13112025083723"
@@ -193,7 +193,7 @@ export const events2026 = [
     region: "Trancoso",
     date: "2025-12-31",
     dateLabel: "31 de Dezembro - Réveillon",
-    tags: ["réveillon", "open bar premium", "show nacional", "ayumar", "axé"],
+    tags: ["réveillon", "open bar diário", "show nacional", "ayumar", "axé"],
     image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80",
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: "https://comissario.q2ingressos.com.br/events/comissario-reveillon-ayumar-yara-fly-club14112025102612"
@@ -273,7 +273,7 @@ export const events2026 = [
     region: "Trancoso",
     date: "2026-01-02",
     dateLabel: "02 de Janeiro",
-    tags: ["day after", "open bar premium", "show nacional", "ayumar"],
+    tags: ["day after", "open bar diário", "show nacional", "ayumar"],
     image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80",
     linkDetalhe: "/EventosAnoNovo",
     linkComprar: "https://comissario.q2ingressos.com.br/events/comissario-reveillon-ayumar-30-12-2025-fly-club13112025083939"
