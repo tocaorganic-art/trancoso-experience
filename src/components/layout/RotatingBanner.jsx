@@ -6,7 +6,7 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 const BANNER_ITEMS = [
   {
     id: "toca-logo",
-    image: "/brand/logo-horizontal-aprovado-claro.svg",
+    image: "/brand/logo-horizontal-transparente-claro.svg",
     link: null
   },
   {
@@ -74,7 +74,7 @@ export default function RotatingBanner() {
                 />
               </div>
             ) : item.image ? (
-              <div className="w-full h-full rounded-2xl flex items-center justify-center p-8">
+              <div className="w-full h-full rounded-2xl flex items-center justify-center p-8" style={{ backgroundColor: "#F3E3D0" }}>
                 <img 
                   src={item.image}
                   alt="Toca Experience"

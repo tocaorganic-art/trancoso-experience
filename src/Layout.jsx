@@ -515,8 +515,8 @@ export default function Layout({ children, currentPageName }) {
         {/* Barra de Navegação Global - Aparece em todas as páginas */}
         <div 
           id="categories-bar"
-          className="sticky top-0 z-50 overflow-hidden border-b border-white/10 backdrop-blur-[18px]"
-          style={{ backgroundColor: "var(--toca-header-bg)" }}
+          className="sticky top-0 z-50 border-b border-white/10"
+          style={{ backgroundColor: "#241D16" }}
         >
           <div className="container mx-auto px-4">
             <div className="flex min-h-[64px] items-center justify-between gap-3 py-2.5">
@@ -547,7 +547,7 @@ export default function Layout({ children, currentPageName }) {
         </main>
 
         {/* Global Footer */}
-        <footer className="py-8 border-t border-gray-200/60 bg-white">
+        <footer className="py-8 border-t border-gray-200/60" style={{ backgroundColor: "#F3E3D0" }}>
           <div className="container mx-auto px-6 text-center">
             <div className="mb-5 flex justify-center">
               <TocaLogo variant="positivo" className="w-[180px] sm:w-[200px]" />

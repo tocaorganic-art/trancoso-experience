@@ -79,7 +79,7 @@ export default function PreSaveBanner() {
             </h2>
             <p className="text-lg md:text-xl text-white/90 mb-2 md:mb-4">Tony Monteiro</p>
             <p className="text-sm md:text-lg text-white/80 mb-4 md:mb-6">
-              Novo single já ta no ar! Seja um dos primeiros a ouvir e salve agora na sua playlist favorita.
+              Novo single já está no ar! Seja um dos primeiros a ouvir e salve agora na sua playlist favorita.
             </p>
           </motion.div>
 
