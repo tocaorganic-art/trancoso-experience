@@ -67,7 +67,7 @@ export default function TemplateFormDialog({ open, onOpenChange, template, onSal
               <input
                 id="tpl-nome"
                 className={INPUT_DARK_CLASS}
-                placeholder="Ex: Friend's Party Experience"
+                placeholder="Ex: Experiencia privativa em Trancoso"
                 value={dados.nome}
                 onChange={(e) => setCampo("nome", e.target.value)}
               />

@@ -13,7 +13,7 @@ const DIST = path.join(__dirname, '..', 'dist');
 const BASE = 'https://tocaexperience.com.br';
 const ROUTES = [
   { path: "/Eventos", title: "Eventos em Trancoso 2026/2027 | Agenda e Produção | Toca Experience", description: "Agenda de eventos em Trancoso 2026/2027: festas, shows, casamentos e eventos corporativos. Produção, som e iluminação pela Toca Experience, desde 2015." },
-  { path: "/EventosAnoNovo", title: "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience", description: "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up, valores e experiências com casa, equipe e transfer. Produção Toca Experience e Friend's Party." },
+  { path: "/EventosAnoNovo", title: "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience", description: "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up, valores e experiências com casa, equipe e transfer. Produção Toca Experience." },
   { path: "/CampanhaReveillon", title: "Campanha Réveillon Trancoso 2026/2027 | Toca Experience", description: "Campanha do Réveillon Trancoso 2026/2027: ingressos avulsos ou experiência completa com hospedagem, equipe e transfer. Orçamento sob consulta." },
   { path: "/LocacaoSom", title: "Locação de Som e Iluminação em Trancoso | Toca Experience", description: "Locação de som, iluminação e estrutura para eventos em Trancoso, Porto Seguro e Caraíva. Equipe técnica própria, projeto e operação no local." },
   { path: "/AluguelEquipamentos", title: "Aluguel de Equipamentos para Eventos em Trancoso | Toca Experience", description: "Aluguel de equipamentos de som, luz, palco e energia para eventos em Trancoso. Entrega, montagem e operação com equipe local." },

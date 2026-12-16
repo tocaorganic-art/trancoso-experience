@@ -3,13 +3,14 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { CalendarCheck, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
 import InstitucionalHeader from "@/components/institucional/InstitucionalHeader";
+import { WHATSAPP_EXIBICAO, whatsappUrl } from "@/lib/whatsapp";
 
 const CONTATOS = [
   {
     id: "whatsapp",
     titulo: "WhatsApp",
-    valor: "(21) 97282-4659",
-    href: "https://wa.me/5521972824659",
+    valor: WHATSAPP_EXIBICAO,
+    href: whatsappUrl('TE-CONTATO', 'Oi! Vim pela pagina de contato da Toca Experience.'),
     Icon: MessageCircle,
     externo: true,
   },

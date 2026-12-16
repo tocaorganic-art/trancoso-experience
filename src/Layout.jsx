@@ -117,7 +117,7 @@ export default function Layout({ children, currentPageName }) {
       "Cotacao": "Solicitar Orçamento DJ Trancoso | Cotação Personalizada para Eventos",
       "Obrigado": "Cotação Recebida | Toca Experience - Aguarde Nosso Contato",
       "Concierge": "Concierge Privativo: Experiências Exclusivas | Toca Experience",
-      "ConciergeProposta": "Friend’s Party Experience · Experiência Tony | Proposta Toca Experience",
+      "ConciergeProposta": "Experiência privativa | Proposta Toca Experience",
       "ConciergeTemplates": "Templates de Proposta: Estruturas Pré-definidas | Toca Experience",
       "About": "Sobre a Toca Experience | DJs, produção e experiências em Trancoso",
       "Contact": "Contato | Toca Experience em Trancoso"
@@ -147,7 +147,7 @@ export default function Layout({ children, currentPageName }) {
       "Cotacao": "Solicite um orçamento personalizado para casamentos, eventos corporativos, festas privadas e Réveillon em Trancoso.",
       "Obrigado": "Sua cotação foi recebida! A equipe Toca Experience entrará em contato em breve para discutir os detalhes do seu evento exclusivo.",
       "Concierge": "Concierge privativo em Trancoso: propostas completas com concierge, chef privativo, barman, DJ e logística em destinos premium.",
-      "ConciergeProposta": "Proposta exclusiva Friend's Party Experience · Experiência Tony: concierge, chef privativo, governança, barman e DJ, logística privativa e noites VIP no Surreal Park e no Green Valley.",
+      "ConciergeProposta": "Proposta exclusiva Toca Experience: concierge, chef privativo, governança, barman e DJ, logística privativa e noites VIP no Surreal Park e no Green Valley.",
       "ConciergeTemplates": "Templates de proposta com estruturas pré-definidas de serviços e roteiros para experiências privativas.",
       "About": "Conheça a Toca Experience: DJ Tony Monteiro, produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
       "Contact": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia."
@@ -171,8 +171,8 @@ export default function Layout({ children, currentPageName }) {
       "EventosCorporativos": "DJ evento corporativo Trancoso, festa empresa exclusiva, confraternização empresarial musica, evento corporativo premium",
       "Curadoria": "curadoria musical Afro House, playlist Organic House, sets exclusivos house music, seleção musical profissional",
       "Discografia": "Tony Monteiro Spotify, lancamentos Afro House Brasil, producoes Organic House, artistas house music brasileiros",
-      "Concierge": "concierge privativo Trancoso, concierge Toca Experience, experiencia privativa balneario camboriu, friend's party experience, concierge premium, proposta concierge toca experience",
-      "ConciergeProposta": "friend's party experience, experiencia tony balneario camboriu, proposta concierge privativa, surreal park, green valley",
+      "Concierge": "concierge privativo Trancoso, concierge Toca Experience, experiencia privativa balneario camboriu, concierge premium, proposta concierge toca experience",
+      "ConciergeProposta": "experiencia privativa balneario camboriu, proposta concierge privativa, surreal park, green valley",
       "ConciergeTemplates": "template proposta, modelo proposta experiencia, estrutura servicos roteiro, proposta privativa",
       "About": "sobre toca experience, quem somos, DJs Trancoso, Tony Monteiro, produtora de eventos Trancoso",
       "Contact": "contato toca experience, whatsapp DJ Trancoso, orcamento DJ Trancoso, email eventos Trancoso"
@@ -380,7 +380,7 @@ export default function Layout({ children, currentPageName }) {
       "Discografia": ["Home", "Discografia"],
       "Cotacao": ["Home", "Solicitar Cotação"],
       "Concierge": ["Home", "Concierge"],
-      "ConciergeProposta": ["Home", "Concierge", "Friend's Party Experience"]
+      "ConciergeProposta": ["Home", "Concierge", "Proposta"]
     };
 
     if (breadcrumbPaths[currentPageName]) {

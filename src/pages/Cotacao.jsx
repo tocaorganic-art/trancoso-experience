@@ -12,6 +12,7 @@ import { useTracking } from "@/components/tracking/TrackingProvider";
 import MultiStepQuotationForm from "@/components/ai/MultiStepQuotationForm";
 import { Checkbox } from "@/components/ui/checkbox";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export default function Cotacao() {
   const { trackFormSubmission } = useTracking();
@@ -128,6 +129,16 @@ export default function Cotacao() {
             <p className="text-gray-300 text-lg max-w-2xl mx-auto mb-4">
               Preencha o formulário e receba uma proposta detalhada para seu evento
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={whatsappUrl('TE-PROPOSTA', 'Oi! Quero uma proposta da Toca Experience para meu evento em Trancoso.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full px-6 text-sm font-bold"
+              style={{ backgroundColor: "#E8571A", color: "#241D16" }}
+            >
+              Falar no WhatsApp
+            </a>
             <Button
               onClick={() => setShowMultiStep(true)}
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
@@ -135,6 +146,7 @@ export default function Cotacao() {
               <Sparkles className="w-4 h-4 mr-2" />
               Cotação Inteligente (IA)
             </Button>
+            </div>
           </motion.div>
         </div>
       </div>

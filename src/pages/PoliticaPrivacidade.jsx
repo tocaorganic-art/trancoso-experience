@@ -146,7 +146,7 @@ export default function PoliticaPrivacidade() {
             </p>
             <div className="bg-blue-50 p-6 rounded-lg">
               <p className="text-gray-800"><strong>E-mail:</strong> tocaorganic@gmail.com</p>
-              <p className="text-gray-800"><strong>WhatsApp:</strong> (21) 97282-4659</p>
+              <p className="text-gray-800"><strong>WhatsApp:</strong> (73) 99828-3579</p>
               <p className="text-gray-800"><strong>Endereço:</strong> Trancoso, Bahia - Brasil</p>
             </div>
           </section>
