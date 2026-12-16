@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export default function Eventos() {
   return (
@@ -35,6 +36,43 @@ export default function Eventos() {
           </motion.div>
         </div>
       </div>
+      <main className="container mx-auto max-w-5xl px-6 py-12">
+        <div className="grid gap-5 md:grid-cols-2">
+          {[
+            { titulo: "Réveillon em Trancoso", texto: "Programação de Ano Novo, festas e experiências da virada.", pagina: "EventosAnoNovo", rotulo: "Ver Réveillon" },
+            { titulo: "Casamentos", texto: "DJ, som, iluminação e produção para casamentos em Trancoso e região.", pagina: "CasamentosTrancoso", rotulo: "Ver casamentos" },
+            { titulo: "Eventos corporativos", texto: "Produção completa para empresas, lançamentos e celebrações.", pagina: "EventosCorporativos", rotulo: "Ver corporativo" },
+            { titulo: "Locação de som", texto: "Equipamentos, montagem e operação com equipe local.", pagina: "LocacaoSom", rotulo: "Ver locação" },
+          ].map((item) => (
+            <article key={item.pagina} className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
+              <h2 className="text-xl font-bold text-gray-900">{item.titulo}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-gray-700">{item.texto}</p>
+              <Link
+                to={createPageUrl(item.pagina)}
+                className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-full px-6 text-sm font-bold"
+                style={{ backgroundColor: "#E8571A", color: "#241D16" }}
+              >
+                {item.rotulo}
+              </Link>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 rounded-3xl bg-gray-900 p-7 text-center">
+          <h2 className="text-xl font-bold text-white">Quer montar seu evento?</h2>
+          <p className="mx-auto mt-2 max-w-xl text-[15px] leading-relaxed text-gray-300">
+            Conte a data, o local e o tipo do evento. A equipe responde pelo WhatsApp oficial.
+          </p>
+          <a
+            href={whatsappUrl('TE-EVENTOS', 'Oi! Quero falar sobre um evento com a Toca Experience.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-full px-6 text-sm font-bold"
+            style={{ backgroundColor: "#E8571A", color: "#241D16" }}
+          >
+            Falar no WhatsApp
+          </a>
+        </div>
+      </main>
     </div>
   );
 }

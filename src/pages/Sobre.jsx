@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import InstitucionalHeader from "@/components/institucional/InstitucionalHeader";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const SECOES = [
   {
@@ -56,7 +57,7 @@ export default function Sobre() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a
-            href="https://wa.me/5521972824659"
+            href={whatsappUrl('TE-SOBRE', 'Oi! Vim pela pagina Sobre da Toca Experience.')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-toca-obsidiana/20 px-6 text-sm font-bold text-toca-obsidiana hover:bg-toca-obsidiana/5"

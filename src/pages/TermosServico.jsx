@@ -157,7 +157,7 @@ export default function TermosServico() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">12. Contato</h2>
             <div className="bg-purple-50 p-6 rounded-lg">
               <p className="text-gray-800"><strong>Email:</strong> tocaorganic@gmail.com</p>
-              <p className="text-gray-800"><strong>WhatsApp:</strong> (21) 97282-4659</p>
+              <p className="text-gray-800"><strong>WhatsApp:</strong> (73) 99828-3579</p>
               <p className="text-gray-800"><strong>Endereço:</strong> Trancoso, Bahia - Brasil</p>
             </div>
           </section>

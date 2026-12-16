@@ -235,8 +235,8 @@ export default function Ethos() {
                 <p style={{ color: "#E4D5BE" }}>
                   Eventos, sonorização, curadoria musical e concierge privativo: chef, barman, governança e logística sob medida.
                 </p>
-                <Link to={createPageUrl("Concierge")} className="mt-4 inline-block underline text-sm font-bold" style={{ color: "var(--toca-areia)" }}>
-                  Conhecer o Concierge
+                <Link to={createPageUrl("Cotacao")} className="mt-4 inline-block underline text-sm font-bold" style={{ color: "var(--toca-areia)" }}>
+                  Solicitar proposta de concierge
                 </Link>
               </CardContent>
             </Card>

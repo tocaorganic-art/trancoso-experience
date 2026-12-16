@@ -1,12 +1,13 @@
 import React from "react";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export default function FloatingWhatsAppButton() {
   const handleClick = () => {
     if (typeof window.gtag_report_conversion === 'function') {
-      window.gtag_report_conversion('https://wa.me/5521972824659');
+      window.gtag_report_conversion(whatsappUrl('TE-ATENDIMENTO', 'Oi! Vim pelo site da Toca Experience e quero atendimento.'));
       return false;
     }
-    window.open('https://wa.me/5521972824659', '_blank');
+    window.open(whatsappUrl('TE-ATENDIMENTO', 'Oi! Vim pelo site da Toca Experience e quero atendimento.'), '_blank');
   };
 
   return (

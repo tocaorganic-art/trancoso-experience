@@ -16,7 +16,6 @@ import {
   CalendarCheck,
   ChevronDown,
   Compass,
-  ConciergeBell,
   Disc3,
   Menu,
   Music,
@@ -33,7 +32,6 @@ const NAV_LINKS = [
   { label: "COTAÇÃO", page: "Cotacao", Icon: CalendarCheck },
   { label: "DISCOS", page: "Discografia", Icon: Disc3 },
   { label: "LOCAÇÃO DE SOM", page: "LocacaoSom", Icon: Music },
-  { label: "CONCIERGE", page: "Concierge", Icon: ConciergeBell },
 ];
 
 const LINK_CLASS =
