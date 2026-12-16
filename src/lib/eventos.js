@@ -7,6 +7,8 @@ export function medirLead(win, formData = {}) {
 export function medirCliqueWhatsApp(win, evento) {
   const href = evento.target?.closest?.("a[href]")?.getAttribute("href") || "";
   if (/^https:\/\/(wa\.me\/(\d|message\/)|api\.whatsapp\.com\/send\?phone=)/.test(href)) {
-    win.gtag?.("event", "whatsapp_click");
+    const texto = new URL(href).searchParams.get("text") || "";
+    const origem = (texto.match(/\[TE-[A-Z-]+\]/) || [])[0] || "";
+    win.gtag?.("event", "whatsapp_click", { origem, marca: "Toca Experience" });
   }
 }
