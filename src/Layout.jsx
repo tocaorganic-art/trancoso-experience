@@ -180,7 +180,7 @@ export default function Layout({ children, currentPageName }) {
     metaKeywords.content = pageKeywords[currentPageName] || "DJ, Afro House, Organic House, House Music, Tony Monteiro, Toca Experience, DJ para casamento, DJ para evento, DJ Trancoso, festival, sunset, pool party";
 
     // Open Graph Tags - Dinâmico por página
-    const defaultOgImage = "https://www.tocaexperience.com.br/brand/og-escuro-1200x630.png";
+    const defaultOgImage = "https://www.tocaexperience.com.br/brand/og-1200x630.png";
     
     const pageOgData = {
       "Home": {
