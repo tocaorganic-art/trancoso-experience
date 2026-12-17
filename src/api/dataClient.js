@@ -92,7 +92,7 @@ const avisarPorEmail = (dados) => {
           evento: tipo,
           estilo_musical: dados.estilo_musical || dados.estiloMusical || extrair(['Estilos', 'Estilo musical']),
           sonorizacao: dados.sonorizacao || dados.estrutura || dados.estruturaNecessaria || extrair(['Estrutura', 'Sonoriza(ç|c)(ã|a)o']),
-          iluminacao: dados.iluminacao || extrair(['Ilumina(ç|c)(ã|a)o']),
+          iluminacao: dados.iluminacao || extrair(['Ilumina(ç|c)(ã|a)o']) || (/ilumina/i.test(msg) ? extrair(['Estrutura']) : ''),
           duracao: String(duracao || ''),
           como_conheceu: dados.como_conheceu || dados.comoConheceu || dados.source || 'site Toca Experience',
           observacoes: detalhes,
