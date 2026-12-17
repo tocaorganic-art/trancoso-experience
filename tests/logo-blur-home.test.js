@@ -2,17 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const raiz = new URL("..", import.meta.url).pathname;
+const raiz = fileURLToPath(new URL("..", import.meta.url));
 const ler = (p) => readFileSync(join(raiz, p), "utf8");
 
-test("logo do cabecalho transparente, proporcao natural e sem corte", () => {
+test("logo do kit oficial, proporcao natural, sem corte e sem caixa de fundo no claro", () => {
   const logo = ler("src/components/brand/TocaLogo.jsx");
-  assert.match(logo, /logo-horizontal-transparente-escuro\.svg/);
-  assert.match(logo, /1369 \/ 562/);
+  assert.match(logo, /logo-horizontal-negativo\.png", w: 1600, h: 700/);
+  assert.match(logo, /logo-horizontal-transparente-claro\.svg", w: 1340, h: 532/);
   assert.match(logo, /objectFit: "contain"/);
-  const svg = ler("public/brand/logo-horizontal-transparente-escuro.svg");
-  assert.match(svg, /viewBox="0 0 1369 562"/);
+  const svg = ler("public/brand/logo-horizontal-transparente-claro.svg");
+  assert.match(svg, /viewBox="92 84 1340 532"/);
   assert.doesNotMatch(svg, /<rect width="1600" height="700"/);
 });
 

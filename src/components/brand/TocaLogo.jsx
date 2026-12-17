@@ -3,16 +3,17 @@ import React from "react";
 /**
  * Marca Toca Experience (kit oficial em /public/brand).
  * Regras:
- * - horizontal secundária preserva SEMPRE ícone + nome juntos, sem slogan, fundo transparente e proporção 1369/562 do arquivo oficial aparado só nas margens vazias;
+ * - horizontal secundária preserva SEMPRE ícone + nome juntos, sem slogan, fundo transparente e proporção do arquivo oficial do kit de 16/12/2026;
  * - ícone sozinho existe apenas para favicon / app icon;
  * - fundo claro: positivo; fundo escuro: negativo; foto escura: mono branco;
  * - a largura vem de `width` (px) ou de classes utilitárias; a altura é sempre automática.
  * Não há conversão automática para ícone nem redução de largura mínima.
  */
 const HORIZONTAL = {
-  positivo: "/brand/logo-horizontal-transparente-claro.svg",
-  negativo: "/brand/logo-horizontal-transparente-escuro.svg",
-  mono: "/brand/logo-horizontal-mono-branco.png",
+  positivo: { src: "/brand/logo-horizontal-transparente-claro.svg", w: 1340, h: 532 },
+  // kit oficial: lockup escuro com fundo espresso #241D16, igual ao da barra de navegação
+  negativo: { src: "/brand/logo-horizontal-negativo.png", w: 1600, h: 700 },
+  mono: { src: "/brand/logo-horizontal-mono-branco.png", w: 1369, h: 562 },
 };
 
 const ICONE = {
@@ -21,8 +22,7 @@ const ICONE = {
   mono: "/brand/icone-negativo.png",
 };
 
-const PROPORCAO_HORIZONTAL = "1369 / 562";
-const PROPORCAO_ICONE = "2000 / 1924";
+const PROPORCAO_ICONE = "1 / 1";
 
 export default function TocaLogo({
   variant = "negativo",
@@ -41,7 +41,7 @@ export default function TocaLogo({
         src={ICONE[variant]}
         alt="Toca Experience"
         width={iconSize}
-        height={Math.round((iconSize * 1924) / 2000)}
+        height={iconSize}
         className={"block object-contain " + className}
         style={{
           width: iconSize,
@@ -57,17 +57,18 @@ export default function TocaLogo({
   }
 
   const larguraAtributo = width || 220;
+  const arte = HORIZONTAL[variant] || HORIZONTAL.negativo;
   return (
     <img
-      src={HORIZONTAL[variant]}
+      src={arte.src}
       alt="Toca Experience"
       width={larguraAtributo}
-      height={Math.round((larguraAtributo * 562) / 1369)}
+      height={Math.round((larguraAtributo * arte.h) / arte.w)}
       className={"block max-w-full object-contain " + className}
       style={{
         ...(width ? { width } : null),
         height: "auto",
-        aspectRatio: PROPORCAO_HORIZONTAL,
+        aspectRatio: arte.w + " / " + arte.h,
         objectFit: "contain",
         flexShrink: 0,
       }}
