@@ -54,8 +54,11 @@ const avisarPorEmail = (dados) => {
       template_id: e.templateId,
       user_id: e.publicKey,
       template_params: {
-        nome: dados.nome || dados.name || '',
-        whatsapp: dados.whatsapp || dados.telefone || '',
+        nome: dados.nome || dados.name || dados.client_name || '',
+        email: dados.client_email || dados.email || '',
+        from_email: dados.client_email || dados.email || '',
+        reply_to: dados.client_email || dados.email || '',
+        whatsapp: dados.whatsapp || dados.telefone || dados.client_phone || '',
         evento: dados.tipo_evento || dados.evento || 'Toca Experience (site)',
         mensagem: dados.mensagem || dados.message || '',
         detalhes: JSON.stringify(dados),
