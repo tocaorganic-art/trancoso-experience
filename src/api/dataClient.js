@@ -44,8 +44,10 @@ const gravar = async (entidade, dados) => {
 const avisarPorEmail = (dados) => {
   const e = cfg.emailjs;
   if (!e.serviceId || !e.templateId || !e.publicKey) return;
+  // keepalive: o formulário navega para /Obrigado logo após enviar; sem isso o navegador aborta o aviso por e-mail
   fetch('https://api.emailjs.com/api/v1.0/email/send', {
     method: 'POST',
+    keepalive: true,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       service_id: e.serviceId,
