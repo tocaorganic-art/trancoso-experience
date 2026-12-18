@@ -16,7 +16,7 @@ export default function ServiceSchemaMarkup({ service }) {
         "@type": "LocalBusiness",
         "name": "Toca Experience",
         "url": "https://tocaexperience.com.br",
-        "telephone": "+55-21-99773-1321",
+        "telephone": "+5573998283579",
         "email": "eventos@tocaexperience.com.br",
         "address": {
           "@type": "PostalAddress",

@@ -20,7 +20,7 @@ export default function Layout({ children, currentPageName }) {
       canonicalLink.rel = 'canonical';
       document.head.appendChild(canonicalLink);
     }
-    const baseUrl = 'https://www.tocaexperience.com.br';
+    const baseUrl = 'https://tocaexperience.com.br';
     const pageUrls = {
       "Home": baseUrl,
       "EventosAnoNovo": `${baseUrl}/EventosAnoNovo`,
@@ -37,9 +37,12 @@ export default function Layout({ children, currentPageName }) {
       "ConciergeTemplates": `${baseUrl}/concierge/templates`,
       "ConciergePropostaEditor": `${baseUrl}/concierge/editor-proposta`,
       "About": `${baseUrl}/About`,
-      "Contact": `${baseUrl}/Contact`
+      "Contact": `${baseUrl}/Contact`,
+      "TransferTrancoso": `${baseUrl}/transfer-trancoso`
     };
-    canonicalLink.href = pageUrls[currentPageName] || baseUrl;
+    // Canonical unico sem www: rota conhecida do mapa, senao o caminho atual.
+    const caminhoAtual = window.location.pathname.replace(/\/+$/, "");
+    canonicalLink.href = pageUrls[currentPageName] || (caminhoAtual ? `${baseUrl}${caminhoAtual}` : `${baseUrl}/`);
 
     // Hreflang para SEO internacional
     let hreflangPtBr = document.querySelector('link[rel="alternate"][hreflang="pt-BR"]');
@@ -120,7 +123,8 @@ export default function Layout({ children, currentPageName }) {
       "ConciergeProposta": "Experiência privativa | Proposta Toca Experience",
       "ConciergeTemplates": "Templates de Proposta: Estruturas Pré-definidas | Toca Experience",
       "About": "Sobre a Toca Experience | DJs, produção e experiências em Trancoso",
-      "Contact": "Contato | Toca Experience em Trancoso"
+      "Contact": "Contato | Toca Experience em Trancoso",
+      "TransferTrancoso": "Transfer em Trancoso sob consulta | Toca Experience"
     };
 
     document.title = pageTitles[currentPageName] || "Toca Experience | DJ Tony Monteiro - Afro House & Organic House";
@@ -150,7 +154,8 @@ export default function Layout({ children, currentPageName }) {
       "ConciergeProposta": "Proposta exclusiva Toca Experience: concierge, chef privativo, governança, barman e DJ, logística privativa e noites VIP no Surreal Park e no Green Valley.",
       "ConciergeTemplates": "Templates de proposta com estruturas pré-definidas de serviços e roteiros para experiências privativas.",
       "About": "Conheça a Toca Experience: DJ Tony Monteiro, produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
-      "Contact": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia."
+      "Contact": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia.",
+      "TransferTrancoso": "Transfer para Trancoso sob consulta, com Porto Seguro como origem e Caraíva e Arraial d'Ajuda sob consulta. Sem valor tabelado: preço sob consulta pelo WhatsApp."
     };
 
     metaDescription.content = pageDescriptions[currentPageName] || "Toca Experience apresenta Tony Monteiro - duo de DJs especialistas em Afro House, Organic House e House. Contrate para casamentos, festivais, eventos corporativos e festas privadas.";
@@ -180,7 +185,7 @@ export default function Layout({ children, currentPageName }) {
     metaKeywords.content = pageKeywords[currentPageName] || "DJ, Afro House, Organic House, House Music, Tony Monteiro, Toca Experience, DJ para casamento, DJ para evento, DJ Trancoso, festival, sunset, pool party";
 
     // Open Graph Tags - Dinâmico por página
-    const defaultOgImage = "https://www.tocaexperience.com.br/brand/og-1200x630.png";
+    const defaultOgImage = "https://tocaexperience.com.br/brand/og-1200x630.png";
     
     const pageOgData = {
       "Home": {
@@ -244,34 +249,7 @@ export default function Layout({ children, currentPageName }) {
 
     // Schema.org JSON-LD - Múltiplos schemas para melhor SEO
 
-    // LocalBusiness Schema
-    let localBusinessSchema = document.querySelector('script[data-schema="localbusiness"]');
-    if (!localBusinessSchema) {
-      localBusinessSchema = document.createElement('script');
-      localBusinessSchema.type = "application/ld+json";
-      localBusinessSchema.setAttribute('data-schema', 'localbusiness');
-      document.head.appendChild(localBusinessSchema);
-    }
-    localBusinessSchema.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Toca Experience",
-      "description": "DJs profissionais e aluguel de equipamentos de som em Trancoso",
-      "url": "https://www.tocaexperience.com.br",
-      "telephone": "+55-21-99773-1321",
-      "email": "eventos@tocaexperience.com.br",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Trancoso",
-        "addressRegion": "BA",
-        "addressCountry": "BR"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-16.5917",
-        "longitude": "-39.0736"
-      },
-    });
+    // LocalBusiness: somente o bloco estatico do index.html (@graph), sem duplicar via JS.
 
     // Service Schema
     let serviceSchema = document.querySelector('script[data-schema="service"]');
