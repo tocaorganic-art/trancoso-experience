@@ -18,6 +18,7 @@ const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
 // Páginas institucionais (públicas).
 const Sobre = React.lazy(() => import('./pages/Sobre'));
 const Contato = React.lazy(() => import('./pages/Contato'));
+const TransferTrancoso = React.lazy(() => import('./pages/TransferTrancoso'));
 // Programa Oficial Balneário Camboriú 2026 (rota privada, tela cheia, sem Layout).
 const ProgramaOficialBC2026 = React.lazy(() => import('./pages/ProgramaOficialBC2026'));
 
@@ -97,6 +98,13 @@ const AuthenticatedApp = () => {
         <LayoutWrapper currentPageName="Contact">
           <React.Suspense fallback={<PageFallback />}>
             <Contato />
+          </React.Suspense>
+        </LayoutWrapper>
+      } />
+      <Route path="/transfer-trancoso" element={
+        <LayoutWrapper currentPageName="TransferTrancoso">
+          <React.Suspense fallback={<PageFallback />}>
+            <TransferTrancoso />
           </React.Suspense>
         </LayoutWrapper>
       } />

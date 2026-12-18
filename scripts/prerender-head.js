@@ -13,7 +13,7 @@ const DIST = path.join(__dirname, '..', 'dist');
 const BASE = 'https://tocaexperience.com.br';
 const ROUTES = [
   { path: "/Eventos", title: "Eventos em Trancoso 2026/2027 | Agenda e Produção | Toca Experience", description: "Agenda de eventos em Trancoso 2026/2027: festas, shows, casamentos e eventos corporativos. Produção, som e iluminação pela Toca Experience, desde 2015." },
-  { path: "/EventosAnoNovo", title: "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience", description: "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up, valores e experiências com casa, equipe e transfer. Produção Toca Experience." },
+  { path: "/EventosAnoNovo", title: "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience", description: "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up e experiências com casa, equipe e transfer. Produção Toca Experience." },
   { path: "/CampanhaReveillon", title: "Campanha Réveillon Trancoso 2026/2027 | Toca Experience", description: "Campanha do Réveillon Trancoso 2026/2027: ingressos avulsos ou experiência completa com hospedagem, equipe e transfer. Orçamento sob consulta." },
   { path: "/LocacaoSom", title: "Locação de Som e Iluminação em Trancoso | Toca Experience", description: "Locação de som, iluminação e estrutura para eventos em Trancoso, Porto Seguro e Caraíva. Equipe técnica própria, projeto e operação no local." },
   { path: "/AluguelEquipamentos", title: "Aluguel de Equipamentos para Eventos em Trancoso | Toca Experience", description: "Aluguel de equipamentos de som, luz, palco e energia para eventos em Trancoso. Entrega, montagem e operação com equipe local." },
@@ -27,12 +27,24 @@ const ROUTES = [
   { path: "/About", title: "Sobre a Toca Experience | Desde 2015 em Trancoso", description: "A Toca Experience nasceu em 2015 em Trancoso, na música e sonorização, e hoje reúne Toca Experience, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve." },
   { path: "/Contact", title: "Contato | Toca Experience Trancoso", description: "Fale com a Toca Experience em Trancoso: eventos, casamentos, locação de som e experiências. Atendimento em português, espanhol e inglês." },
   { path: "/experiencias/balneario-camboriu-2026", title: "Balneário Camboriú 2026 | Experiência Toca", description: "Experiência Toca em Balneário Camboriú 2026: programação, estrutura e como participar do evento com a equipe Toca Experience." },
+  { path: "/transfer-trancoso", title: "Transfer em Trancoso sob consulta | Toca Experience", description: "Transfer para Trancoso sob consulta, com Porto Seguro como origem e Caraíva e Arraial d'Ajuda sob consulta. Sem valor tabelado: preço sob consulta pelo WhatsApp." },
   { path: "/PoliticaPrivacidade", title: "Política de Privacidade | Toca Experience", description: "Como a Toca Experience trata dados pessoais, cookies e consentimento, conforme a LGPD." },
   { path: "/TermosServico", title: "Termos de Serviço | Toca Experience", description: "Termos de uso dos sites e serviços da Toca Experience em Trancoso, Bahia." }
 ];
 const NOINDEX = ["/BlogPost", "/EventCardShowcase", "/ResultadosBusca", "/Obrigado", "/ConciergeProposta"];
 
 const src = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+
+function codigoSeo(routePath) {
+  const slug = routePath.replace(/^\//, '').replace(/[^a-zA-Z0-9]+/g, '-').toUpperCase();
+  return `SEO-TE-${slug}`;
+}
+
+function corpoEstatico(route) {
+  const h1 = route.title.split('|')[0].trim();
+  const texto = encodeURIComponent(`[${codigoSeo(route.path)}] Quero um orçamento`);
+  return `<main><h1>${h1}</h1><p>${route.description}</p><p><a href="https://wa.me/5573998283579?text=${texto}">Falar no WhatsApp</a></p></main>`;
+}
 
 function build(route) {
   const url = BASE + (route.path === '/' ? '/' : route.path);
@@ -44,7 +56,8 @@ function build(route) {
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${route.description}" />`)
     .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`)
     .replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${route.title}" />`)
-    .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${route.description}" />`);
+    .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${route.description}" />`)
+    .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${corpoEstatico(route)}</div>`);
   if (route.noindex) {
     out = out.replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>');
   }
