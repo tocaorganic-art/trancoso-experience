@@ -108,14 +108,15 @@ export default function Layout({ children, currentPageName }) {
     // SEO Meta Tags - Otimizado para conversão + Long-tail keywords
     const pageTitles = {
       "Home": "DJ para Casamento e Eventos em Trancoso | Toca Experience",
-      "Agenda": "Agenda de Eventos | Toca Experience - Tony Monteiro",
+      "Agenda": "Agenda de Eventos | Toca Experience",
+      "Eventos": "Eventos em Trancoso 2026/2027 | Agenda e Produção | Toca Experience",
       "CasamentosTrancoso": "DJ para Casamento em Trancoso | Música Exclusiva para Seu Grande Dia",
       "AluguelEquipamentos": "Aluguel de Equipamentos DJ Pioneer em Trancoso | CDJ, Controladoras e Som",
       "EventosCorporativos": "DJ para Eventos Corporativos em Trancoso | Festas Empresariais Exclusivas",
       "EventosAnoNovo": "Réveillon Trancoso 2026/2027 | Festas de Ano Novo Premium em Caraíva e Arraial",
       "LocacaoSom": "Locação de Som Profissional em Trancoso | Aluguel Pioneer CDJ-3000 e Funktion-One",
       "Curadoria": "Curadoria Musical Afro House & Organic House | Playlists e Sets Exclusivos",
-      "Discografia": "Discografia Tony Monteiro | Releases Afro House e Organic House",
+      "Discografia": "Discografia | Toca Experience - Afro House e Organic House",
       "Ethos": "Ethos | Missão, Visão e Valores do Ecossistema Toca",
       "Cotacao": "Solicitar Orçamento DJ Trancoso | Cotação Personalizada para Eventos",
       "Obrigado": "Cotação Recebida | Toca Experience - Aguarde Nosso Contato",
@@ -127,7 +128,7 @@ export default function Layout({ children, currentPageName }) {
       "TransferTrancoso": "Transfer em Trancoso sob consulta | Toca Experience"
     };
 
-    document.title = pageTitles[currentPageName] || "Toca Experience | DJ Tony Monteiro - Afro House & Organic House";
+    document.title = pageTitles[currentPageName] || "Toca Experience | Eventos e Experiências em Trancoso";
 
     // Meta Description - Otimizada com palavras-chave de cauda longa
     let metaDescription = document.querySelector('meta[name="description"]');

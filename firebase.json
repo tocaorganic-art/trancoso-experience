@@ -66,6 +66,13 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "https://trancosoeventos.com.br/?entrar=toca",
+        "type": 302
+      }
     ]
   }
 }
