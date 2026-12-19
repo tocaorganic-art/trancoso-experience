@@ -147,7 +147,7 @@ export default function Layout({ children, currentPageName }) {
       "EventosAnoNovo": "Guia completo de festas e eventos de Réveillon 2026/2027 em Trancoso, Caraíva e Arraial d'Ajuda. Open bar diário, classificação 18 anos ou mais. Ingressos e reservas pelo WhatsApp oficial.",
       "LocacaoSom": "Locação de equipamentos de som profissional em Trancoso: Pioneer CDJ-3000, DJM-V10, Funktion-One, iluminação LED. Instalação e suporte técnico inclusos. Ideal para casamentos, festas e eventos.",
       "Curadoria": "Curadoria musical especializada em Afro House, Organic House e House Music. Playlists exclusivas, sets ao vivo e conteúdo selecionado por Tony Monteiro.",
-      "Discografia": "Discografia completa de Tony Monteiro. Ouça lançamentos, remixes e produções originais de Afro House e Organic House. Disponível no Spotify, SoundCloud e Apple Music.",
+      "Discografia": "Discografia completa da Toca Experience. Ouça lançamentos, remixes e produções originais de Afro House e Organic House. Disponível no Spotify, SoundCloud e Apple Music.",
       "Ethos": "Conheça o Ethos da Toca: missão, visão e valores de um ecossistema que une Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve em Trancoso.",
       "Cotacao": "Solicite um orçamento personalizado para casamentos, eventos corporativos, festas privadas e Réveillon em Trancoso.",
       "Obrigado": "Sua cotação foi recebida! A equipe Toca Experience entrará em contato em breve para discutir os detalhes do seu evento exclusivo.",
