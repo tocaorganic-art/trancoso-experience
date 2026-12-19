@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Car, Sparkles, Wrench } from "../icons";
+import { ArrowUpRight, Sparkles, Wrench } from "../icons";
 
 // Marcas e serviços relacionados. Descrições curtas, fiéis ao que cada site publica sobre si;
 // sem afirmar integração técnica, conta única, reserva integrada ou fusão societária.
@@ -29,14 +29,6 @@ export const ECOSYSTEM_LINKS = [
     tag: "Profissionais locais",
     description: "Plataforma para encontrar profissionais em Trancoso: diaristas, pedreiros, jardineiros e mais.",
     Icon: Wrench,
-  },
-  {
-    id: "trancoso-move",
-    name: "Trancoso Move",
-    href: "https://trancosomove.com.br/",
-    tag: "Mobilidade",
-    description: "Mobilidade e moto-táxi em Trancoso: solicite corridas e avalie o serviço.",
-    Icon: Car,
   },
 ];
 
@@ -212,7 +204,7 @@ export default function EcosystemHub() {
           </div>
         )}
 
-        <ul className="mt-6 grid max-w-3xl mx-auto gap-6 sm:grid-cols-2">
+        <ul className="mt-6 grid max-w-md mx-auto gap-6">
           {others.map((item) => (
             <li key={item.id}>
               <ServiceCard item={item} />
