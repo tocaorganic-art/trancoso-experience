@@ -63,3 +63,8 @@ test("Google Ads só da conta ativa AW-17589027735; sem rótulo, nenhuma convers
     assert.doesNotMatch(ler(f), /AW-17649743667\//);
   }
 });
+
+test("clique no WhatsApp usa por padrão a ação criada na conta ativa", async () => {
+  const { CONVERSAO_WHATSAPP } = await import("../src/lib/eventos.js");
+  assert.equal(CONVERSAO_WHATSAPP, "AW-17589027735/HyRzCMzL5NEdEJeHjcNB");
+});

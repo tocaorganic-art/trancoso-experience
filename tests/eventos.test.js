@@ -18,7 +18,7 @@ test("clique em link de WhatsApp vira whatsapp_click; outros links não", async 
   medirCliqueWhatsApp(w, clique("https://wa.me/5521999999999"));
   medirCliqueWhatsApp(w, clique("https://wa.me/?text=compartilhar"));
   medirCliqueWhatsApp(w, clique("/sobre"));
-  assert.deepEqual(w.chamadas.map((c) => c[1]), ["whatsapp_click"]);
+  assert.deepEqual(w.chamadas.map((c) => c[1]), ["whatsapp_click", "conversion"]);
 });
 
 test("sem gtag carregado não quebra", async () => {

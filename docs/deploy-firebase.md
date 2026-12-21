@@ -20,7 +20,7 @@ Ficam em `.env.local`, na raiz do repositório. O arquivo é ignorado pelo git e
 | `VITE_EMAILJS_SERVICE_ID` | aviso por e-mail | sem aviso |
 | `VITE_EMAILJS_TEMPLATE_ID` | aviso por e-mail | sem aviso |
 | `VITE_EMAILJS_PUBLIC_KEY` | aviso por e-mail | sem aviso |
-| `VITE_GADS_CONVERSAO_WHATSAPP` | conversão do Google Ads no clique do WhatsApp, formato `AW-17589027735/rótulo` | GA4 e Pixel medem, Google Ads não recebe |
+| `VITE_GADS_CONVERSAO_WHATSAPP` | opcional: troca o rótulo da conversão do clique no WhatsApp (padrão no código: ação "Clique no WhatsApp do site") | usa o padrão do código |
 | `VITE_GADS_CONVERSAO_LEAD` | conversão do Google Ads na página /Obrigado, formato `AW-17589027735/rótulo` | GA4 e Pixel medem, Google Ads não recebe |
 
 **O build não falha se faltarem.** Confira o arquivo antes de publicar. Esses valores vão para o bundle público, então não são segredos; não coloque segredo em variável `VITE_*`.
