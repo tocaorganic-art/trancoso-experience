@@ -1,4 +1,5 @@
 import React from "react";
+import { GOOGLE_ADS_IDS } from "@/lib/eventos";
 
 /**
  * Google Analytics 4 Component
@@ -21,8 +22,8 @@ export default function GoogleAnalytics4({ measurementId = "G-8HTCZ1069J" }) {
     // Configurar Google Analytics
     gtag('config', measurementId);
     
-    // Configurar Google Ads Conversion Tracking
-    gtag('config', 'AW-17589027735');
+    // Configurar Google Ads (as duas contas que já estavam no site; ver src/lib/eventos.js)
+    GOOGLE_ADS_IDS.forEach((id) => gtag('config', id));
 
     return () => {
       // Cleanup não é necessário
