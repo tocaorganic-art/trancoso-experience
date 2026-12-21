@@ -111,6 +111,7 @@ const AuthenticatedApp = () => {
       <Route path="/Concierge" element={<Navigate to="/Cotacao" replace />} />
       <Route path="/AnoNovoTrancoso" element={<Navigate to="/EventosAnoNovo" replace />} />
       <Route path="/ano-novo" element={<Navigate to="/EventosAnoNovo" replace />} />
+      <Route path="/CampanhaReveillon" element={<Navigate to="/EventosAnoNovo" replace />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </>

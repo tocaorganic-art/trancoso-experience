@@ -176,9 +176,6 @@ export default function Home() {
                   <DsButton
                     onClick={() => {
                       trackClick();
-                      if (typeof window.gtag_report_conversion === 'function') {
-                        window.gtag_report_conversion();
-                      }
                       scrollToForm();
                     }}
                   >

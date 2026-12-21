@@ -4,17 +4,12 @@ import { CheckCircle2, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
+import { medirConversaoAds, CONVERSAO_LEAD } from "@/lib/eventos";
 
 export default function Obrigado() {
   useEffect(() => {
-    // Google Ads Conversion Event - Primary
-    if (window.gtag) {
-      window.gtag('event', 'conversion', {
-        'send_to': 'AW-17649743667/Px_YCKCb3s4bELPuhuBB',
-        'value': 1.0,
-        'currency': 'BRL'
-      });
-    }
+    // Conversão de lead no Google Ads (rótulo da conta ativa no .env.local)
+    medirConversaoAds(window, CONVERSAO_LEAD);
 
     // Meta Pixel Lead Event
     if (window.fbq) {
