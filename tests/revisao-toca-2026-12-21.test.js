@@ -5,13 +5,14 @@ const ler = (c) => readFileSync(new URL(c, import.meta.url), "utf8");
 const clique = (href) => ({ target: { closest: () => ({ getAttribute: () => href }) } });
 
 test("clique no WhatsApp mede GA4, conversão do Google Ads e Contact no Pixel", async () => {
-  const { medirCliqueWhatsApp, CONVERSAO_WHATSAPP } = await import("../src/lib/eventos.js");
+  const { medirCliqueWhatsApp } = await import("../src/lib/eventos.js");
   const gtag = [], fbq = [], dataLayer = [];
   const win = { gtag: (...a) => gtag.push(a), fbq: (...a) => fbq.push(a), dataLayer };
-  medirCliqueWhatsApp(win, clique("https://wa.me/5573998283579?text=%5BSEO-TE-EVENTOS%5D%20Oi"));
+  const rotulo = "AW-17589027735/rotuloDeTeste";
+  medirCliqueWhatsApp(win, clique("https://wa.me/5573998283579?text=%5BSEO-TE-EVENTOS%5D%20Oi"), rotulo);
   assert.deepEqual(gtag[0], ["event", "whatsapp_click", { origem: "[SEO-TE-EVENTOS]", marca: "Toca Experience" }]);
   assert.equal(gtag[1][1], "conversion");
-  assert.equal(gtag[1][2].send_to, CONVERSAO_WHATSAPP);
+  assert.equal(gtag[1][2].send_to, rotulo);
   assert.deepEqual(fbq[0], ["track", "Contact", { content_name: "[SEO-TE-EVENTOS]" }]);
   assert.equal(dataLayer[0].event, "whatsapp_click");
 });
@@ -48,4 +49,17 @@ test("CampanhaReveillon redireciona 301 para EventosAnoNovo", () => {
   const redirects = JSON.parse(ler("../firebase.json")).hosting.redirects;
   assert.ok(redirects.some((r) => r.source === "/CampanhaReveillon" && r.destination === "/EventosAnoNovo" && r.type === 301));
   assert.ok(redirects.some((r) => r.source === "/" && r.type === 302), "entrada fixa até 03/01/2027 continua");
+});
+
+test("Google Ads só da conta ativa AW-17589027735; sem rótulo, nenhuma conversão", async () => {
+  const { medirConversaoAds, GOOGLE_ADS_ID } = await import("../src/lib/eventos.js");
+  assert.equal(GOOGLE_ADS_ID, "AW-17589027735");
+  const gtag = [];
+  const win = { gtag: (...a) => gtag.push(a) };
+  medirConversaoAds(win, "");
+  medirConversaoAds(win, "AW-17649743667/Px_YCKCb3s4bELPuhuBB");
+  assert.equal(gtag.length, 0);
+  for (const f of ["../src/pages/Obrigado.jsx", "../src/components/tracking/GoogleAnalytics4.jsx", "../src/lib/eventos.js"]) {
+    assert.doesNotMatch(ler(f), /AW-17649743667\//);
+  }
 });
