@@ -13,6 +13,7 @@ import EventCard from "@/components/eventos/EventCard";
 import CompartilharTodos from "@/components/eventos-ano-novo/CompartilharTodos";
 import ImageGallery from "@/components/eventos/ImageGallery";
 import EventFilters from "@/components/eventos/EventFilters";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const MapaEventos = React.lazy(() => import("@/components/eventos-ano-novo/MapaEventos"));
 const Breadcrumbs = React.lazy(() => import("@/components/seo/Breadcrumbs"));
@@ -20,6 +21,17 @@ const StructuredDataEvents = React.lazy(() => import("@/components/seo/Structure
 
 const LOCALIDADES = ["Todas", "Caraíva", "Trancoso", "Arraial d'Ajuda"];
 const EVENTOS_POR_PAGINA = 20;
+
+// Título e descrição fixos, iguais ao prerender (scripts/prerender-head.js).
+// Sem contagem: com a lista vazia o título mostrava "0" eventos.
+export const TITULO_REVEILLON = "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience";
+export const DESCRICAO_REVEILLON = "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up e experiências com casa, equipe e transfer. Produção Toca Experience.";
+// Vendas oficiais do Réveillon Ayumar ficam no Trancoso Eventos
+export const LINK_INGRESSOS = "https://trancosoeventos.com.br/";
+export const LINK_WHATSAPP_REVEILLON = whatsappUrl(
+  "TE-REVEILLON",
+  "Olá! Quero saber das festas do Réveillon 2026/2027 em Trancoso."
+);
 
 export default function EventosAnoNovo() {
   const [filtros, setFiltros] = useState({
@@ -107,30 +119,27 @@ export default function EventosAnoNovo() {
     return acc;
   }, {});
 
-  const isReveillon = (data) => data === "2025-12-31";
-  const isDayAfter = (data) => data === "2026-01-01" || data === "2026-01-02";
+  const isReveillon = (data) => data === "2026-12-31";
+  const isDayAfter = (data) => data === "2027-01-01" || data === "2027-01-02";
 
   // SEO Optimization - Dynamic meta tags + Schema
   useEffect(() => {
-    const totalEventos = eventosFiltrados.length;
-
-    // Title otimizado para palavra-chave alvo
-    document.title = `DJ para Réveillon Trancoso Luxo 2026/2027 | ${totalEventos} Eventos Exclusivos`;
+    document.title = TITULO_REVEILLON;
 
     const firstEventImage = eventosPaginados[0]?.imagem || "/media/959573c6d_IMG_1921.png";
 
     // Meta tags otimizadas
     const metaTags = [
-      { property: "og:title", content: `DJ Réveillon Trancoso Luxo 2026/2027 | ${totalEventos} Eventos Premium` },
-      { property: "og:description", content: `${totalEventos} eventos de Réveillon de alto padrão em Trancoso, Caraíva e Arraial d'Ajuda. Open bar diário, classificação 18 anos ou mais.` },
+      { property: "og:title", content: TITULO_REVEILLON },
+      { property: "og:description", content: DESCRICAO_REVEILLON },
       { property: "og:image", content: firstEventImage },
       { property: "og:url", content: window.location.href },
       { property: "og:type", content: "website" },
-      { name: "description", content: `Confira a programação completa e exclusiva do Réveillon 2026/2027! Festas e eventos de Ano Novo em Trancoso, Caraíva e Arraial d'Ajuda. Garanta seus ingressos e viva uma experiência inesquecível.` },
+      { name: "description", content: DESCRICAO_REVEILLON },
       { name: "keywords", content: "dj reveillon trancoso luxo, festa ano novo trancoso, reveillon caraiva 2026, eventos fim de ano trancoso, festa premium arraial ajuda" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: `DJ Réveillon Trancoso Luxo 2026/2027` },
-      { name: "twitter:description", content: `${totalEventos} eventos premium de Ano Novo` },
+      { name: "twitter:title", content: TITULO_REVEILLON },
+      { name: "twitter:description", content: DESCRICAO_REVEILLON },
       { name: "twitter:image", content: firstEventImage }
     ];
 
@@ -169,6 +178,9 @@ export default function EventosAnoNovo() {
         "url": evento.link_compra
       }
     }));
+
+    // Sem eventos, não publica um schema vazio
+    if (eventSchemas.length === 0) return undefined;
 
     let schemaScript = document.querySelector('script[data-schema="reveillon-events"]');
     if (!schemaScript) {
@@ -307,6 +319,8 @@ export default function EventosAnoNovo() {
           ]} />
         </React.Suspense>
 
+        {/* Mapa, filtros e legenda só com eventos (ou carregando): com a lista vazia mostravam zeros */}
+        {(isLoading || eventos.length > 0) && (<>
         {/* Mapa Interativo */}
         <div className="mb-8">
           <React.Suspense fallback={
@@ -356,9 +370,42 @@ export default function EventosAnoNovo() {
           </div>
         </div>
 
+        </>)}
+
         {isLoading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-pink-400" />
+          </div>
+        ) : eventosFiltrados.length === 0 ? (
+          <div className="max-w-2xl mx-auto text-center py-12 px-6 rounded-2xl bg-white/5 border border-white/10" data-testid="reveillon-vazio">
+            {eventos.length === 0 ? (
+              <>
+                <h3 className="text-2xl font-bold text-white mb-3">Programação do Réveillon 2026/2027</h3>
+                <p className="text-gray-300 mb-6">
+                  A agenda das festas está no Trancoso Eventos, com vendas oficiais do Réveillon Ayumar e cupom TOCAEXPERIENCE.
+                  Para casa, equipe, transfer ou dúvidas, fale com a gente no WhatsApp.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="text-2xl font-bold text-white mb-3">Nenhum evento com esses filtros</h3>
+                <p className="text-gray-300 mb-6">Mude a cidade ou o período, ou fale com a gente no WhatsApp.</p>
+              </>
+            )}
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href={LINK_INGRESSOS} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Ver programação e ingressos
+                </Button>
+              </a>
+              <a href={LINK_WHATSAPP_REVEILLON} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="outline" className="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8">
+                  <MessageCircle className="w-5 h-5 mr-2" />
+                  Falar no WhatsApp
+                </Button>
+              </a>
+            </div>
           </div>
         ) : (
           <div className="space-y-6">
@@ -452,7 +499,8 @@ export default function EventosAnoNovo() {
             </div>
             )}
 
-            {/* Stats */}
+            {/* Stats (só com eventos na lista, para não mostrar quatro zeros) */}
+            {eventos.length > 0 && (
             <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 text-center border border-white/10">
                 <p className="text-3xl font-bold text-white">{eventosFiltrados.length}</p>
@@ -471,6 +519,7 @@ export default function EventosAnoNovo() {
                 <p className="text-gray-400 text-sm">Pacotes de Festas</p>
               </div>
             </div>
+            )}
       </div>
 
       {/* Footer */}
