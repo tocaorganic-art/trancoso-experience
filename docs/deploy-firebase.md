@@ -2,7 +2,18 @@
 
 Projeto `toca-eventos`, site `toca-experience-site`, alvo `experience` (gravado em `.firebaserc`). Plano Spark, sem cartão.
 
-Quem publica é o Tony. O Publish do Base44 não publica mais este site.
+O Publish do Base44 não publica mais este site.
+
+## Deploy automático (GitHub Actions)
+Desde 22/12/2026, cada merge no `main` publica sozinho pelo workflow `.github/workflows/deploy-firebase.yml`: `npm ci`, `npm run build`, testes, conferência do bundle, `firebase deploy --only hosting:experience --project toca-eventos` e conferência no ar de `/EventosAnoNovo`. Também dá para rodar à mão em Actions > Deploy Firebase (Toca Experience) > Run workflow.
+
+Segredos do repositório (Settings > Secrets and variables > Actions), colados pelo Tony uma única vez:
+1. `FIREBASE_SERVICE_ACCOUNT_TOCA_EVENTOS`: JSON da conta de serviço do projeto `toca-eventos` com o papel Administrador do Firebase Hosting.
+2. `ENV_LOCAL`: o conteúdo inteiro do `.env.local` (as variáveis da tabela abaixo).
+
+Sem os dois, o workflow para antes do build e nada é publicado. O workflow nunca publica regras do Firestore. Custo: GitHub Actions grátis em repositório público e Firebase no plano Spark.
+
+O passo a passo manual abaixo continua valendo como plano B, rodado pelo Tony.
 
 ## O que o `firebase.json` faz
 1. Publica a pasta `dist` (saída do `npm run build`, que já roda o prerender de head por rota).

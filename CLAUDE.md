@@ -7,7 +7,7 @@
 
 ## Divisão de deploy (inegociável)
 - O site roda no Firebase Hosting: projeto `toca-eventos`, site `toca-experience-site`, alvo `experience`. O Publish do Base44 não publica mais este site.
-- Quem faz o deploy é o Tony, pelo passo a passo de `docs/deploy-firebase.md`. Você NUNCA publica nem faz deploy.
+- Deploy automático (escolha do Tony, 22/12/2026): cada merge no `main` publica sozinho pelo GitHub Actions (`.github/workflows/deploy-firebase.yml`), só `hosting:experience`. Você não roda deploy à mão; o deploy manual de `docs/deploy-firebase.md` fica como plano B do Tony.
 - Nunca publique `firestore.rules` a partir deste repositório sem conferir com o do `tocafriends-ano-novo`: os dois usam o mesmo projeto e cada um só conhece as próprias coleções.
 
 ## Build e variáveis

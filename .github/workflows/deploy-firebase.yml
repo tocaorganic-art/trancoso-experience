@@ -1,0 +1,93 @@
+# Deploy automático do tocaexperience.com.br no Firebase Hosting.
+# Cada push no main (merge de PR) instala, gera o site, roda os testes e publica
+# só o alvo hosting:experience do projeto toca-eventos (plano Spark, sem custo).
+# Nunca publica regras do Firestore: elas são compartilhadas com o tocafriends-ano-novo.
+#
+# Segredos do repositório (Settings > Secrets and variables > Actions):
+#   FIREBASE_SERVICE_ACCOUNT_TOCA_EVENTOS  JSON da conta de serviço com papel
+#                                          "Administrador do Firebase Hosting".
+#   ENV_LOCAL                              conteúdo inteiro do .env.local do Tony.
+# Sem eles o workflow para antes do build e nada é publicado.
+name: Deploy Firebase (Toca Experience)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-firebase-experience
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FIREBASE_PROJECT: toca-eventos
+      HOSTING_TARGET: experience
+      SITE_URL: https://tocaexperience.com.br
+      FIREBASE_TOOLS_VERSION: 15.40.0
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Conferir segredos e montar .env.local
+        env:
+          ENV_LOCAL: ${{ secrets.ENV_LOCAL }}
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TOCA_EVENTOS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SA_JSON}" ]; then echo "::error::Falta o segredo FIREBASE_SERVICE_ACCOUNT_TOCA_EVENTOS"; exit 1; fi
+          if [ -z "${ENV_LOCAL}" ]; then echo "::error::Falta o segredo ENV_LOCAL"; exit 1; fi
+          umask 077
+          printf '%s\n' "${ENV_LOCAL}" | tr -d '\r' > .env.local
+          faltando=0
+          for v in VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_API_KEY VITE_EMAILJS_SERVICE_ID VITE_EMAILJS_TEMPLATE_ID VITE_EMAILJS_PUBLIC_KEY; do
+            if ! grep -Eq "^[[:space:]]*${v}=.+" .env.local; then echo "::error::${v} não está no ENV_LOCAL"; faltando=1; fi
+          done
+          [ "$faltando" = 0 ] || exit 1
+          echo "ENV_LOCAL ok"
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+
+      - name: Gerar o site
+        run: npm run build
+
+      - name: Testes
+        run: node --test tests/*.test.js
+
+      - name: Conferir o build antes de publicar
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          projeto="$(grep -E '^[[:space:]]*VITE_FIREBASE_PROJECT_ID=' .env.local | head -1 | cut -d= -f2- | tr -d '"'"'"' ')"
+          if ! grep -rqF "$projeto" dist/assets; then echo "::error::O bundle saiu sem o projeto do Firebase; formulários não gravariam"; exit 1; fi
+          echo "build ok"
+
+      - name: Autenticar no Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TOCA_EVENTOS }}
+
+      - name: Publicar no Firebase Hosting (só hosting:experience)
+        run: npx --yes "firebase-tools@${FIREBASE_TOOLS_VERSION}" deploy --only "hosting:${HOSTING_TARGET}" --project "${FIREBASE_PROJECT}" --non-interactive --message "GitHub ${GITHUB_SHA::7}"
+
+      - name: Conferir no ar
+        run: |
+          set -euo pipefail
+          bundle="$(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' dist/index.html | head -1)"
+          echo "bundle esperado: $bundle"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL "${SITE_URL}/EventosAnoNovo?ci=${GITHUB_SHA::7}" | grep -qF "$bundle"; then echo "no ar: ${SITE_URL}/EventosAnoNovo com $bundle"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::O site no ar ainda não mostra $bundle"; exit 1
