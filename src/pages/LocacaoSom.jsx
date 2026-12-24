@@ -130,24 +130,6 @@ const PACOTES = [
   }
 ];
 
-const DEPOIMENTOS = [
-  {
-    texto: "Contratamos o pacote Home Club para um aniversário em casa e o resultado foi surreal. Som incrível, graves fortes e iluminação de balada. A equipe cuidou de tudo.",
-    nome: "Mariana S.",
-    local: "Trancoso"
-  },
-  {
-    texto: "Montamos um setup compacto no apartamento para um after de Ano Novo. Equipamentos novos, fáceis de usar e suporte rápido pelo WhatsApp.",
-    nome: "Rafael L.",
-    local: "Caraíva"
-  },
-  {
-    texto: "Usamos o sistema para um jantar corporativo em residência. Volume controlado, som nítido e zero dor de cabeça com montagem e desmontagem.",
-    nome: "Ana P.",
-    local: "Arraial d'Ajuda"
-  }
-];
-
 const POLITICAS = [
   {
     titulo: "Entrega e Retirada",
@@ -514,46 +496,6 @@ export default function LocacaoSom() {
                     </Button>
                   </CardContent>
                 </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Depoimentos */}
-      <section className="py-20 bg-black/30">
-        <div className="container mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              O Que Dizem Nossos <span className="text-orange-400">Clientes</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {DEPOIMENTOS.map((dep, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-gray-800/50 border border-gray-700 rounded-2xl p-6"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-orange-400 text-orange-400" />
-                  ))}
-                </div>
-                <p className="text-gray-300 italic mb-4">"{dep.texto}"</p>
-                <div>
-                  <p className="text-white font-semibold">{dep.nome}</p>
-                  <p className="text-gray-500 text-sm">{dep.local}</p>
-                </div>
               </motion.div>
             ))}
           </div>
