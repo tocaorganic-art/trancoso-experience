@@ -30,6 +30,41 @@ const ROUTES = [
   { path: "/PoliticaPrivacidade", title: "Política de Privacidade | Toca Experience", description: "Como a Toca Experience trata dados pessoais, cookies, consentimento e direitos dos titulares, em conformidade com a Lei Geral de Proteção de Dados." },
   { path: "/TermosServico", title: "Termos de Serviço | Toca Experience", description: "Termos de uso dos sites, serviços, reservas e experiências da Toca Experience em Trancoso, Bahia, incluindo regras de contratação e cancelamento." }
 ];
+// Schema Service por rota de serviço (só fatos já publicados na descrição; sem preço, cliente ou avaliação).
+const SERVICOS = {
+  "/LocacaoSom": "Locação de som e iluminação para eventos",
+  "/AluguelEquipamentos": "Aluguel de equipamentos para eventos",
+  "/CasamentosTrancoso": "Produção de casamento em Trancoso",
+  "/DestinationWedding": "Destination wedding production in Trancoso",
+  "/EventosCorporativos": "Produção de eventos corporativos",
+  "/transfer-trancoso": "Transfer em Trancoso sob consulta"
+};
+
+function jsonLd(route, url) {
+  const h1 = route.title.split('|')[0].trim();
+  const graph = [{
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Toca Experience", "item": BASE + "/" },
+      { "@type": "ListItem", "position": 2, "name": h1, "item": url }
+    ]
+  }];
+  if (SERVICOS[route.path]) {
+    graph.push({
+      "@type": "Service",
+      "@id": `${url}#service`,
+      "name": h1,
+      "serviceType": SERVICOS[route.path],
+      "description": route.description,
+      "url": url,
+      "provider": { "@id": `${BASE}/#localbusiness` },
+      "areaServed": { "@type": "Place", "name": "Trancoso, Porto Seguro, Bahia" }
+    });
+  }
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
 const NOINDEX = ["/BlogPost", "/EventCardShowcase", "/ResultadosBusca", "/Obrigado", "/ConciergeProposta"];
 
 const src = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
@@ -42,7 +77,7 @@ function codigoSeo(routePath) {
 function corpoEstatico(route) {
   const h1 = route.title.split('|')[0].trim();
   const texto = encodeURIComponent(`[${codigoSeo(route.path)}] Quero um orçamento`);
-  return `<a href="#conteudo">Pular para o conteúdo</a><main id="conteudo"><h1>${h1}</h1><p>${route.description}</p><p>A Toca Experience produz eventos, música e experiências em Trancoso, no sul da Bahia, reunindo casas, equipe, som, iluminação, DJ, transfer e pacotes sob consulta para Réveillon, casamentos, eventos corporativos e celebrações privadas, sempre com atendimento em português, espanhol e inglês e operação local do início ao fim.</p><nav aria-label="Navegação principal"><a href="/Eventos">Eventos em Trancoso</a> <a href="/CasamentosTrancoso">Casamentos</a> <a href="/LocacaoSom">Som e iluminação</a> <a href="/Cotacao">Cotação</a> <a href="/About">Sobre a Toca Experience</a> <a href="/Contact">Contato</a></nav><p><a href="https://wa.me/5573998283579?text=${texto}">Falar no WhatsApp</a></p><footer><a href="/PoliticaPrivacidade">Política de Privacidade</a> <a href="/TermosServico">Termos de Serviço</a></footer></main>`;
+  return `<a href="#conteudo">Pular para o conteúdo</a><main id="conteudo"><h1>${h1}</h1><p>${route.description}</p><p>A Toca Experience produz eventos, música e experiências em Trancoso, no sul da Bahia, reunindo casas, equipe, som, iluminação, DJ, transfer e pacotes sob consulta para Réveillon, casamentos, eventos corporativos e celebrações privadas, sempre com atendimento em português, espanhol e inglês e operação local do início ao fim.</p><nav aria-label="Navegação principal"><a href="/Eventos">Eventos em Trancoso</a> <a href="/EventosAnoNovo">Réveillon</a> <a href="/CasamentosTrancoso">Casamento em Trancoso</a> <a href="/DestinationWedding">Destination wedding</a> <a href="/EventosCorporativos">Eventos corporativos</a> <a href="/LocacaoSom">Locação de som</a> <a href="/AluguelEquipamentos">Aluguel de equipamentos</a> <a href="/transfer-trancoso">Transfer</a> <a href="/Cotacao">Cotação</a> <a href="/About">Sobre a Toca Experience</a> <a href="/Contact">Contato</a></nav><p><a href="https://wa.me/5573998283579?text=${texto}">Falar no WhatsApp</a></p><footer><a href="/PoliticaPrivacidade">Política de Privacidade</a> <a href="/TermosServico">Termos de Serviço</a></footer></main>`;
 }
 
 function build(route) {
@@ -57,6 +92,9 @@ function build(route) {
     .replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${route.title}" />`)
     .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${route.description}" />`)
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${corpoEstatico(route)}</div>`);
+  if (!route.noindex && !route.robots) {
+    out = out.replace('</head>', `    <script type="application/ld+json">${jsonLd(route, url)}</script>\n  </head>`);
+  }
   // Rota privada (fora do menu e do sitemap): o crawler já recebe o noindex no HTML estático.
   const robots = route.robots || (route.noindex ? 'noindex, follow' : '');
   if (robots) {
