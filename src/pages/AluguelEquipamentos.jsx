@@ -7,6 +7,10 @@ import { createPageUrl } from "@/utils";
 import { ArrowLeft, Music, Headphones, Radio, Zap, CheckCircle, Package, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { whatsappUrl } from "@/lib/whatsapp";
+
+const abrirWhatsApp = (item) =>
+  window.open(whatsappUrl("TE-CDJ", `Oi! Quero alugar ${item} em Trancoso. Data e local:`), "_blank", "noopener,noreferrer");
 
 const EQUIPAMENTOS = [
   {
@@ -164,6 +168,15 @@ export default function AluguelEquipamentos() {
             <p className="text-gray-500">
               Equipamento de última geração • Entrega e instalação • Suporte técnico incluso
             </p>
+            <a
+              href={whatsappUrl("TE-CDJ", "Oi! Quero alugar CDJ e equipamento de DJ em Trancoso. Data e local:")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-blue-600 px-8 py-3 text-lg font-bold text-white hover:bg-blue-700"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Alugar pelo WhatsApp
+            </a>
           </motion.div>
         </div>
       </div>
@@ -203,9 +216,9 @@ export default function AluguelEquipamentos() {
 
                   <Button 
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                    onClick={() => window.location.href = '/Cotacao'}
+                    onClick={() => abrirWhatsApp(pacote.nome)}
                   >
-                    Solicitar Orçamento
+                    Orçamento no WhatsApp
                   </Button>
                 </CardContent>
               </Card>
@@ -267,9 +280,9 @@ export default function AluguelEquipamentos() {
                     
                     <Button 
                       className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-                      onClick={() => window.location.href = '/Cotacao'}
+                      onClick={() => abrirWhatsApp(equip.nome)}
                     >
-                      Solicitar
+                      Pedir no WhatsApp
                     </Button>
                   </CardContent>
                 </Card>

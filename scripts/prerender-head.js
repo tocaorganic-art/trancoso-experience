@@ -14,8 +14,8 @@ const BASE = 'https://tocaexperience.com.br';
 const ROUTES = [
   { path: "/Eventos", title: "Eventos em Trancoso 2026/2027 | Agenda e Produção | Toca Experience", description: "Agenda de eventos em Trancoso 2026/2027: festas, shows, casamentos e eventos corporativos. Produção, som e iluminação pela Toca Experience, desde 2015." },
   { path: "/EventosAnoNovo", title: "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience", description: "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up e experiências com casa, equipe e transfer. Produção Toca Experience." },
-  { path: "/LocacaoSom", title: "Locação de Som e Iluminação em Trancoso | Toca Experience", description: "Locação de som, iluminação e estrutura para eventos em Trancoso, Porto Seguro e Caraíva. Equipe técnica própria, projeto e operação no local." },
-  { path: "/AluguelEquipamentos", title: "Aluguel de Equipamentos para Eventos em Trancoso | Toca Experience", description: "Aluguel de equipamentos de som, luz, palco e energia para eventos em Trancoso. Entrega, montagem e operação com equipe local." },
+  { path: "/LocacaoSom", title: "Aluguel de Som, CDJ e DJ em Trancoso | Toca Experience", description: "Aluguel de som e CDJ, DJ e banda para festa em casa, casamento e Réveillon em Trancoso, Caraíva e Arraial d’Ajuda. Orçamento no WhatsApp." },
+  { path: "/AluguelEquipamentos", title: "Aluguel de CDJ e Equipamentos de DJ em Trancoso | Toca Experience", description: "Aluguel de CDJ Pioneer, mixer, controladora, caixas de som e iluminação para festas e eventos em Trancoso. Peça pelo WhatsApp oficial." },
   { path: "/CasamentosTrancoso", title: "Casamento em Trancoso | Produção Completa | Toca Experience", description: "Casamento em Trancoso do início ao fim: projeto, som, iluminação, equipe e coordenação no Quadrado, nas praias e em villas. Fale com a Toca Experience." },
   { path: "/DestinationWedding", title: "Destination Wedding in Trancoso, Brazil | Toca Experience", description: "Destination wedding in Trancoso, Bahia: full production, sound, lighting and on-site team for ceremonies on the beach, in villas and at the Quadrado." },
   { path: "/EventosCorporativos", title: "Eventos Corporativos em Trancoso | Toca Experience", description: "Eventos corporativos em Trancoso: convenções, lançamentos e confraternizações com produção, som, iluminação e equipe técnica própria." },
@@ -40,6 +40,11 @@ const SERVICOS = {
   "/transfer-trancoso": "Transfer em Trancoso sob consulta"
 };
 
+const CATALOGO = {
+  "/LocacaoSom": ["Aluguel de som", "Aluguel de CDJ", "DJ para festas e eventos", "Banda para eventos", "Iluminação para festas"],
+  "/AluguelEquipamentos": ["Aluguel de CDJ Pioneer", "Aluguel de mixer e controladora", "Aluguel de caixas de som", "Iluminação para festas"]
+};
+
 function jsonLd(route, url) {
   const h1 = route.title.split('|')[0].trim();
   const graph = [{
@@ -59,7 +64,9 @@ function jsonLd(route, url) {
       "description": route.description,
       "url": url,
       "provider": { "@id": `${BASE}/#localbusiness` },
-      "areaServed": { "@type": "Place", "name": "Trancoso, Porto Seguro, Bahia" }
+      "areaServed": { "@type": "Place", "name": "Trancoso, Porto Seguro, Bahia" },
+      // Catálogo sem preço: só os serviços que a Toca oferece sob consulta
+      ...(CATALOGO[route.path] ? { "hasOfferCatalog": { "@type": "OfferCatalog", "name": h1, "itemListElement": CATALOGO[route.path].map(nome => ({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": nome } })) } } : {})
     });
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
