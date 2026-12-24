@@ -18,7 +18,7 @@ const EQUIPAMENTOS = [
     categoria: "Players Profissionais",
     descricao: "O top de linha da Pioneer. Touchscreen de 9 polegadas, análise de key em tempo real, Hot Cues ilimitados.",
     imagem: "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=800",
-    preco: "R$ 800/dia (unidade)",
+    preco: "Sob consulta",
     destaque: true,
     especificacoes: ["9\" Touchscreen HD", "32GB memória", "WiFi & LAN", "Beat Jump"]
   },
@@ -27,7 +27,7 @@ const EQUIPAMENTOS = [
     categoria: "Players Profissionais",
     descricao: "O clássico dos clubs. Confiável, completo e perfeito para qualquer evento profissional.",
     imagem: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800",
-    preco: "R$ 600/dia (unidade)",
+    preco: "Sob consulta",
     especificacoes: ["Display LCD", "Pro DJ Link", "USB & SD", "Touch Strip"]
   },
   {
@@ -35,7 +35,7 @@ const EQUIPAMENTOS = [
     categoria: "Mixers",
     descricao: "Mixer profissional de 6 canais com qualidade de áudio excepcional e filtros analógicos.",
     imagem: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=800",
-    preco: "R$ 1.000/dia",
+    preco: "Sob consulta",
     destaque: true,
     especificacoes: ["6 canais", "EQs de 4 bandas", "Compressor master", "Filtros analógicos"]
   },
@@ -44,7 +44,7 @@ const EQUIPAMENTOS = [
     categoria: "Mixers",
     descricao: "O mixer mais usado em clubs do mundo. 4 canais, efeitos integrados e qualidade impecável.",
     imagem: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800",
-    preco: "R$ 700/dia",
+    preco: "Sob consulta",
     especificacoes: ["4 canais", "Beat FX", "Sound Color FX", "USB Recording"]
   },
   {
@@ -52,7 +52,7 @@ const EQUIPAMENTOS = [
     categoria: "Controladoras",
     descricao: "Controladora de 4 canais compatível com Rekordbox DJ. Layout profissional, jog wheels metálicos.",
     imagem: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800",
-    preco: "R$ 400/dia",
+    preco: "Sob consulta",
     especificacoes: ["4 canais", "Jog wheels", "Rekordbox DJ", "16 pads RGB"]
   },
   {
@@ -60,7 +60,7 @@ const EQUIPAMENTOS = [
     categoria: "Caixas de Som",
     descricao: "Sistema de som premium usado nos melhores clubs do mundo. Clareza e potência incomparáveis.",
     imagem: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800",
-    preco: "R$ 2.500/dia (par)",
+    preco: "Sob consulta",
     destaque: true,
     especificacoes: ["800W RMS", "Resposta 45Hz-20kHz", "Som cristalino", "Ideal 200-400 pessoas"]
   },
@@ -69,7 +69,7 @@ const EQUIPAMENTOS = [
     categoria: "Caixas de Som",
     descricao: "Caixas ativas de 12 polegadas. Potentes, versáteis e com qualidade profissional.",
     imagem: "https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=800",
-    preco: "R$ 400/dia (par)",
+    preco: "Sob consulta",
     especificacoes: ["2000W pico", "132 dB SPL", "DSP integrado", "Ideal 100-200 pessoas"]
   },
   {
@@ -77,7 +77,7 @@ const EQUIPAMENTOS = [
     categoria: "Iluminação",
     descricao: "Sistema completo de iluminação LED RGB com controle DMX. Moving heads, par LEDs e strobes.",
     imagem: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800",
-    preco: "R$ 800/dia",
+    preco: "Sob consulta",
     especificacoes: ["4x Moving Head", "8x Par LED RGB", "2x Strobes", "Controlador DMX"]
   }
 ];
@@ -85,7 +85,7 @@ const EQUIPAMENTOS = [
 const PACOTES = [
   {
     nome: "Pacote Residencial Premium",
-    preco: "A partir de R$ 2.500/dia",
+    preco: "Sob consulta",
     itens: [
       "2x Pioneer CDJ-3000",
       "1x Pioneer DJM-V10",
@@ -99,7 +99,7 @@ const PACOTES = [
   },
   {
     nome: "Pacote Club Experience",
-    preco: "A partir de R$ 4.000/dia",
+    preco: "Sob consulta",
     itens: [
       "4x Pioneer CDJ-3000",
       "2x Pioneer DJM-V10",
@@ -113,7 +113,7 @@ const PACOTES = [
   },
   {
     nome: "Pacote DJ Iniciante",
-    preco: "A partir de R$ 800/dia",
+    preco: "Sob consulta",
     itens: [
       "1x Pioneer DDJ-1000",
       "1x Par QSC K12.2",

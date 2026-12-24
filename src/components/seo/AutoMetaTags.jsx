@@ -134,7 +134,7 @@ export const useAutoSEO = (pageName, pageContent) => {
       },
       "LocacaoSom": {
         title: "Locação de Som Profissional em Trancoso | Equipamentos Pioneer e RCF",
-        description: "Locação de som profissional para festas e eventos em Trancoso. Caixas RCF, CDJ Pioneer, iluminação e instalação completa. A partir de R$ 800/dia.",
+        description: "Locação de som profissional para festas e eventos em Trancoso. Caixas RCF, CDJ Pioneer, iluminação e instalação completa. Orçamento sob consulta.",
         keywords: ["locação som trancoso", "aluguel som profissional", "equipamento festa trancoso", "som pioneer"],
         canonical: "https://tocaexperience.com.br/LocacaoSom"
       },
