@@ -474,10 +474,22 @@ export default function Layout({ children, currentPageName }) {
         </main>
 
         {/* Global Footer */}
-        <footer className="py-8 border-t border-gray-200/60" style={{ backgroundColor: "#F3E3D0" }}>
-          <div className="container mx-auto px-6 text-center">
-            <div className="mb-5 flex justify-center">
-              <TocaLogo variant="positivo" className="w-[180px] sm:w-[200px]" />
+        <footer className="overflow-visible py-8 border-t border-gray-200/60" style={{ backgroundColor: "#FAF6EE" }}>
+          <div className="container mx-auto overflow-visible px-6 text-center">
+            <div className="mb-5 flex justify-center overflow-visible px-2">
+              <TocaLogo variant="positivo" className="h-auto w-[200px] max-w-full object-contain sm:w-[220px]" />
+            </div>
+            <div className="mb-5 flex justify-center overflow-visible px-2">
+              <img
+                src="/brand/selo-parte-do-ecossistema.svg"
+                alt="Parte do ecossistema Toca Experience"
+                width={900}
+                height={220}
+                className="block h-auto w-[220px] max-w-full object-contain"
+                style={{ aspectRatio: "900 / 220", objectFit: "contain" }}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <SiteFooterInfo />
           </div>

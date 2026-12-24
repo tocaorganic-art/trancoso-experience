@@ -68,6 +68,9 @@ export default function TocaLogo({
       style={{
         ...(width ? { width } : null),
         height: "auto",
+        maxWidth: "100%",
+        maxHeight: "none",
+        overflow: "visible",
         aspectRatio: arte.w + " / " + arte.h,
         objectFit: "contain",
         flexShrink: 0,
