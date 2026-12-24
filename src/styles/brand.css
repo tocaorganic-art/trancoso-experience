@@ -1,9 +1,8 @@
 @import '../../shared-components/tokens/tokens.css';
 
-/* TOCA EXPERIENCE: tokens de marca (cores e raios conforme o prompt do projeto).
-   Fontes auto-hospedadas (OFL-1.1): Nunito Sans (interface) e Newsreader (títulos editoriais).
-   Divergência registrada: o kit v1.0 indica Manrope para interface; por decisão explícita
-   do Tony, a interface usa Nunito Sans. */
+/* TOCA EXPERIENCE: identidade visual de 24/12/2026.
+   Nunito nos títulos e Inter no corpo, carregadas no index.css.
+   As @font-face auto-hospedadas abaixo ficam mantidas no repositório, sem uso. */
 
 @font-face {
   font-family: 'Nunito Sans';
@@ -97,6 +96,9 @@
   /* Aliases --toca-* (nomes usados no código deste app) apontando para a fonte única de tokens
      em shared-components/tokens/tokens.css (--ds-*). Não defina valores novos aqui. */
   --toca-obsidiana: var(--ds-color-obsidiana);
+  --toca-preto: var(--ds-color-preto);
+  --toca-espresso: var(--ds-color-espresso);
+  --toca-creme: var(--ds-color-creme);
   --toca-laranja: var(--ds-color-laranja);
   --toca-terracota: var(--ds-color-terracota);
   --toca-oliva: var(--ds-color-oliva);
@@ -151,8 +153,9 @@ body {
   font-family: var(--font-ui);
 }
 
-h1, h2 {
+h1, h2, h3 {
   font-family: var(--font-editorial);
+  font-weight: 800;
 }
 
 /* Foco visível para navegação por teclado */

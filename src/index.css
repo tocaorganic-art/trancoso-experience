@@ -1,6 +1,6 @@
 @import './styles/brand.css';
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -80,19 +80,19 @@ button:focus-visible {
 @layer base {
   :root {
     --background: 40 55% 96%;
-    --foreground: 30 14% 15%;
+    --foreground: 30 24% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 30 14% 15%;
+    --card-foreground: 30 24% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 30 14% 15%;
+    --popover-foreground: 30 24% 11%;
     --primary: 18 82% 51%;
-    --primary-foreground: 30 13% 9%;
-    --secondary: 34 64% 86%;
-    --secondary-foreground: 30 14% 15%;
+    --primary-foreground: 30 24% 11%;
+    --secondary: 33 59% 88%;
+    --secondary-foreground: 30 24% 11%;
     --muted: 37 44% 93%;
     --muted-foreground: 29 14% 32%;
-    --accent: 34 64% 86%;
-    --accent-foreground: 30 14% 15%;
+    --accent: 33 59% 88%;
+    --accent-foreground: 30 24% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 36 43% 81%;
