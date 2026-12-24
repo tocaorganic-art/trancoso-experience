@@ -65,7 +65,7 @@ export default function Layout({ children, currentPageName }) {
       ? 'noindex, nofollow' 
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-    // Fontes (Nunito Sans/Newsreader) são auto-hospedadas e carregadas via CSS (font-display: swap).
+    // Fontes: Nunito nos títulos e Inter no corpo, carregadas via CSS.
 
     // Resource Hints - DNS prefetch + Preconnect para CDNs críticos
     const prefetchDomains = [
@@ -139,14 +139,14 @@ export default function Layout({ children, currentPageName }) {
     }
 
     const pageDescriptions = {
-      "Home": "Experiências musicais exclusivas em Trancoso. Tony Monteiro. Aluguel de som profissional (CDJ, Controladoras, Caixas de Som) para festas e casamentos.",
-      "Agenda": "Confira a agenda de eventos e próximas apresentações. Tony Monteiro. Afro House, Organic House e House music em festivais, clubs e eventos privados.",
+      "Home": "Experiências musicais exclusivas em Trancoso. Aluguel de som profissional (CDJ, Controladoras, Caixas de Som) para festas e casamentos.",
+      "Agenda": "Confira a agenda de eventos e próximas apresentações. Afro House, Organic House e House music em festivais, clubs e eventos privados.",
       "CasamentosTrancoso": "Casamentos de luxo em Trancoso. Som profissional Pioneer, trilha personalizada e experiência inesquecível para seu grande dia.",
       "AluguelEquipamentos": "Aluguel de equipamentos profissionais em Trancoso: Pioneer CDJ-3000, Controladoras DDJ, caixas de som e iluminação para festas e eventos.",
       "EventosCorporativos": "Eventos corporativos em Trancoso. Festas empresariais, lançamentos de produtos e confraternizações com música de alta qualidade.",
       "EventosAnoNovo": "Guia completo de festas e eventos de Réveillon 2026/2027 em Trancoso, Caraíva e Arraial d'Ajuda. Open bar diário, classificação 18 anos ou mais. Ingressos e reservas pelo WhatsApp oficial.",
       "LocacaoSom": "Locação de equipamentos de som profissional em Trancoso: Pioneer CDJ-3000, DJM-V10, Funktion-One, iluminação LED. Instalação e suporte técnico inclusos. Ideal para casamentos, festas e eventos.",
-      "Curadoria": "Curadoria musical especializada em Afro House, Organic House e House Music. Playlists exclusivas, sets ao vivo e conteúdo selecionado por Tony Monteiro.",
+      "Curadoria": "Curadoria musical especializada em Afro House, Organic House e House Music. Playlists exclusivas, sets ao vivo e conteúdo selecionado pela Toca Experience.",
       "Discografia": "Discografia completa da Toca Experience. Ouça lançamentos, remixes e produções originais de Afro House e Organic House. Disponível no Spotify, SoundCloud e Apple Music.",
       "Ethos": "Conheça o Ethos da Toca: missão, visão e valores de um ecossistema que une Toca Experience, Toca Concierge, Trancoso Agenda, Trancoso Eventos e Trancoso Resolve em Trancoso.",
       "Cotacao": "Solicite um orçamento personalizado para casamentos, eventos corporativos, festas privadas e Réveillon em Trancoso.",
@@ -154,12 +154,12 @@ export default function Layout({ children, currentPageName }) {
       "Concierge": "Concierge privativo em Trancoso: propostas completas com concierge, chef privativo, barman, DJ e logística em destinos premium.",
       "ConciergeProposta": "Proposta exclusiva Toca Experience: concierge, chef privativo, governança, barman e DJ, logística privativa e noites VIP no Surreal Park e no Green Valley.",
       "ConciergeTemplates": "Templates de proposta com estruturas pré-definidas de serviços e roteiros para experiências privativas.",
-      "About": "Conheça a Toca Experience: DJ Tony Monteiro, produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
+      "About": "Conheça a Toca Experience: produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
       "Contact": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia.",
       "TransferTrancoso": "Transfer para Trancoso sob consulta, com Porto Seguro como origem e Caraíva e Arraial d'Ajuda sob consulta. Sem valor tabelado: preço sob consulta pelo WhatsApp."
     };
 
-    metaDescription.content = pageDescriptions[currentPageName] || "Toca Experience apresenta Tony Monteiro - duo de DJs especialistas em Afro House, Organic House e House. Contrate para casamentos, festivais, eventos corporativos e festas privadas.";
+    metaDescription.content = pageDescriptions[currentPageName] || "Toca Experience: DJs especialistas em Afro House, Organic House e House. Contrate para casamentos, festivais, eventos corporativos e festas privadas.";
 
     // Meta Keywords - Long-tail SEO
     let metaKeywords = document.querySelector('meta[name="keywords"]');
@@ -176,14 +176,14 @@ export default function Layout({ children, currentPageName }) {
       "LocacaoSom": "locação som profissional Trancoso, aluguel caixa de som eventos, equipamento DJ Bahia, sistema de som casamento",
       "EventosCorporativos": "DJ evento corporativo Trancoso, festa empresa exclusiva, confraternização empresarial musica, evento corporativo premium",
       "Curadoria": "curadoria musical Afro House, playlist Organic House, sets exclusivos house music, seleção musical profissional",
-      "Discografia": "Tony Monteiro Spotify, lancamentos Afro House Brasil, producoes Organic House, artistas house music brasileiros",
+      "Discografia": "Toca Experience Spotify, lancamentos Afro House Brasil, producoes Organic House, artistas house music brasileiros",
       "Concierge": "concierge privativo Trancoso, concierge Toca Experience, experiencia privativa balneario camboriu, concierge premium, proposta concierge toca experience",
       "ConciergeProposta": "experiencia privativa balneario camboriu, proposta concierge privativa, surreal park, green valley",
       "ConciergeTemplates": "template proposta, modelo proposta experiencia, estrutura servicos roteiro, proposta privativa",
-      "About": "sobre toca experience, quem somos, DJs Trancoso, Tony Monteiro, produtora de eventos Trancoso",
+      "About": "sobre toca experience, quem somos, DJs Trancoso, produtora de eventos Trancoso",
       "Contact": "contato toca experience, whatsapp DJ Trancoso, orcamento DJ Trancoso, email eventos Trancoso"
     };
-    metaKeywords.content = pageKeywords[currentPageName] || "DJ, Afro House, Organic House, House Music, Tony Monteiro, Toca Experience, DJ para casamento, DJ para evento, DJ Trancoso, festival, sunset, pool party";
+    metaKeywords.content = pageKeywords[currentPageName] || "DJ, Afro House, Organic House, House Music, Toca Experience, DJ para casamento, DJ para evento, DJ Trancoso, festival, sunset, pool party";
 
     // Open Graph Tags - Dinâmico por página
     const defaultOgImage = "https://tocaexperience.com.br/brand/og-1200x630.png";
@@ -191,7 +191,7 @@ export default function Layout({ children, currentPageName }) {
     const pageOgData = {
       "Home": {
         title: "Toca Experience | DJs Premium para Casamentos e Eventos em Trancoso",
-        description: "DJs profissionais Tony Monteiro. Especializados em Afro House, Organic House. Aluguel de equipamentos Pioneer. Atendemos Trancoso, Caraíva e região.",
+        description: "DJs profissionais. Especializados em Afro House, Organic House. Aluguel de equipamentos Pioneer. Atendemos Trancoso, Caraíva e região.",
         type: "website"
       },
       "EventosAnoNovo": {
@@ -205,8 +205,8 @@ export default function Layout({ children, currentPageName }) {
         type: "website"
       },
       "Discografia": {
-        title: "True To Myself - Tony Monteiro | Já Disponível",
-        description: "🎵 Novo single 'True To Myself' de Tony Monteiro já disponível! Ouça agora na sua playlist favorita.",
+        title: "True To Myself | Toca Experience",
+        description: "🎵 Novo single 'True To Myself' já disponível! Ouça agora na sua playlist favorita.",
         type: "music.song",
         url: "https://ffm.to/truetomyself"
       }
@@ -232,8 +232,8 @@ export default function Layout({ children, currentPageName }) {
       { name: "twitter:title", content: ogData.title },
       { name: "twitter:description", content: ogData.description },
       { name: "twitter:image", content: defaultOgImage },
-      { name: "twitter:site", content: "@tonyismusic" },
-      { name: "twitter:creator", content: "@tonyismusic" }
+      { name: "twitter:site", content: "@tocaexperience" },
+      { name: "twitter:creator", content: "@tocaexperience" }
     ];
 
     ogTags.forEach(tag => {
@@ -320,31 +320,15 @@ export default function Layout({ children, currentPageName }) {
       "@context": "https://schema.org",
       "@type": "MusicGroup",
       "name": "Toca Experience",
-      "alternateName": "Tony Monteiro",
-      "description": "DJ Tony Monteiro, especialista em Afro House, Organic House e House Music.",
+      "description": "Produção de eventos e experiências musicais em Trancoso, especialista em Afro House, Organic House e House Music.",
       "genre": ["Afro House", "Organic House", "House Music", "Electronic Dance Music"],
       "foundingDate": "2015",
       "foundingLocation": {
         "@type": "Place",
         "name": "Trancoso, Bahia, Brasil"
       },
-      "member": [
-        {
-          "@type": "Person",
-          "name": "Tony Monteiro",
-          "jobTitle": "DJ & Music Producer",
-          "description": "DJ internacional especializado em Afro House, Organic House e MPB Rock Club",
-          "sameAs": [
-            "https://www.instagram.com/tonyismusic",
-            "https://open.spotify.com/artist/2r4S2RPdfnx7UPL73jJWlQ",
-            "https://soundcloud.com/YjRNAgQXyfWcPrfAX1",
-            "https://music.apple.com/br/artist/tony-monteiro/373816598"
-          ]
-        },
-      ],
       "sameAs": [
-        "https://www.instagram.com/tonyismusic",
-        "https://linktr.ee/tocamusiccrew"
+        "https://www.instagram.com/tocaexperience"
       ]
     });
 

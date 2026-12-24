@@ -5,9 +5,9 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
-  			serif: ['Newsreader', 'Georgia', 'serif'],
-  			brand: ['Nunito', '"Nunito Sans"', 'system-ui', 'sans-serif']
+  			sans: ['Inter', 'system-ui', 'sans-serif'],
+  			serif: ['Nunito', 'Inter', 'system-ui', 'sans-serif'],
+  			brand: ['Nunito', 'Inter', 'system-ui', 'sans-serif']
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -19,8 +19,9 @@ module.exports = {
   			// Neutros frios (gray/slate/zinc/neutral/stone) -> neutros quentes; roxo/rosa/azul -> família Laranja/Terracota.
   			// '-500' da família de marca é um tom AA-seguro (4,5:1 com texto branco); o Laranja exato é toca-laranja.
   			toca: {
-  				obsidiana: '#1A1714', laranja: '#E8571A', terracota: '#C1440E', oliva: '#6B7C3A',
-  				areia: '#F2DEC4', suave: '#FAF6EE', media: '#F5EFE5', ink: '#2A2520'
+  				obsidiana: '#0A0A0A', preto: '#0A0A0A', espresso: '#241D16', laranja: '#E8571A',
+  				terracota: '#C1440E', oliva: '#6B7C3A', areia: '#F3E3D0', creme: '#F3E3D0',
+  				suave: '#FAF6EE', media: '#F5EFE5', ink: '#241D16'
   			},
   			gray: {
   				'50': '#FAF6EE',
@@ -32,8 +33,8 @@ module.exports = {
   				'600': '#5E5247',
   				'700': '#463D35',
   				'800': '#2A2520',
-  				'900': '#1A1714',
-  				'950': '#110F0D'
+  				'900': '#241D16',
+  				'950': '#0A0A0A'
   			},
   			slate: {
   				'50': '#FAF6EE',
@@ -45,8 +46,8 @@ module.exports = {
   				'600': '#5E5247',
   				'700': '#463D35',
   				'800': '#2A2520',
-  				'900': '#1A1714',
-  				'950': '#110F0D'
+  				'900': '#241D16',
+  				'950': '#0A0A0A'
   			},
   			zinc: {
   				'50': '#FAF6EE',
@@ -58,8 +59,8 @@ module.exports = {
   				'600': '#5E5247',
   				'700': '#463D35',
   				'800': '#2A2520',
-  				'900': '#1A1714',
-  				'950': '#110F0D'
+  				'900': '#241D16',
+  				'950': '#0A0A0A'
   			},
   			neutral: {
   				'50': '#FAF6EE',
@@ -71,8 +72,8 @@ module.exports = {
   				'600': '#5E5247',
   				'700': '#463D35',
   				'800': '#2A2520',
-  				'900': '#1A1714',
-  				'950': '#110F0D'
+  				'900': '#241D16',
+  				'950': '#0A0A0A'
   			},
   			stone: {
   				'50': '#FAF6EE',
@@ -84,8 +85,8 @@ module.exports = {
   				'600': '#5E5247',
   				'700': '#463D35',
   				'800': '#2A2520',
-  				'900': '#1A1714',
-  				'950': '#110F0D'
+  				'900': '#241D16',
+  				'950': '#0A0A0A'
   			},
   			purple: {
   				'50': '#FDF1EA',
