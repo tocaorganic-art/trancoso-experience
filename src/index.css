@@ -157,5 +157,6 @@ button:focus-visible {
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #FAF6EE;
   }
 }

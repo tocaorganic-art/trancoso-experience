@@ -8,7 +8,7 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 export default function Eventos() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300 text-gray-800">
+    <div className="min-h-screen bg-[#FAF6EE] text-gray-800">
       {/* Header */}
       <div className="bg-gradient-to-r from-gray-800 to-gray-900 py-8">
         <div className="container mx-auto px-6">
