@@ -15,6 +15,15 @@ import { createPageUrl } from "@/utils";
 import { toast } from "sonner";
 import { dataClient } from "@/api/dataClient";
 import EquipmentGallery from "@/components/equipamentos/EquipmentGallery";
+import { whatsappUrl } from "@/lib/whatsapp";
+
+// Um botão por serviço, cada um com seu código de origem no WhatsApp
+const ATALHOS_WHATSAPP = [
+  ["TE-SOM", "Aluguel de som", "Oi! Quero alugar som em Trancoso. Data e local:"],
+  ["TE-CDJ", "Aluguel de CDJ", "Oi! Quero alugar CDJ em Trancoso. Data e local:"],
+  ["TE-DJ", "DJ para a festa", "Oi! Quero um DJ para a minha festa em Trancoso. Data e local:"],
+  ["TE-BANDA", "Banda ao vivo", "Oi! Quero uma banda para o meu evento em Trancoso. Data e local:"]
+];
 
 // Equipamentos data
 const EQUIPAMENTOS = [
@@ -184,7 +193,7 @@ export default function LocacaoSom() {
 
   // SEO
   useEffect(() => {
-    document.title = "Locação de Equipamentos de Som para Residências | Som Profissional em Casa";
+    document.title = "Aluguel de Som, CDJ e DJ em Trancoso | Toca Experience";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -192,7 +201,7 @@ export default function LocacaoSom() {
       metaDesc.name = "description";
       document.head.appendChild(metaDesc);
     }
-    metaDesc.content = "Locação de equipamentos de som e iluminação para residências. CDJ Pioneer, subwoofers, caixas de som, moving heads e LEDs com montagem completa para festas em casa.";
+    metaDesc.content = "Aluguel de som e CDJ, DJ e banda para festa em casa, casamento e Réveillon em Trancoso, Caraíva e Arraial d’Ajuda. Orçamento no WhatsApp.";
 
     let metaKeywords = document.querySelector('meta[name="keywords"]');
     if (!metaKeywords) {
@@ -200,7 +209,7 @@ export default function LocacaoSom() {
       metaKeywords.name = "keywords";
       document.head.appendChild(metaKeywords);
     }
-    metaKeywords.content = "locação de equipamentos de som para residências, aluguel de som para em casa, aluguel de CDJ Pioneer, locação de som e iluminação residencial, som profissional para festas em casa";
+    metaKeywords.content = "aluguel de som Trancoso, aluguel de CDJ Trancoso, DJ para festa Trancoso, banda para evento Trancoso, locação de som e iluminação";
   }, []);
 
   const scrollToForm = () => {
@@ -306,14 +315,14 @@ export default function LocacaoSom() {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Locação de Equipamentos de Som para{" "}
+              Aluguel de Som, CDJ e DJ{" "}
               <span className="bg-gradient-to-r from-orange-400 to-pink-500 bg-clip-text text-transparent">
-                Residências
+                em Trancoso
               </span>
             </h1>
 
             <h2 className="text-xl md:text-2xl text-gray-300 mb-8">
-              Som profissional em casa: DJs, festas privadas e experiências imersivas com equipamentos de alto padrão.
+              Som para festa em casa, casamento e Réveillon: aluguel de equipamento e de CDJ, DJ e banda.
             </h2>
 
             <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-3xl mx-auto">
@@ -337,14 +346,34 @@ export default function LocacaoSom() {
               ))}
             </div>
 
-            <Button 
-              onClick={scrollToForm}
-              size="lg"
-              className="h-auto max-w-full whitespace-normal text-center bg-gradient-to-r from-orange-700 to-pink-600 hover:from-orange-800 hover:to-pink-700 text-white px-8 py-6 text-lg rounded-full"
-            >
-              Solicitar orçamento agora
-              <ChevronDown className="ml-2 w-5 h-5" />
-            </Button>
+            <div className="flex flex-col items-center gap-4">
+              <a
+                href={whatsappUrl("TE-SOM", "Oi! Quero um orçamento de som em Trancoso. Data e local:")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[56px] items-center justify-center rounded-full bg-gradient-to-r from-orange-700 to-pink-600 px-8 py-4 text-center text-lg font-bold text-white hover:from-orange-800 hover:to-pink-700"
+              >
+                Pedir orçamento no WhatsApp
+              </a>
+              <ul className="flex flex-wrap justify-center gap-2" aria-label="O que você precisa">
+                {ATALHOS_WHATSAPP.map(([codigo, rotulo, mensagem]) => (
+                  <li key={codigo}>
+                    <a
+                      href={whatsappUrl(codigo, mensagem)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-4 py-2 text-sm text-white hover:border-orange-400"
+                    >
+                      {rotulo}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Button onClick={scrollToForm} variant="ghost" className="text-gray-300 hover:text-white">
+                Prefiro preencher o formulário
+                <ChevronDown className="ml-2 w-4 h-4" />
+              </Button>
+            </div>
           </motion.div>
         </div>
       </section>

@@ -42,7 +42,7 @@ export default function Eventos() {
             { titulo: "Réveillon em Trancoso", texto: "Programação de Ano Novo, festas e experiências da virada.", pagina: "EventosAnoNovo", rotulo: "Ver Réveillon" },
             { titulo: "Casamentos", texto: "DJ, som, iluminação e produção para casamentos em Trancoso e região.", pagina: "CasamentosTrancoso", rotulo: "Ver casamentos" },
             { titulo: "Eventos corporativos", texto: "Produção completa para empresas, lançamentos e celebrações.", pagina: "EventosCorporativos", rotulo: "Ver corporativo" },
-            { titulo: "Locação de som", texto: "Equipamentos, montagem e operação com equipe local.", pagina: "LocacaoSom", rotulo: "Ver locação" },
+            { titulo: "Aluguel de som, CDJ e DJ", texto: "Som, CDJ, DJ e banda para festas em Trancoso, com montagem pela equipe local.", pagina: "LocacaoSom", rotulo: "Ver aluguel de som" },
           ].map((item) => (
             <article key={item.pagina} className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
               <h2 className="text-xl font-bold text-gray-900">{item.titulo}</h2>
