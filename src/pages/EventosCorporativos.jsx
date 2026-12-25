@@ -239,52 +239,6 @@ export default function EventosCorporativos() {
           </div>
         </section>
 
-        {/* Cases de Sucesso */}
-        <section className="mb-20">
-          <h2 className="text-3xl font-bold text-center mb-12">Cases de Sucesso</h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                empresa: "Tech Summit 2024",
-                tipo: "Convenção de Tecnologia",
-                participantes: "500+",
-                descricao: "Evento de 3 dias com música ambiente durante networking e festa de encerramento."
-              },
-              {
-                empresa: "Lançamento Resort Luxury",
-                tipo: "Inauguração",
-                participantes: "300",
-                descricao: "Sunset party para inauguração de resort 5 estrelas em Trancoso."
-              },
-              {
-                empresa: "Confraternização Fim de Ano",
-                tipo: "Festa Corporativa",
-                participantes: "200",
-                descricao: "Festa temática tropical para multinacional com DJ set de 6 horas."
-              }
-            ].map((caso, index) => (
-              <Card key={index}>
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                  </div>
-                  <h3 className="text-lg font-bold mb-2">{caso.empresa}</h3>
-                  <div className="flex gap-2 mb-3">
-                    <span className="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded">{caso.tipo}</span>
-                    <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">{caso.participantes} pessoas</span>
-                  </div>
-                  <p className="text-sm text-gray-600">{caso.descricao}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
         {/* Formulário de Orçamento */}
         <section className="max-w-3xl mx-auto">
           <Card>

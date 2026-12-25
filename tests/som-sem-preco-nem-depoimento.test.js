@@ -28,3 +28,8 @@ test("páginas de casamento e corporativo não anunciam preço, nem no schema", 
     assert.doesNotMatch(texto, /"price"|priceRange|lowPrice|highPrice/, `${pagina} tem preço no schema`);
   }
 });
+
+test('a página corporativa não mostra casos que não aconteceram', () => {
+  const src = readFileSync(new URL('../src/pages/EventosCorporativos.jsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /Cases de Sucesso|Tech Summit|Lançamento Resort Luxury|Confraternização Fim de Ano/);
+});
