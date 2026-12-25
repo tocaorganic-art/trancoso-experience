@@ -383,7 +383,7 @@ export default function Layout({ children, currentPageName }) {
         "CasamentosTrancoso": [
           {
             question: "Quanto custa um DJ para casamento em Trancoso?",
-            answer: "Os valores variam de R$ 15.000 a R$ 50.000+ dependendo da duração, equipamentos e personalização. Entre em contato para orçamento personalizado."
+            answer: "O valor é sob consulta e depende da duração, equipamentos e personalização. Entre em contato para orçamento personalizado."
           },
           {
             question: "Vocês fornecem equipamento de som?",

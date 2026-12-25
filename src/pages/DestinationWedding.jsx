@@ -38,13 +38,7 @@ export default function DestinationWedding() {
         "@type": "City",
         "name": "Trancoso"
       },
-      "description": "DJ especializado em destination weddings de luxo em Trancoso. Atendimento internacional, logística completa e experiência musical exclusiva.",
-      "offers": {
-        "@type": "Offer",
-        "price": "15000",
-        "priceCurrency": "BRL",
-        "availability": "https://schema.org/InStock"
-      }
+      "description": "DJ especializado em destination weddings de luxo em Trancoso. Atendimento internacional, logística completa e experiência musical exclusiva."
     };
 
     const script = document.createElement('script');
