@@ -42,7 +42,7 @@ export default function EventosCorporativos() {
           "name": "Quanto custa contratar DJ para evento corporativo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Os valores variam de R$ 10.000 a R$ 50.000+ dependendo do tipo de evento, duração, equipamentos e localização. Entre em contato para orçamento personalizado."
+            "text": "O valor é sob consulta e depende do tipo de evento, duração, equipamentos e localização. Entre em contato para orçamento personalizado."
           }
         },
         {
@@ -404,7 +404,7 @@ export default function EventosCorporativos() {
             {[
               {
                 question: "Quanto custa contratar DJ para evento corporativo?",
-                answer: "Os valores variam de R$ 10.000 a R$ 50.000+ dependendo do tipo de evento, duração, equipamentos e localização. Entre em contato para orçamento personalizado."
+                answer: "O valor é sob consulta e depende do tipo de evento, duração, equipamentos e localização. Entre em contato para orçamento personalizado."
               },
               {
                 question: "Vocês fornecem equipamento de som e iluminação?",

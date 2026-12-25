@@ -245,7 +245,7 @@ export default function CasamentosTrancoso() {
             {[
               {
                 q: "Qual o custo de um DJ para casamento em Trancoso?",
-                a: "O investimento varia de R$ 8.000 a R$ 25.000, dependendo da duração, equipamentos e serviços adicionais. Entre em contato para um orçamento personalizado considerando data, local e número de convidados."
+                a: "O investimento é sob consulta e depende da duração, dos equipamentos e serviços adicionais. Entre em contato para um orçamento personalizado considerando data, local e número de convidados."
               },
               {
                 q: "Como funciona a logística de som e luz em Trancoso?",
@@ -298,7 +298,7 @@ export default function CasamentosTrancoso() {
                     "name": "Qual o custo de um DJ para casamento em Trancoso?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "O investimento varia de R$ 8.000 a R$ 25.000, dependendo da duração, equipamentos e serviços adicionais."
+                      "text": "O investimento é sob consulta e depende da duração, dos equipamentos e serviços adicionais."
                     }
                   },
                   {
