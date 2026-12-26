@@ -5,6 +5,7 @@ import { createPageUrl } from "@/utils";
 import TrackingProvider from "@/components/tracking/TrackingProvider";
 import { isNoIndexPage } from "@/lib/internalPages";
 import SiteFooterInfo from "@/components/layout/SiteFooterInfo";
+import TudoQueFazemos from "@/components/layout/TudoQueFazemos";
 import { DsButton } from "@shared";
 import TocaLogo from "@/components/brand/TocaLogo";
 import MainNav from "@/components/layout/MainNav";
@@ -154,6 +155,10 @@ export default function Layout({ children, currentPageName }) {
       "Concierge": "Concierge privativo em Trancoso: propostas completas com concierge, chef privativo, barman, DJ e logística em destinos premium.",
       "ConciergeProposta": "Proposta exclusiva Toca Experience: concierge, chef privativo, governança, barman e DJ, logística privativa e noites VIP no Surreal Park e no Green Valley.",
       "ConciergeTemplates": "Templates de proposta com estruturas pré-definidas de serviços e roteiros para experiências privativas.",
+      "Eventos": "Agenda de eventos em Trancoso 2026/2027: festas, shows, casamentos e eventos corporativos. Produção, som e iluminação pela Toca Experience, desde 2015.",
+      "DestinationWedding": "Destination wedding in Trancoso, Bahia: full production, sound, lighting and on-site team for ceremonies on the beach, in villas and at the Quadrado.",
+      "PoliticaPrivacidade": "Como a Toca Experience trata dados pessoais, cookies, consentimento e direitos dos titulares, em conformidade com a Lei Geral de Proteção de Dados.",
+      "TermosServico": "Termos de uso dos sites, serviços, reservas e experiências da Toca Experience em Trancoso, Bahia, incluindo regras de contratação e cancelamento.",
       "About": "Conheça a Toca Experience: produção de casamentos, eventos corporativos, locação de som e concierge privativo em Trancoso, Bahia.",
       "Contact": "Fale com a Toca Experience: WhatsApp, e-mail e formulário de proposta para casamentos, eventos e locação de som em Trancoso e litoral sul da Bahia.",
       "TransferTrancoso": "Transfer para Trancoso sob consulta, com Porto Seguro como origem e Caraíva e Arraial d'Ajuda sob consulta. Sem valor tabelado: preço sob consulta pelo WhatsApp."
@@ -472,6 +477,8 @@ export default function Layout({ children, currentPageName }) {
         <main id="conteudo" tabIndex={-1} className="outline-none">
           {children}
         </main>
+
+        {!isNoIndexPage(currentPageName) && <TudoQueFazemos />}
 
         {/* Global Footer */}
         <footer className="overflow-visible py-8 border-t border-gray-200/60" style={{ backgroundColor: "#FAF6EE" }}>
