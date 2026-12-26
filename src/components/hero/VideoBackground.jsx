@@ -1,75 +1,20 @@
 import React from "react";
 
 export default function VideoBackground() {
-  const [videoLoaded, setVideoLoaded] = React.useState(false);
-  const [shouldLoadVideo, setShouldLoadVideo] = React.useState(false);
-
-  React.useEffect(() => {
-    // Detectar dispositivo e conexão
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    
-    // Não carregar vídeo em mobile ou conexão lenta
-    if (isMobile) {
-      console.log('VideoBackground: Mobile device detected, skipping video');
-      return;
-    }
-    
-    if (connection) {
-      const { effectiveType, saveData, downlink } = connection;
-      if (saveData || effectiveType === '2g' || effectiveType === '3g' || downlink < 2) {
-        console.log('VideoBackground: Slow connection detected, skipping video');
-        return;
-      }
-    }
-    
-    // Carregar vídeo imediatamente após o componente montar
-    console.log('VideoBackground: Loading video');
-    setShouldLoadVideo(true);
-  }, []);
-
   return (
     <div className="absolute inset-0 overflow-hidden"
       style={{ backgroundColor: "var(--ds-color-obsidiana)" }}>
-      {/* Imagem de fallback otimizada - sempre visível, fade quando vídeo carregar */}
-      <picture>
-        <source
-          srcSet="/media/959573c6d_IMG_1921.png"
-          type="image/webp"
-        />
-        <img 
-          src="/media/959573c6d_IMG_1921.png"
-          alt="Experiência exclusiva em Trancoso"
-          className={`absolute inset-0 w-full h-full object-cover opacity-30 transition-opacity duration-1000 ${
-            videoLoaded ? 'opacity-0' : 'opacity-30'
-          }`}
-          style={{ objectPosition: 'center 40%' }}
-          loading="eager"
-          fetchPriority="high"
-          width="1920"
-          height="1080"
-        />
-      </picture>
-      
-      {/* Vídeo otimizado - apenas desktop com boa conexão */}
-      {shouldLoadVideo && (
-        <iframe
-          src="https://onedrive.live.com/embed?resid=99F25A081393A902%21s7329dadc59ad34e04ea28cd470517e6ee&authkey=!ALXRo_r5w0R9TkI&autoplay=true"
-          className="absolute inset-0 w-full h-full border-0 opacity-30"
-          allow="autoplay; fullscreen"
-          style={{ pointerEvents: 'none' }}
-          onLoad={() => {
-            console.log('VideoBackground: Video iframe loaded');
-            setVideoLoaded(true);
-          }}
-          onError={() => {
-            console.error('VideoBackground: Video failed to load');
-          }}
-          title="Vídeo de fundo Trancoso Experience"
-          loading="lazy"
-        />
-      )}
-      
+      <img
+        src="/media/959573c6d_IMG_1921.png"
+        alt="Experiência exclusiva em Trancoso"
+        className="absolute inset-0 w-full h-full object-cover opacity-30"
+        style={{ objectPosition: 'center 40%' }}
+        loading="eager"
+        fetchPriority="high"
+        width="1920"
+        height="1080"
+      />
+
       {/* Overlay gradiente */}
       <div className="absolute inset-0 bg-gradient-to-b from-gray-200/80 via-gray-100/70 to-gray-200/90" />
       
