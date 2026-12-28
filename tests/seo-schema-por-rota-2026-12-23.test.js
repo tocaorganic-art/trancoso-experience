@@ -24,7 +24,7 @@ test("redirecionamento da home segue 302 e sitemap nao muda", () => {
   const fb = JSON.parse(ler("../firebase.json"));
   const home = fb.hosting.redirects.find((r) => r.source === "/");
   assert.equal(home.type, 302);
-  assert.equal(home.destination, "https://trancosoeventos.com.br/?entrar=toca");
+  assert.equal(home.destination, "https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE");
 });
 
 test("LocalBusiness sem priceRange e com areaServed", () => {
