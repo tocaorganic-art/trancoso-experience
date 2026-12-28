@@ -48,7 +48,7 @@ test("sitemap sem rota que vira 404 nem rota privada noindex", () => {
 test("CampanhaReveillon redireciona 301 para EventosAnoNovo", () => {
   const redirects = JSON.parse(ler("../firebase.json")).hosting.redirects;
   assert.ok(redirects.some((r) => r.source === "/CampanhaReveillon" && r.destination === "/EventosAnoNovo" && r.type === 301));
-  assert.ok(redirects.some((r) => r.source === "/" && r.type === 302), "entrada fixa até 03/01/2027 continua");
+  assert.ok(!redirects.some((r) => r.source === "/"), "a home volta a ser a da Toca depois de 03/01/2027");
 });
 
 test("Google Ads só da conta ativa AW-17589027735; sem rótulo, nenhuma conversão", async () => {

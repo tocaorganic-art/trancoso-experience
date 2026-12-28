@@ -69,11 +69,6 @@
     ],
     "redirects": [
       {
-        "source": "/",
-        "destination": "https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE",
-        "type": 302
-      },
-      {
         "source": "/CampanhaReveillon",
         "destination": "/EventosAnoNovo",
         "type": 301

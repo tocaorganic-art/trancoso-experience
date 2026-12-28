@@ -43,5 +43,5 @@ test("identidade 24/12/2026: logo oficial, favicon e entrada preservados", () =>
   assert.match(index, /rel="icon" href="\/brand\/favicon\.ico"/);
   assert.match(index, /name="theme-color" content="#241D16"/);
   const redirects = JSON.parse(ler("../firebase.json")).hosting.redirects;
-  assert.ok(redirects.some((r) => r.source === "/" && r.type === 302), "redirect da raiz preservado");
+  assert.ok(!redirects.some((r) => r.source === "/"), "home própria depois de 03/01/2027");
 });

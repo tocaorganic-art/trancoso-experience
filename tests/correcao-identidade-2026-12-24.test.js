@@ -34,5 +34,5 @@ test("correcao 24/12/2026: sem marca parceira nem perfil pessoal no rodape", () 
   assert.doesNotMatch(layout, /Friend's Party/i);
   assert.doesNotMatch(layout, /tonyismusic/i);
   const redirects = JSON.parse(ler("../firebase.json")).hosting.redirects;
-  assert.ok(redirects.some((r) => r.source === "/" && r.type === 302), "redirect da raiz preservado");
+  assert.ok(!redirects.some((r) => r.source === "/"), "home própria depois de 03/01/2027");
 });
