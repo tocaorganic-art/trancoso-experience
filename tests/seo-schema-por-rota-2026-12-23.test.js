@@ -20,11 +20,10 @@ test("corpo estatico linka as paginas de servico", () => {
   }
 });
 
-test("redirecionamento da home segue 302 e sitemap nao muda", () => {
+test("a home abre o proprio site, sem redirecionamento", () => {
   const fb = JSON.parse(ler("../firebase.json"));
   const home = fb.hosting.redirects.find((r) => r.source === "/");
-  assert.equal(home.type, 302);
-  assert.equal(home.destination, "https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE");
+  assert.equal(home, undefined, "a home não redireciona");
 });
 
 test("LocalBusiness sem priceRange e com areaServed", () => {
