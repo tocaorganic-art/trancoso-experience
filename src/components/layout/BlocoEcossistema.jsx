@@ -9,7 +9,8 @@ import { OFERTAS } from "@/components/layout/TudoQueFazemos";
 const PORTAS = [
   { precisa: "Ver o que acontece", marca: "Trancoso Agenda", href: "https://agendatrancoso.com.br/agenda" },
   { precisa: "Festas e Réveillon", marca: "Trancoso Eventos", href: "https://trancosoeventos.com.br/reveillon-trancoso" },
-  { precisa: "Casa, equipe e transfer", marca: "Toca Concierge", href: "https://tocaconcierge.com.br/" },
+  // Este site não linka o domínio .com.br do Concierge (auditoria de 16/12): a porta abre o WhatsApp
+  { precisa: "Casa, equipe e transfer", marca: "Toca Concierge, pelo WhatsApp", href: whatsappUrl("TE-CONCIERGE", "Oi! Quero ajuda com casa, equipe e transfer."), novaAba: true },
   { precisa: "Som, DJ e casamento", marca: "Toca Experience", atual: true },
   { precisa: "Chamar um profissional", marca: "Trancoso Resolve", href: "https://www.trancosoresolve.com.br/?entrar=resolve" },
 ];
@@ -39,7 +40,7 @@ export default function BlocoEcossistema() {
                     <span className="shrink-0 text-xs font-bold">Você está aqui</span>
                   </div>
                 ) : (
-                  <a href={porta.href} className={`${LINHA} bg-white/70 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gray-900`}>
+                  <a href={porta.href} {...(porta.novaAba ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${LINHA} bg-white/70 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gray-900`}>
                     {miolo}
                     <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                   </a>
