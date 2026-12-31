@@ -39,7 +39,7 @@ const EQUIPAMENTOS = [
     id: "controladora",
     titulo: "Controladora Pioneer DJ",
     descricao: "Controladora Pioneer DJ ideal para eventos em casa com DJs que utilizam notebook e software (Rekordbox/Serato). Perfeita para festas em salas, varandas e rooftops, com controle do som em um único equipamento.",
-    imagem: "/media/14369715c_XDJ-RX3_prm_angle_210830_pc.png",
+    imagem: "/media/14369715c_XDJ-RX3_prm_angle_210830_pc.webp",
     alt: "Aluguel de controladora Pioneer DJ para festas residenciais",
     icon: Music
   },
@@ -47,7 +47,7 @@ const EQUIPAMENTOS = [
     id: "subwoofer",
     titulo: "Subwoofers Profissionais",
     descricao: "Graves fortes, limpos e sem distorção. Ideais para música eletrônica, funk, pop e shows ao vivo em residências. Podem ser combinados com caixas full range para um sistema completo.",
-    imagem: "/media/b704a07b0_image.png",
+    imagem: "/media/b704a07b0_image.webp",
     alt: "Locação de subwoofer profissional para eventos em casa",
     icon: Volume2
   },
@@ -55,7 +55,7 @@ const EQUIPAMENTOS = [
     id: "caixas",
     titulo: "Caixas de Som (Full Range / PA)",
     descricao: "Caixas de som de alta performance para cobertura uniforme dos ambientes. Ideais para festas em casa, jantares com DJ, eventos corporativos e encontros familiares.",
-    imagem: "/media/69f41bf0a_image.png",
+    imagem: "/media/69f41bf0a_image.webp",
     alt: "Aluguel de caixas de som profissionais para residências",
     icon: Speaker
   },
@@ -71,7 +71,7 @@ const EQUIPAMENTOS = [
     id: "moving",
     titulo: "Moving Heads (Cabeças Móveis)",
     descricao: "Efeitos de luz dinâmicos com movimentos, gobos e cores. Trazem a sensação de balada/clube para dentro da sua residência, sincronizados com o som.",
-    imagem: "/media/0b2ab528b_image.png",
+    imagem: "/media/0b2ab528b_image.webp",
     alt: "Aluguel de moving heads para festas residenciais",
     icon: Zap
   },

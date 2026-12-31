@@ -29,7 +29,7 @@ const ARTIST_LABELS = {
 };
 
 export default function ReleaseCard({ release, index, onPlay }) {
-  const fallbackImage = "/media/959573c6d_IMG_1921.png";
+  const fallbackImage = "/media/959573c6d_IMG_1921.webp";
   
   return (
     <motion.div
