@@ -83,7 +83,7 @@ async function sendConfirmationEmail(base44, lead) {
       <h2>Olá ${lead.client_name || 'Cliente'}!</h2>
       <p>Recebemos sua solicitação para <strong>${lead.event_type}</strong>.</p>
       <p>Nossa equipe entrará em contato em até 2 horas.</p>
-      <p>WhatsApp: (21) 97282-4659</p>
+      <p>WhatsApp: (73) 99828-3579</p>
     `
   });
 
@@ -106,7 +106,7 @@ async function sendCaseStudiesEmail(base44, lead) {
       <p>"A Toca Experience transformou nosso casamento!"</p>
       <h3>Réveillon Caraíva - 500 pessoas</h3>
       <p>"Energia tropical incomparável!"</p>
-      <a href="https://wa.me/5521972824659">Agendar Consulta</a>
+      <a href="https://wa.me/5573998283579">Agendar Consulta</a>
     `
   });
 
@@ -126,7 +126,7 @@ async function sendOfferEmail(base44, lead, discount) {
     body: `
       <h2>${discount}% de Desconto!</h2>
       <p>Válido por 48h para seu ${lead.event_type}</p>
-      <a href="https://wa.me/5521972824659">Garantir Desconto</a>
+      <a href="https://wa.me/5573998283579">Garantir Desconto</a>
     `
   });
 
@@ -146,7 +146,7 @@ async function sendLastChanceEmail(base44, lead, discount) {
     body: `
       <h2>Proposta Expira em 24h!</h2>
       <p>${discount}% de desconto - última oportunidade</p>
-      <a href="https://wa.me/5521972824659">Confirmar Agora</a>
+      <a href="https://wa.me/5573998283579">Confirmar Agora</a>
     `
   });
 
