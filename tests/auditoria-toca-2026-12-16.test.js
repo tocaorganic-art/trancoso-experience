@@ -39,3 +39,11 @@ test("rotas quebradas redirecionam e Eventos tem conteudo", () => {
   assert.match(ler("src/pages/Eventos.jsx"), /TE-EVENTOS/);
   assert.doesNotMatch(ler("src/components/layout/MainNav.jsx"), /label: "CONCIERGE"/);
 });
+
+test("funcoes de backend usam a central, nunca o numero pessoal", () => {
+  const texto = arquivos(join("base44", "functions"))
+    .filter((p) => p.endsWith(".ts"))
+    .map(ler)
+    .join("\n");
+  assert.doesNotMatch(texto, /5521972824659|97282-4659/);
+});

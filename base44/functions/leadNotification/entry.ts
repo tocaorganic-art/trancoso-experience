@@ -93,7 +93,7 @@ ${data.message || "Sem mensagem"}
 *📊 Score:* ${leadScore} ${leadScore >= 80 ? '🔥' : leadScore >= 60 ? '🌡️' : '❄️'}`;
 
       await base44.asServiceRole.functions.invoke('sendWhatsApp', {
-        phone: '5521972824659',
+        phone: '5573998283579',
         message: whatsappText
       });
     } catch (whatsappError) {

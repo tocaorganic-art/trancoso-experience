@@ -169,7 +169,7 @@ function getEmailTemplates(lead) {
               </ul>
             </div>
             <div style="text-align: center; margin: 30px 0;">
-              <a href="https://wa.me/5521972824659" style="background: #25D366; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+              <a href="https://wa.me/5573998283579" style="background: #25D366; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
                 💬 Falar no WhatsApp
               </a>
             </div>
