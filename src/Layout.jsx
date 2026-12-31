@@ -6,6 +6,7 @@ import TrackingProvider from "@/components/tracking/TrackingProvider";
 import { isNoIndexPage } from "@/lib/internalPages";
 import SiteFooterInfo from "@/components/layout/SiteFooterInfo";
 import TudoQueFazemos from "@/components/layout/TudoQueFazemos";
+import BlocoEcossistema from "@/components/layout/BlocoEcossistema";
 import { DsButton } from "@shared";
 import TocaLogo from "@/components/brand/TocaLogo";
 import MainNav from "@/components/layout/MainNav";
@@ -478,7 +479,7 @@ export default function Layout({ children, currentPageName }) {
           {children}
         </main>
 
-        {!isNoIndexPage(currentPageName) && <TudoQueFazemos />}
+        {!isNoIndexPage(currentPageName) && (currentPageName === "Home" ? <BlocoEcossistema /> : <TudoQueFazemos />)}
 
         {/* Global Footer */}
         <footer className="overflow-visible py-8 border-t border-gray-200/60" style={{ backgroundColor: "#FAF6EE" }}>
