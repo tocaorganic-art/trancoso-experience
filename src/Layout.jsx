@@ -111,9 +111,9 @@ export default function Layout({ children, currentPageName }) {
     const pageTitles = {
       "Home": "DJ para Casamento e Eventos em Trancoso | Toca Experience",
       "Agenda": "Agenda de Eventos | Toca Experience",
-      "Eventos": "Eventos em Trancoso 2026/2027 | Agenda e Produção | Toca Experience",
+      "Eventos": "Eventos em Trancoso 2026/2027 | Toca Experience",
       "CasamentosTrancoso": "DJ para Casamento em Trancoso | Música Exclusiva para Seu Grande Dia",
-      "AluguelEquipamentos": "Aluguel de CDJ e Equipamentos de DJ em Trancoso | Toca Experience",
+      "AluguelEquipamentos": "Aluguel de CDJ e Som para DJ em Trancoso | Toca Experience",
       "EventosCorporativos": "DJ para Eventos Corporativos em Trancoso | Festas Empresariais Exclusivas",
       "EventosAnoNovo": "Réveillon Trancoso 2026/2027 | Festas de Ano Novo Premium em Caraíva e Arraial",
       "LocacaoSom": "Aluguel de Som, CDJ e DJ em Trancoso | Toca Experience",

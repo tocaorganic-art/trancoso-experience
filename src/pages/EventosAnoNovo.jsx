@@ -24,7 +24,7 @@ const EVENTOS_POR_PAGINA = 20;
 
 // Título e descrição fixos, iguais ao prerender (scripts/prerender-head.js).
 // Sem contagem: com a lista vazia o título mostrava "0" eventos.
-export const TITULO_REVEILLON = "Réveillon em Trancoso 2026/2027 | Festas e Programação | Toca Experience";
+export const TITULO_REVEILLON = "Réveillon em Trancoso 2026/2027 | Toca Experience";
 export const DESCRICAO_REVEILLON = "Réveillon Trancoso 2026/2027: programação das festas da virada, line-up e experiências com casa, equipe e transfer. Produção Toca Experience.";
 // Vendas oficiais do Réveillon Ayumar ficam no Trancoso Eventos
 export const LINK_INGRESSOS = "https://trancosoeventos.com.br/";
