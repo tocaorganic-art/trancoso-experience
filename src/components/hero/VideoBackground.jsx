@@ -5,7 +5,7 @@ export default function VideoBackground() {
     <div className="absolute inset-0 overflow-hidden"
       style={{ backgroundColor: "var(--ds-color-obsidiana)" }}>
       <img
-        src="/media/959573c6d_IMG_1921.png"
+        src="/media/959573c6d_IMG_1921.webp"
         alt="Experiência exclusiva em Trancoso"
         className="absolute inset-0 w-full h-full object-cover opacity-30"
         style={{ objectPosition: 'center 40%' }}
