@@ -63,7 +63,7 @@ const EQUIPAMENTOS = [
     id: "led",
     titulo: "Iluminação LED e Cênica",
     descricao: "Iluminação cênica com barras de LED, PAR LEDs e fitas LED para destacar paredes, piscinas, jardins e áreas de convivência. Controle de cores, intensidade e efeitos para criar a atmosfera perfeita.",
-    imagem: "https://images.unsplash.com/photo-1504704911898-68304a7d2807?w=1600&q=80",
+    imagem: "https://images.unsplash.com/photo-1504704911898-68304a7d2807?w=800&q=70&fm=webp",
     alt: "Iluminação LED decorativa para festas em casa",
     icon: Lightbulb
   },
@@ -79,7 +79,7 @@ const EQUIPAMENTOS = [
     id: "completo",
     titulo: "Sonorização Completa para Residências",
     descricao: "Montagem completa de som e luz para festas em casa: setup com CDJs ou controladora, caixas, subwoofers e iluminação de pista. Experiência de 'home club' com impacto profissional.",
-    imagem: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1600&q=80",
+    imagem: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=70&fm=webp",
     alt: "Pacote completo de som e iluminação para festa em residência",
     icon: Star
   }
